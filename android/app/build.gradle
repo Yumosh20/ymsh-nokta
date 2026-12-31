@@ -1,0 +1,20 @@
+plugins { id "com.android.application" }
+// Eine Versionsnummer für alles: app/version.py. NOKTA_VERSION überschreibt sie nur im Test
+def fassung = System.getenv("NOKTA_VERSION") ?: (file("$rootDir/../app/version.py").text =~ /"([0-9]+\.[0-9]+\.[0-9]+)"/)[0][1]
+def teile = fassung.split("\\.").collect { it as int }
+android {
+    namespace "de.yumosh.nokta"
+    compileSdk 36
+    defaultConfig {
+        applicationId "de.yumosh.nokta"
+        minSdk 30
+        targetSdk 36
+        versionCode teile[0] * 10000 + teile[1] * 100 + teile[2]
+        versionName fassung
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    buildFeatures { buildConfig true }
+    lint { abortOnError true; checkReleaseBuilds true; textReport true; disable "HardcodedText", "GestureBackNavigation", "CustomX509TrustManager", "UsableSpace", "UnusedAttribute", "SetJavaScriptEnabled", "GradleDependency", "AndroidGradlePluginVersion", "OldTargetApi" }
+    dependenciesInfo { includeInApk false }
+}
+dependencies { implementation "com.google.zxing:core:3.5.3" }      // liest den QR-Code, Apache 2.0

@@ -1,0 +1,1452 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<link rel="icon" href="data:,">
+<title>ymshNokta</title>
+<script>addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.key||"").toLowerCase()==="s")e.preventDefault()},true)</script>
+<style>
+:root{--bg:#17181b;--rand:#1c1e22;--feld:#23262b;--hell:#2d3138;--linie:#2f333a;--text:#eceae5;--matt:#9b9fa8;--mik:#ff8a5c;--sys:#5cc8d6;--sys2:#c79bf2;--sys3:#8fb0ff;--sys4:#e3c178;--rot:#f0524f;--gut:#83cf8b;--warn:#f1c65b;
+font:14px/1.45 "Segoe UI Variable Text","Segoe UI",-apple-system,system-ui,sans-serif;color:var(--text);background:var(--bg);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{height:calc(100vh / var(--z,1))}
+body{display:grid;grid-template-columns:290px 1fr;overflow:hidden;user-select:none;-webkit-user-select:none}
+button,input,select{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+[hidden]{display:none!important}
+aside{background:var(--rand);display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--linie)}
+#neu{margin:16px 14px 12px;padding:11px 14px;border-radius:9px;background:var(--feld);text-align:left;font-weight:600;display:flex;align-items:center;gap:10px}
+#neu:hover,.eintrag:hover{background:var(--hell)}
+#neu i{width:10px;height:10px;border-radius:50%;background:var(--rot)}
+#neuzeit{margin-left:auto;font-weight:400;color:var(--matt);font-variant-numeric:tabular-nums}
+#suche{margin:0 14px 8px;padding:8px 12px;border-radius:8px;border:1px solid var(--linie);background:transparent;width:auto}
+#suche::placeholder,.titel input::placeholder{color:var(--matt)}
+#liste{overflow:auto;flex:1;padding:0 8px 12px}
+.tag{color:var(--matt);font-size:12px;padding:14px 8px 5px}
+.eintrag{display:block;width:100%;text-align:left;padding:8px;border-radius:8px}
+.eintrag.an{background:var(--feld)}
+.eintrag b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reihe1{display:flex;align-items:center;border-radius:8px;position:relative}.reihe1:hover{background:var(--hell)}.reihe1.an{background:var(--feld)}.reihe1 .eintrag{flex:1;min-width:0;padding-left:4px}.reihe1 .eintrag:hover,.reihe1 .eintrag.an{background:none}
+.haken{appearance:none;width:16px;height:16px;border:1.5px solid var(--matt);border-radius:4px;margin:0 5px 0 8px;flex:none;opacity:.45;display:grid;place-items:center;cursor:pointer}.reihe1:hover .haken,.haken:checked,.haken:focus-visible,.waehlt .haken{opacity:1}.haken:checked{background:var(--text);border-color:var(--text)}.haken:checked::before{content:"";width:8px;height:4px;border:solid var(--bg);border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+.tat{flex:none;width:28px;height:30px;border-radius:7px;color:var(--matt);display:none;place-items:center}.tat svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.tat:hover{background:var(--linie);color:var(--text)}.tat.gefahr:hover{color:var(--rot)}.reihe1:hover .tat,.reihe1:focus-within .tat{display:grid}.waehlt .tat{display:none!important}.tat:last-child{margin-right:5px}
+#auswahl{margin:0 14px 8px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:var(--feld);border-radius:8px;padding:8px 12px}#auswahl b{flex:1 1 100%;font-weight:600;font-variant-numeric:tabular-nums}
+.eintrag small{color:var(--matt);font-size:12.5px;font-variant-numeric:tabular-nums}
+#groesse{display:flex;align-items:center;gap:6px;padding:9px 16px 0;color:var(--matt);font-size:12.5px;border-top:1px solid var(--linie)}
+#groesse span{flex:1}
+#groesse button{min-width:28px;height:26px;border-radius:6px;background:var(--feld);color:var(--text)}
+#groesse button:hover{background:var(--hell)}
+#groesse #gwert{min-width:52px;font-variant-numeric:tabular-nums}
+#eingang{display:flex;flex-wrap:wrap;gap:4px 12px;padding:9px 16px 0;color:var(--matt);font-size:12.5px}#eingang label{flex:1;display:flex;gap:7px;align-items:center;white-space:nowrap}#hauf{margin-right:auto}
+#modelllauf,#importlauf{margin:0 16px 8px;color:var(--matt);font-size:12.5px;overflow-wrap:anywhere}
+#fassung{padding:0 16px 11px;color:var(--matt);font-size:12.5px;display:flex;gap:12px}#fassung span{flex:1}#uauf.neu{color:var(--bg);background:var(--text);border-radius:6px;padding:2px 9px;text-decoration:none;font-weight:600}
+#update{width:min(480px,92vw);max-width:none}#update h3{font-size:18px;margin-bottom:8px}#update p{color:var(--matt);margin-bottom:12px;overflow-wrap:anywhere}#update ol{color:var(--matt);padding-left:20px;margin-bottom:14px}#update li{margin-bottom:6px}#update pre{white-space:pre-wrap;font:inherit;max-height:30vh;overflow:auto;background:var(--bg);border-radius:8px;padding:10px 12px;margin-bottom:14px}#uinhalt{display:block}#update input{display:block;width:100%;background:var(--feld);border:0;border-radius:8px;padding:9px 11px;user-select:text;-webkit-user-select:text}#update .fuss{flex-wrap:wrap;margin-top:18px}#update .fuss .link{margin-right:auto}
+#ablage{padding:9px 16px 8px;color:var(--matt);font-size:12.5px;display:flex;gap:12px}
+#ablage span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:rtl;text-align:left}
+.link{color:var(--text);text-decoration:underline;text-decoration-color:var(--linie);text-underline-offset:3px;padding:0}
+.link:hover{text-decoration-color:currentColor}
+main{overflow:auto;min-height:0;padding:26px 34px 34px;display:flex;flex-direction:column}
+.modi{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--rand);border-radius:10px;padding:4px;align-self:flex-start}
+.modi button{padding:7px 15px;border-radius:7px;color:var(--matt)}
+.modi button.an{background:var(--hell);color:var(--text)}
+.modi button:disabled{cursor:default}
+.modi button:disabled:not(.an){opacity:.45}
+.titel{display:flex;gap:12px;margin-top:20px}
+.titel input{background:transparent;border:0;border-bottom:1px solid var(--linie);padding:7px 2px;font-size:17px;width:100%;user-select:text;-webkit-user-select:text}
+.titel input:focus{outline:0;border-color:var(--text)}
+.titel label{flex:1}
+.uhr{display:flex;align-items:center;gap:22px;margin:26px 0 20px}
+.zeit{font-size:62px;font-weight:300;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+.zeit.ruht{color:var(--matt)}
+#rec{width:64px;height:64px;border-radius:50%;border:2px solid var(--matt);display:grid;place-items:center;flex:none}
+#rec::before{content:"";width:46px;height:46px;border-radius:50%;background:var(--rot);transition:all .16s}
+#rec:hover{border-color:var(--text)}
+#rec.an::before{width:24px;height:24px;border-radius:5px}
+.knopf{padding:9px 15px;border-radius:8px;background:var(--feld)}
+.knopf:hover{background:var(--hell)}#anz[aria-pressed=true]{background:var(--a);color:var(--auf);font-weight:600}
+.knopf.gefahr:hover{background:var(--rot);color:#1a0b0b}
+.spur{padding:15px 0;border-top:1px solid var(--linie)}
+.spur header{display:flex;align-items:center;gap:10px}
+.spur h2{font-size:14px;font-weight:600;width:112px;flex:none;color:var(--f)}
+select{background:var(--feld);border:1px solid transparent;border-radius:8px;padding:7px 10px;max-width:310px;min-width:0}
+select:hover{border-color:var(--linie)}
+.urteil{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--matt);text-align:right}
+.urteil.gut{color:var(--gut)}.urteil.warn{color:var(--warn)}.urteil.rot{color:var(--rot)}
+.spur canvas{width:100%;height:var(--spurh,74px);display:block;margin-top:10px}
+#spuren:has(.spur:nth-child(3)) canvas{height:var(--spurh,42px)}#spuren:has(.spur:nth-child(3)) .spur{padding:11px 0}
+.pegel{height:6px;border-radius:3px;background:var(--feld);position:relative;overflow:hidden;margin-top:7px}
+.pegel div{position:absolute;inset:0;background:var(--f);transform-origin:left;transform:scaleX(0)}
+.pegel i{position:absolute;inset:0;will-change:transform}.pegel i::before{content:"";position:absolute;left:-2px;top:0;bottom:0;width:2px;background:var(--text)}.pegel div{will-change:transform}
+#test{display:flex;gap:14px;align-items:center;color:var(--matt);border-top:1px solid var(--linie);padding-top:15px}
+#test p{flex:1}
+#mehrzeile{display:flex;gap:14px;align-items:center;padding:13px 0;border-top:1px solid var(--linie)}
+#mehr{flex:none}#doppelt{color:var(--warn)}
+.weg{flex:none;width:28px;height:28px;border-radius:7px;color:var(--matt);font-size:18px;line-height:1}.weg:hover{background:var(--hell);color:var(--text)}
+.fakten{color:var(--matt);margin-top:10px;user-select:text;-webkit-user-select:text}
+.spieler{position:sticky;top:-26px;z-index:3;background:var(--bg);padding:8px 0 12px;margin:18px 0 0;display:flex;align-items:center;gap:16px}
+#play{width:48px;height:48px;border-radius:50%;background:var(--text);color:var(--bg);display:grid;place-items:center;flex:none}
+#play svg{width:18px;fill:currentColor}
+.spieler output{font-size:26px;font-weight:300;font-variant-numeric:tabular-nums}
+.spieler output small{font-size:14px;color:var(--matt)}
+.welle canvas{cursor:pointer;height:var(--welleh,88px)}
+.sm{display:flex;gap:6px;margin-left:auto}.sm button{padding:5px 12px;border-radius:7px;background:var(--feld);color:var(--matt)}.sm button:hover{background:var(--hell)}
+.sm .solo[aria-pressed=true]{background:var(--warn);color:#241b04}.sm .mute[aria-pressed=true]{background:var(--rot);color:#1a0b0b}
+.welle.still canvas{opacity:.3}
+#skript{margin-top:24px}#skript h3{font-size:17px;font-weight:600}
+.startleiste{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.startleiste label{display:flex;gap:8px;align-items:center;color:var(--matt)}
+.fehlertext{color:var(--rot);margin-top:8px}
+.fortschritt{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center;margin-top:12px}.fortschritt div{grid-column:1/-1;height:6px;border-radius:3px;background:var(--feld);overflow:hidden}.fortschritt i{display:block;height:100%;background:var(--text);transform-origin:left;transition:transform .6s}.fortschritt p{color:var(--matt);font-variant-numeric:tabular-nums}
+.kopf{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.kopf input{flex:1;min-width:150px;padding:7px 11px;border-radius:8px;border:1px solid var(--linie);background:transparent}
+.personen{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.personen label{display:flex;align-items:center;gap:8px;background:var(--feld);border-radius:8px;padding:6px 11px}.personen b{width:9px;height:9px;border-radius:50%;background:var(--f)}.personen input{background:none;border:0;padding:0;font-weight:500}.personen input:focus{outline:0;text-decoration:underline}.personen small{color:var(--matt);font-variant-numeric:tabular-nums}
+.tipp{color:var(--matt);font-size:12.5px;margin:12px 0 8px}
+.zeile{display:grid;grid-template-columns:58px 112px minmax(0,1fr);gap:4px 12px;padding:9px 8px;border-radius:8px;position:relative;content-visibility:auto;contain-intrinsic-size:auto 60px}
+.zeile.offen{content-visibility:visible;z-index:2}.zeile.jetzt{background:var(--rand)}
+.zeile p{user-select:text;-webkit-user-select:text;max-width:72ch;line-height:1.6;font-size:15px;cursor:text;overflow-wrap:anywhere}.zeile p[contenteditable=plaintext-only]{outline:1px solid var(--matt);outline-offset:5px;border-radius:4px}
+.wann{color:var(--matt);font-variant-numeric:tabular-nums;text-align:left;align-self:start;padding:2px 0}.wann:hover{color:var(--text)}
+.wer{color:var(--f);font-weight:600;text-align:left;align-self:start;padding:2px 0;overflow:hidden;text-overflow:ellipsis}.wer:hover{text-decoration:underline}
+.menue{position:absolute;left:78px;top:34px;background:var(--hell);border-radius:9px;padding:5px;min-width:160px;box-shadow:0 8px 26px #0008;display:grid}.menue button{text-align:left;padding:7px 11px;border-radius:6px;color:var(--f,var(--text))}.menue button:hover{background:var(--linie)}
+.unten{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+#ereignisse{margin-top:22px;border-top:1px solid var(--linie);padding-top:14px;color:var(--matt)}
+#ereignisse button{color:var(--text);font-variant-numeric:tabular-nums;margin-right:12px;padding:3px 0}
+.leer{color:var(--matt);padding:14px 8px}
+#termine .kopfzeile{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:20px}#termine .kopfzeile p{flex:1 1 260px;color:var(--matt)}
+#terminliste{margin-top:18px}
+.termin{border-top:1px solid var(--linie);padding:16px 0 14px}.termin.aus{opacity:.5}
+.termin>header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.termin>header input[type=checkbox]{width:17px;height:17px;accent-color:var(--text);flex:none}.termin h3{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}.termin>header span{color:var(--matt)}
+.termin input[type=datetime-local]{background:var(--feld);border:0;border-radius:7px;padding:4px 8px}
+.angaben{display:flex;gap:12px;margin:10px 0 8px}.angaben input{flex:1;min-width:0;background:transparent;border:0;border-bottom:1px solid var(--linie);padding:6px 2px;user-select:text;-webkit-user-select:text}.angaben input:focus{outline:0;border-color:var(--text)}.angaben input::placeholder{color:var(--matt)}
+.teil{display:grid;grid-template-columns:52px minmax(0,1fr) auto auto;gap:4px 14px;padding:5px 0;align-items:center;font-variant-numeric:tabular-nums}.teil b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.teil span{color:var(--matt)}.teil .weg{height:24px}
+.naht{display:flex;gap:12px;align-items:center;color:var(--matt);font-size:13px;padding:2px 0 2px 66px}.naht.unklar{color:var(--warn)}.zwischen{display:flex;gap:12px;align-items:center;color:var(--matt);font-size:13px;padding:9px 0;border-top:1px solid var(--linie)}.zwischen.unklar{color:var(--warn)}.zwischen+.termin{border-top:0;padding-top:4px}
+#terminfuss{position:sticky;bottom:-34px;background:var(--bg);display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:14px 0 34px;margin-bottom:-34px;border-top:1px solid var(--linie)}#terminfuss p{flex:1 1 130px;color:var(--matt)}
+.haupt{background:var(--text);color:var(--bg);font-weight:600}.haupt:hover{background:#fff}.haupt:disabled{opacity:.5}
+#vorschlag{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--rand);border-radius:10px;padding:12px 15px;margin-top:16px}#vorschlag p{flex:1 1 280px}
+#notion{width:min(520px,92vw);max-width:none}#notion h3,#wahl h3{font-size:18px;margin-bottom:8px}#notion p{color:var(--matt);margin-bottom:12px}#notion ol{color:var(--matt);padding-left:20px;margin-bottom:14px}#notion li{margin-bottom:6px}#notion label{display:block;margin-bottom:12px;color:var(--matt)}#notion label>input,#notion label>select{display:block;width:100%;max-width:none;margin-top:4px;color:var(--text)}#notion input{background:var(--feld);border:0;border-radius:8px;padding:9px 11px;user-select:text;-webkit-user-select:text}#notion #ninhalt{display:block}#notion .fuss{flex-wrap:wrap;margin-top:18px}#notion .fuss .link{margin-right:auto}
+#notion .baumkopf{display:block;justify-content:flex-start;color:var(--matt);margin-bottom:4px}
+#notion .baum{display:block;max-height:min(280px,36vh);overflow:auto;border-radius:13px;margin-bottom:12px}
+#notion .baum .seite{display:flex;gap:4px;justify-content:flex-start;align-items:center;padding:2px 4px}
+#notion .baum .seite:nth-child(odd){background:var(--s1)}#notion .baum .seite:nth-child(even){background:var(--s2)}
+#notion .baum .seite.gewaehlt{background:var(--hell);box-shadow:inset 3px 0 0 var(--text)}
+#notion .baum button{background:none;border:0;color:var(--text);padding:6px 4px;border-radius:7px;cursor:pointer;font:inherit}
+#notion .baum button:hover:not(:disabled){background:var(--hell)}
+#notion .baum .pfeil{flex:none;width:22px;color:var(--matt)}#notion .baum .pfeil:disabled{cursor:default}
+#notion .baum .name{flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#notion .baum .plus{flex:none;width:30px;color:var(--matt);font-size:18px}
+#notion .baum .seite input{flex:1;min-width:0}
+#notion .baum .oben{color:var(--matt);padding-left:8px}
+#notion .profil{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--linie)}#notion .profil label{display:flex;gap:10px;align-items:center;margin:0;color:var(--text)}#notion .profil input{width:16px;height:16px;margin:0;accent-color:var(--text)}
+.bau{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px;background:var(--bg);border-radius:9px;padding:8px;min-height:46px;margin:5px 0 8px;align-items:center}.bau.leerbau::before{content:"Bausteine unten anklicken";color:var(--matt);padding:0 4px}
+.stein{display:flex;align-items:center;background:var(--hell);color:var(--text);border-radius:7px;padding:5px 4px 5px 10px;cursor:grab;touch-action:none;white-space:nowrap}.stein.zieht{opacity:.55;cursor:grabbing;outline:2px solid var(--text)}.stein button{color:var(--matt);width:22px;height:20px;line-height:1}.stein button:hover{color:var(--text)}
+.dazu{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-start;margin-bottom:10px}.dazu button{border:1px dashed var(--linie);border-radius:7px;padding:4px 10px;color:var(--matt)}.dazu button:hover{border-color:var(--matt);color:var(--text)}.dazu button:disabled{opacity:.35;cursor:default}
+#nvor{color:var(--text)!important;overflow-wrap:anywhere;margin:0 0 14px!important}.mitknopf{display:flex;gap:8px;justify-content:stretch;margin-top:4px}.mitknopf input{flex:1;min-width:0;color:var(--text)}
+#frage label{display:flex;gap:9px;align-items:center;margin:-6px 0 18px;color:var(--matt)}
+#zfdialog{max-width:720px;width:92vw}#zftext{width:100%;box-sizing:border-box;margin:0 0 16px;font:inherit;background:var(--hell);color:inherit;border:0;border-radius:13px;padding:12px;resize:vertical}
+#wahl .reihe{display:grid;gap:6px;margin:12px 0 16px}#wahl .reihe .knopf{text-align:left}
+#meldungen{position:fixed;inset:auto 22px 22px auto;margin:0;border:0;padding:0;background:none;color:inherit;overflow:visible;display:grid;gap:8px;max-width:400px}
+#meldungen div{background:var(--hell);border-radius:9px;padding:11px 15px;box-shadow:0 8px 26px #0007}
+#meldungen .ernst{background:var(--rot);color:#1a0b0b}
+dialog{background:var(--rand);color:inherit;border:1px solid var(--linie);border-radius:13px;padding:22px;max-width:390px;margin:auto}
+dialog::backdrop{background:#000a}
+#rechte{max-width:520px;width:92vw}#rliste{margin-bottom:16px}#rliste .geraet{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:13px}#rliste .geraet p{margin:2px 0 0;color:var(--matt);font-size:12.5px}#rliste .geraet div{display:block}#rliste .geraet .knopf{flex:none}#rliste .ok{color:var(--gut)}#rliste .fehlt{color:var(--rot)}#rliste .offen,#rliste .unbekannt{color:var(--warn)}
+#handy{max-width:460px}#handy h3{font-size:18px;margin-bottom:8px}#handy p{color:var(--matt);margin-bottom:14px}#qr{display:block;background:#fff;border-radius:10px;overflow:hidden;width:min(260px,46vh);margin:0 auto 14px}#qr svg{display:block;width:100%}#handy .geraet{justify-content:flex-start;align-items:center;padding:9px 0;border-top:1px solid var(--linie)}#handy .geraet span{flex:1}#handy .geraet small{display:block;color:var(--matt)}#handy .fuss{margin-top:16px}#hfrage:not([hidden]){display:block}#hfrage .fuss{margin-top:8px}#hzahl{white-space:nowrap}#hfrage{border-top:1px solid var(--linie);padding:12px 0;margin-bottom:12px}#hzahl{font-size:34px;letter-spacing:.08em;font-variant-numeric:tabular-nums}#handy #hzahl{color:var(--text);margin:0}#hname{display:grid;gap:4px;margin-top:14px;color:var(--matt)}#hnamefeld{font:inherit;color:var(--text);background:var(--feld);border:0;border-radius:8px;padding:8px 10px}
+dialog p{margin-bottom:18px}dialog div{display:flex;gap:10px;justify-content:flex-end}
+:root.ruhig *,:root.ruhig *::after{transition:none!important;animation:none!important}
+/* ---- Glas-Oberfläche der yumosh-Programme (wie ymshVFX): warmer dunkler Grund, Milchglasflächen ohne backdrop-filter, Orange ---- */
+@font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:block}
+@font-face{font-family:Figtree;src:url(figtree-ext.woff2) format("woff2");font-weight:300 900;font-display:block;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+:root{--bg:#1b1715;--rand:rgba(30,26,24,.82);--feld:rgba(255,255,255,.085);--hell:rgba(255,255,255,.17);--linie:rgba(255,255,255,.11);--text:#f1ece9;--matt:#c9c0ba;--a:#ff6a1a;--auf:#140a04;--opak:#2a2320;--glanz:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.07);font-family:Figtree,"Segoe UI",-apple-system,system-ui,sans-serif}
+body{background:radial-gradient(60% 80% at 80% 8%,color-mix(in srgb,var(--a) 38%,#1b1715),transparent 70%),radial-gradient(50% 70% at 6% 98%,color-mix(in srgb,var(--a) 22%,#1b1715),transparent 70%),#1b1715;padding:10px;gap:10px}
+aside,main{background:var(--rand);border:0;border-radius:22px;box-shadow:var(--glanz)}
+::-webkit-scrollbar{width:11px;height:11px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.24);border:3px solid transparent;background-clip:padding-box;border-radius:8px}
+:focus-visible{outline:2px solid #fff;outline-offset:1px}
+svg.i{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#marke{padding:16px 18px 0;font-size:17px;font-weight:700;letter-spacing:-.02em}#marke span{color:var(--a)}
+#neu{margin-top:12px;border-radius:15px}#neu:hover,.eintrag:hover{background:var(--hell)}
+#suche{border-radius:16px;border-color:transparent;background:var(--feld)}
+.eintrag,.reihe1,.reihe1:hover,.reihe1.an{border-radius:15px}.haken:checked{background:var(--a);border-color:var(--a)}.haken:checked::before{border-color:var(--auf)}
+#auswahl{border-radius:15px}
+.knopf,.sm button,select,.weg,.spieler .tat2{border-radius:15px}
+select option,select optgroup{background:var(--opak);color:var(--text)}
+input[type=checkbox]:not(.haken){accent-color:var(--a)}
+.haupt{background:var(--a);color:var(--auf);border-radius:22px}.haupt:hover{background:color-mix(in srgb,var(--a) 84%,#fff)}
+.modi{background:rgba(0,0,0,.26);border-radius:20px}.modi button{border-radius:16px}.modi button.an{background:var(--a);color:var(--auf);font-weight:600}
+.titel input:focus{border-color:var(--a)}
+.pegel{background:rgba(255,255,255,.12)}
+.fortschritt div{background:rgba(255,255,255,.2)}.fortschritt i{background:var(--a);transition:transform .3s linear}
+dialog,.menue,#meldungen div{background:var(--opak);border:0;border-radius:19px;box-shadow:var(--glanz),0 12px 40px #000a}#meldungen .ernst{background:var(--rot)}
+dialog{border-radius:22px}#update input,#notion input,#hnamefeld{border-radius:13px}
+#unten{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--linie)}
+#unten button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:42px;border-radius:15px;background:var(--feld)}#unten button:hover{background:var(--hell)}#unten svg{color:var(--a)}
+#hauf{flex:1;font-weight:600}#einst{width:48px;position:relative}#einst.neu::after{content:"";position:absolute;right:9px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--a)}
+#einstellungen{position:fixed;inset:auto auto 74px 22px;margin:0;width:268px;max-height:calc(100% - 96px);overflow:auto;border:0;border-radius:19px;padding:7px;background:var(--opak);color:var(--text);box-shadow:var(--glanz),0 12px 40px #000a}
+#einstellungen summary{display:flex;align-items:center;gap:10px;padding:10px;border-radius:13px;cursor:pointer;list-style:none;font-weight:500}#einstellungen summary::-webkit-details-marker{display:none}#einstellungen summary:hover{background:var(--feld)}#einstellungen summary svg{color:var(--a)}
+#einstellungen summary::after{content:"";margin-left:auto;width:6px;height:6px;border:solid var(--matt);border-width:0 2px 2px 0;transform:rotate(45deg)}#einstellungen details[open]>summary::after{transform:rotate(-135deg)}
+#einstellungen details>div{display:grid;gap:9px;padding:4px 10px 12px 37px;color:var(--matt);font-size:12.5px;justify-items:start}#einstellungen label{display:flex;gap:8px;align-items:center}
+#ordner{max-width:100%;overflow-wrap:anywhere}
+#groesse{padding:0;border:0;justify-self:stretch}#groesse button{border-radius:12px}
+#play{background:var(--a);color:var(--auf)}
+#deck{display:contents}
+.spieler{top:-26px;background:var(--opak);border-radius:19px;padding:8px 12px;box-shadow:var(--glanz)}
+#mit{margin-left:auto;display:flex;align-items:center;gap:8px;padding:7px 13px;border-radius:15px;background:var(--feld);color:var(--matt)}#mit:hover{background:var(--hell)}#mit[aria-pressed=true]{background:var(--a);color:var(--auf);font-weight:600}
+main>section#ansicht:not([hidden]){display:flex;flex-direction:column;flex:1 0 auto}#fertig:not([hidden]){display:flex;flex-direction:column;flex:1 0 auto}
+#deck.gedockt{display:block;position:sticky;bottom:-24px;z-index:4;margin-top:auto;background:#2a2320;border-radius:19px;padding:0 14px 6px;box-shadow:var(--glanz),0 -10px 30px #0008}
+#deck.gedockt .spieler{position:static;background:none;box-shadow:none;margin:0;padding:10px 0 4px}#deck.gedockt .welle canvas{height:40px;margin-top:4px}#deck.gedockt .spur{padding:6px 0}#deck.gedockt .pegel{display:none}
+#deck.gedockt:has(.welle:nth-child(3)) canvas{height:24px}#deck.gedockt .sm button{padding:2px 10px}
+.zeile{border-radius:15px}.zeile.jetzt{background:var(--feld)}
+.zeile p span{border-radius:5px}.zeile p span.wort{background:var(--a);color:var(--auf);box-shadow:0 0 0 2px var(--a)}
+.geraeusch p{font-style:italic;color:var(--a);cursor:default}
+#vorschlag{background:var(--feld);border-radius:19px}
+:is(#diktat,#woerter){margin-top:22px;max-width:900px}:is(#diktat,#woerter) h3{font-size:15px;margin:22px 0 6px}.dhilfe,#dstand{color:var(--matt)}
+.dzeile{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:11px 0;border-top:1px solid var(--linie)}.dzeile label{display:flex;gap:8px;align-items:center}
+#dbausteine{margin-top:4px}.dkopf,.dreihe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) 34px;gap:10px;align-items:start;padding:8px 10px;border-radius:11px}.dkopf{color:var(--matt);font-size:12.5px;padding-bottom:2px}
+.dreihe:where(:nth-child(odd)){background:var(--s1)}.dreihe:where(:nth-child(even)){background:var(--s2)}.dreihe button{height:36px;border-radius:9px;color:var(--matt);font-size:18px}.dreihe button:hover{background:var(--rot);color:#1a0b0b}
+:is(#diktat,#woerter) .dreihe input,:is(#diktat,#woerter) .dreihe textarea,#dschreib,#dprobe{width:100%;padding:8px 11px;background:var(--feld);color:var(--text);border:0;border-radius:9px;font:inherit;user-select:text;-webkit-user-select:text}:is(#diktat,#woerter) .dreihe textarea,#dschreib{resize:vertical}
+#dstil{width:100%;margin-top:4px;padding:8px 11px;background:var(--feld);color:var(--text);border:0;border-radius:9px;font:inherit;resize:vertical;user-select:text;-webkit-user-select:text}
+#dneu{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#dschreib{margin-top:4px}#dergebnis{margin-top:8px;padding:0 11px;white-space:pre-wrap;overflow-wrap:anywhere}
+#dverlauf button{display:flex;gap:14px;width:100%;text-align:left;padding:9px 10px;border-radius:9px}.dzeile{padding-left:10px;padding-right:10px}.dzeile:nth-of-type(odd),#dverlauf button:nth-child(odd){background:var(--s1)}.dzeile:nth-of-type(even),#dverlauf button:nth-child(even){background:var(--s2)}#dverlauf button:hover{background:var(--hell)}#dverlauf small{color:var(--matt);flex:none;width:92px;font-variant-numeric:tabular-nums}#dverlauf span{white-space:pre-wrap;overflow-wrap:anywhere}
+:is(#diktat,#woerter) .dzeile:not(:has(>:not([hidden]))){display:none}#dmonitore{display:flex;flex-wrap:wrap;gap:10px 22px;flex-basis:100%}#dmonitore[hidden]{display:none}#dverlauf button.abbruch{box-shadow:inset 0 0 0 1px var(--rot);background:color-mix(in srgb,var(--rot) 14%,transparent)}#dverlauf button.abbruch:hover{background:color-mix(in srgb,var(--rot) 24%,transparent)}#dverlauf em{font-style:normal;font-weight:700;color:var(--rot);flex:none}.dtitel{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 8px}:is(#diktat,#woerter) .dtitel h3{margin:0}#dleeren:disabled{opacity:.45;cursor:default}
+.vzeile{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;border-radius:11px}.vzeile:nth-child(odd){background:var(--s1)}.vzeile:nth-child(even){background:var(--s2)}.vzeile input{flex:1 1 170px;min-width:0}.vzeile .x{width:34px;height:34px;border-radius:9px;color:var(--matt);font-size:18px}.vzeile .x:hover{background:var(--rot);color:#1a0b0b}.vzeile .knopf{padding:7px 12px}
+.vneu{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.vneu input{flex:1 1 200px;min-width:0}.vzeile input,.vneu input{padding:8px 11px;background:var(--feld);color:var(--text);border:0;border-radius:9px;font:inherit;user-select:text;-webkit-user-select:text}
+#wahl .reihe .knopf:nth-of-type(odd),#notion .profil:nth-of-type(odd){background:var(--s1)}#wahl .reihe .knopf:nth-of-type(even),#notion .profil:nth-of-type(even){background:var(--s2)}#wahl .reihe .knopf:hover{background:var(--hell)}#notion .profil{padding-left:10px;padding-right:10px}
+#terminfuss{background:var(--opak);border-radius:19px 19px 0 0;padding-left:14px;padding-right:14px}
+.bau{background:rgba(0,0,0,.3);border-radius:15px}.stein{background:var(--hell);border-radius:11px}
+:root{--staerke:45%;--s1:color-mix(in srgb,var(--a) calc(var(--staerke) * .16),transparent);--s2:color-mix(in srgb,var(--a) calc(var(--staerke) * .34),transparent)}
+:root.grau{--s1:color-mix(in srgb,#1f1f20 var(--staerke),transparent);--s2:color-mix(in srgb,#2a2a2d var(--staerke),transparent)}
+#einstellungen details>div{padding-left:10px;padding-right:6px;grid-template-columns:minmax(0,1fr);justify-items:stretch}#einstellungen details>div>button{justify-self:start}#einstellungen #groesse{padding:0;border:0}#einstellungen #groesse span{min-width:0}
+#tasten{display:block}#tasten .taste{padding:4px 8px;border-radius:9px}#tasten .taste:nth-child(odd){background:color-mix(in srgb,#1f1f20 var(--staerke,45%),transparent)}#tasten .taste:nth-child(even){background:color-mix(in srgb,#2a2a2d var(--staerke,45%),transparent)}#tasten button{min-width:44px}
+#streifen{flex:1;min-width:0;accent-color:var(--a)}#stwert{width:40px;text-align:right;font-variant-numeric:tabular-nums}
+/* Streifen: untereinander abwechselnd dunkel und heller, Auswahl und Hinweise farbig darüber */
+#liste .reihe1:where(:nth-child(odd of .reihe1)),.zeile:where(:nth-child(odd of .zeile)),.teil:where(:nth-child(odd of .teil)),#spuren>.spur:nth-child(odd),#einstellungen>details:nth-child(odd),#ereignisse>div:nth-child(odd),.geraet:where(:nth-child(odd of .geraet)){background:var(--s1)}
+#liste .reihe1:where(:nth-child(even of .reihe1)),.zeile:where(:nth-child(even of .zeile)),.teil:where(:nth-child(even of .teil)),#spuren>.spur:nth-child(even),#einstellungen>details:nth-child(even),#ereignisse>div:nth-child(even),.geraet:where(:nth-child(even of .geraet)){background:var(--s2)}
+#liste .reihe1:hover{background:var(--hell)}
+#liste .reihe1.an,#liste .reihe1:has(.haken:checked),.zeile.zeile.jetzt{background:color-mix(in srgb,var(--a) 34%,transparent);box-shadow:inset 3px 0 0 var(--a)}
+#liste .reihe1{margin-bottom:2px}#spuren>.spur,#ereignisse>div,.teil,.geraet{padding-left:10px;padding-right:10px;border-radius:9px}#einstellungen>details{border-radius:13px}
+/* ---- 2.15: Abstände, Auswahlfelder, Spaltenteiler, Aufnahme/Home, gleitende Pille ---- */
+/* gestreifte Blöcke: Fläche etwas breiter, Inhalt auf beiden Seiten eingerückt, keine abgehackten Linien */
+#spuren>.spur,#wellen>.spur,#mehrzeile,#test,#ereignisse>div,.teil,.geraet{margin-inline:-6px;padding-left:16px;padding-right:16px;border-top:0;border-radius:14px}
+#spuren>.spur,#wellen>.spur,#mehrzeile,#test{margin-bottom:3px}
+#test{padding-top:13px;padding-bottom:13px}
+.spur h2{width:120px}
+.dzeile{border-top:0;border-radius:14px;margin-bottom:3px;padding:11px 14px}
+/* Auswahlfelder: eigener Pfeil, gleicher Abstand links und rechts, lange Namen enden mit … */
+select{appearance:none;-webkit-appearance:none;padding:7px 34px 7px 12px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;background:var(--feld) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23c9c0ba' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center}
+/* Bildlaufleisten halten Abstand zu runden Ecken, damit der Rahmen ganz bleibt */
+::-webkit-scrollbar-track{margin:14px 0}
+.spur h2.um{cursor:text;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:8px}.spur h2.um:hover{text-decoration:underline dotted;text-underline-offset:4px}
+.spur header input.spurname{width:120px;flex:none;font-weight:600;background:var(--feld);border:1px solid var(--a);border-radius:8px;padding:3px 7px;margin:-4px 0;color:var(--f);user-select:text;-webkit-user-select:text}
+#agroesse{flex:1;min-width:0}#agwert{width:44px;text-align:right;font-variant-numeric:tabular-nums}
+/* Einstellungen: während der Tropfen läuft, gehen Klicks durch, so bleibt der Knopf darunter bedienbar */
+#einstellungen{z-index:20;background-image:linear-gradient(160deg,rgba(255,255,255,.09),transparent 38%)}
+#einstellungen.laeuft{pointer-events:none}
+/* Spaltenteiler */
+body{grid-template-columns:var(--breite,290px) minmax(0,1fr)}
+aside,main{min-width:0}
+#teiler{position:fixed;top:24px;bottom:24px;left:calc(var(--breite,290px) + 10px);width:10px;cursor:col-resize;touch-action:none;z-index:6;display:grid;place-items:center}
+#teiler::after{content:"";width:4px;height:44px;border-radius:2px;background:var(--linie);transition:height .25s,background .2s}
+#teiler:hover::after,#teiler.zieht::after,#teiler:focus-visible::after{background:var(--a);height:88px}
+/* Aufnahme und Home: Zeichen und Name gehen ineinander über */
+#neu .nz,#neu .nt{display:grid;place-items:center}#neu .nz{width:18px;height:18px;flex:none}#neu .nt{justify-items:start}
+#neu .nz>*,#neu .nt>*{grid-area:1/1;transition:opacity .28s,transform .5s cubic-bezier(.34,1.45,.5,1),filter .28s}
+#neu b{font-weight:600}
+#neu .nz i{width:11px;height:11px}#neu .nz svg{width:18px;height:18px;color:var(--a)}
+#neu:not(.home) .nz svg,#neu:not(.home) .nt b:last-child{opacity:0;transform:translateY(9px) scale(.6);filter:blur(4px)}
+#neu.home .nz i,#neu.home .nt b:first-child{opacity:0;transform:translateY(-9px) scale(.6);filter:blur(4px)}
+#neu.laeuft{background:color-mix(in srgb,var(--rot) 20%,var(--feld))}#neu.laeuft .nz i{animation:glut 1.6s ease-in-out infinite}
+@keyframes glut{0%,100%{box-shadow:0 0 12px 3px color-mix(in srgb,var(--rot) 75%,transparent)}50%{box-shadow:0 0 4px 0 color-mix(in srgb,var(--rot) 35%,transparent)}}
+/* Vorschau: so sieht das Fenster von ymshTalk nach dem Stoppen aus */
+#dbuehne{background:rgba(0,0,0,.28);border-radius:19px;padding:18px 16px 12px;margin-top:8px}
+#dkasten{position:relative;height:118px;max-width:420px;margin:0 auto 14px;border-radius:18px;background:#171310;border:1.5px solid var(--da,var(--a));overflow:hidden;transition:border-color .25s}
+#dkasten i{position:absolute;left:18px;top:19px;width:10px;height:10px;border-radius:50%;background:var(--da,var(--a))}#dkasten b{position:absolute;left:36px;top:14px;font-size:13px;font-weight:600;color:var(--da,var(--a))}
+#dkasten canvas{position:absolute;left:120px;top:8px;width:calc(100% - 140px);height:32px}#dkasten p{position:absolute;left:18px;right:18px;top:48px;font-size:17px;line-height:24px}
+#dkasten.fertig{border-color:var(--linie)}#dkasten.fertig i{background:var(--matt)}#dkasten.fertig b{color:var(--matt)}
+#dlauf{display:flex;gap:2px;height:6px;border-radius:3px;overflow:hidden}#dlauf span{position:relative;background:var(--feld)}#dlauf span::after{content:"";position:absolute;inset:0;background:var(--a);transform-origin:left;transform:scaleX(var(--p,0))}#dlauf span:last-child::after{opacity:.55}
+#dbuehne small{display:block;text-align:center;color:var(--matt);margin-top:7px;font-variant-numeric:tabular-nums}
+.dregler input{width:170px}.dregler output{min-width:46px;font-variant-numeric:tabular-nums}
+/* gleitende Pille: eine zweite, gefärbte Beschriftung liegt darüber und wird auf die Pille zugeschnitten */
+.modi{position:relative}.modi button.an{background:none;color:var(--matt)}
+#pille{position:absolute;inset:0;display:flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--a);pointer-events:none;clip-path:inset(0 100% 0 0 round 16px);transition:clip-path .48s cubic-bezier(.3,1.22,.35,1)}
+#pille span{padding:7px 15px;color:var(--auf);white-space:nowrap}
+#pille.sofort{transition:none}
+/* Notion: Suche, neue Seite, Ziehen */
+#notion .baumleiste{display:flex;gap:8px;justify-content:flex-start;margin-bottom:8px}#notion .baumleiste input{flex:1;min-width:0;border-radius:13px}#notion .baumleiste .knopf{flex:none;border-radius:13px}
+#notion .baum .seite{touch-action:none}#notion .baum .seite.zieht{opacity:.45}#notion .baum .seite.ziel{background:color-mix(in srgb,var(--a) 45%,transparent);box-shadow:inset 0 0 0 2px var(--a)}
+#notion .baum .name small{color:var(--matt);margin-left:10px}
+#notion .baumtipp{font-size:12.5px;margin:-6px 0 12px}
+/* Textbausteine: Schalter, ob der Baustein auch in Aufnahmen gilt */
+.dkopf,.dreihe{grid-template-columns:minmax(0,1fr) minmax(0,2fr) 92px 34px}
+.dreihe .dauf{height:36px;display:flex;align-items:center;justify-content:center}
+#notion .baumhuelle{display:block}
+input[type=range]{accent-color:var(--a)}
+#spuren:has(.spur:nth-child(3)) .spur{padding:11px 16px}#deck.gedockt .spur{padding:6px 16px}
+#akzent{width:44px;height:28px;padding:0;border:0;border-radius:9px;background:none;cursor:pointer}
+</style>
+<aside>
+  <div id="marke">ymsh<span>Nokta</span></div>
+  <button id="neu"><span class="nz" aria-hidden="true"><i></i><svg class="i" viewBox="0 0 24 24"><path d="M4 11.5 12 4.5l8 7M6.5 10v9.5h4v-5h3v5h4V10"/></svg></span><span class="nt"><b>Aufnahme</b><b>Home</b></span><span id="neuzeit"></span></button>
+  <input id="suche" placeholder="Aufnahmen durchsuchen" aria-label="Aufnahmen durchsuchen">
+  <div id="auswahl" hidden role="group" aria-label="Auswahl"><b></b><button class="link" id="asenden">An Notion</button><button class="link" id="askript">Transkribieren</button><button class="link" id="aweg">Löschen</button><button class="link" id="aende">Fertig</button></div>
+  <div id="importlauf" hidden></div>
+  <div id="modelllauf" hidden></div>
+  <div id="liste"></div>
+  <div id="unten"><button id="hauf"><svg class="i" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Handy verbinden</button><button id="einst" aria-controls="einstellungen" aria-expanded="false" title="Einstellungen" aria-label="Einstellungen"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.4"/><circle cx="8.5" cy="17" r="2.4"/></svg></button></div>
+  <div id="einstellungen" hidden>
+    <details name="e"><summary><svg class="i" viewBox="0 0 24 24"><path d="M12 4v10m-4-4 4 4 4-4M5 19h14"/></svg>Import</summary><div id="eingang"><label title=""><input type="checkbox" id="ean">Import-Ordner überwachen</label><button class="link" id="eauf">Ordner öffnen</button><button class="link" id="ewahl">Ordner ändern</button><button class="link" id="blip" hidden>Blip-Ordner überwachen</button></div></details>
+    <details name="e"><summary><svg class="i" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Speicher</summary><div><span id="ordner"></span><button class="link" id="ordneroeffnen">Ordner öffnen</button><button class="link" id="ordnerwahl">Ordner ändern</button><label title="Fertige Aufnahmen werden nach dem Transkript zu Opus, rund 14 MB je Stunde und Spur"><input type="checkbox" id="sparen">Platzsparend speichern (Opus)</label><label><input type="checkbox" id="fragel">Vor dem Löschen fragen</label></div></details>
+    <details name="e"><summary><svg class="i" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M9 16V8l6 8V8"/></svg>Notion</summary><div><button class="link" id="pauf">Profile verwalten</button><button class="link" id="pneu">Neues Projekt anlegen</button><label title="Ein lokales Modell schreibt sie nach dem Senden und hängt sie an"><input type="checkbox" id="zfan">Zusammenfassung unter das Transkript</label><button class="link" id="zfstil">Stil der Zusammenfassung</button></div></details>
+    <details name="e"><summary><svg class="i" viewBox="0 0 24 24"><path d="M9 7V4m6 3V4M7 7h10v5a5 5 0 0 1-10 0zm5 10v3"/></svg>Weitere Notiz-Apps</summary><div><p id="mcpliste"></p><button class="link" id="mcpdatei">Einrichten (MCP-Datei öffnen)</button></div></details>
+    <details name="e"><summary><svg class="i" viewBox="0 0 24 24"><path d="M3 19 9 5l6 14M5.2 14h7.6M15 19l3-7 3 7m-5-2h4"/></svg>Darstellung</summary><div><div id="groesse"><span>Größe der Oberfläche</span><button id="kleiner" aria-label="Kleiner">−</button><button id="gwert" title="Auf 100 % zurücksetzen"></button><button id="groesser" aria-label="Größer">+</button></div><label>Zeilenstreifen <input type="range" id="streifen" min="0" max="100" step="5"><output id="stwert"></output></label><label>Streifenfarbe <select id="stfarbe"><option value="akzent">wie Akzent</option><option value="grau">grau</option></select></label><label>Akzentfarbe <input type="color" id="akzent"></label><button class="link" id="farbeab">Orange wie ab Werk</button><label title="Gilt nur für ymshNokta, unabhängig von den Animationseffekten in Windows"><input type="checkbox" id="bewegung">Animationen</label><label>Größe der Pegelanzeige <input type="range" id="agroesse" min="50" max="200" step="5"><output id="agwert"></output></label><button class="link" id="agab">Pegelanzeige wie die Oberfläche</button><label title="Die Pegelanzeige erscheint dann nur, während aufgenommen wird und dieses Fenster minimiert oder ganz verdeckt ist"><input type="checkbox" id="anzeige_auto">Anzeige nur, wenn das Fenster weg ist</label><span>Tasten</span><div id="tasten"></div></div></details>
+    <details name="e" id="fgeintrag" hidden><summary><svg class="i" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/></svg><span id="fgtitel">Freigaben</span></summary><div><button class="link" id="fgauf">Freigaben ansehen</button></div></details>
+    <details name="e"><summary><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6"/></svg>Updates</summary><div><span id="uversion"></span><button class="link" id="uauf">Nach Updates sehen</button></div></details>
+  </div>
+</aside>
+<div id="teiler" role="separator" aria-orientation="vertical" aria-label="Breite der Liste" tabindex="0" title="Ziehen ändert die Breite, Doppelklick setzt zurück"></div>
+<main>
+  <div class="modi" id="modi" role="group" aria-label="Bereich"><button data-s="aufnahme">Live-Aufnahme</button><button data-s="termine">Vorhandene Aufnahmen</button><button data-s="diktat">ymshTalk</button><button data-s="woerter">Wörter &amp; Stile</button></div>
+  <section id="diktat" hidden>
+    <p id="dstand" role="status"></p>
+    <div id="dinhalt" hidden>
+      <div class="dzeile"><button class="knopf haupt" id="drec">Aufnahme starten / stoppen</button><button class="knopf" id="dstart" hidden>Im Hintergrund starten</button><button class="link" id="dalle" title="Live-Text, Pegel und Mikrofonsuche">Eigenes Fenster öffnen</button></div>
+      <div class="dzeile"><span>Aufnahme-Taste</span><button class="knopf" id="dtaste" title="Anklicken und neue Taste drücken, Esc bricht ab"></button>
+        <label>Art <select id="d_mode"><option value="toggle">einmal drücken zum Starten und Stoppen</option><option value="hold">solange die Taste gehalten wird</option></select></label></div>
+      <div class="dzeile dmail"><span>Mail-Taste</span><button class="knopf" id="dmtaste" title="Anklicken und neue Taste drücken, Esc bricht ab"></button><button class="link" id="dmaus">Ausschalten</button><button class="knopf" id="dmrec">Mail diktieren starten / stoppen</button></div>
+      <div class="dzeile dabbr"><span>Abbrechen-Taste</span><button class="knopf" id="datast" title="Anklicken und neue Taste drücken. Im Diktat zweimal kurz drücken, dann wird nichts eingefügt und nichts kopiert."></button><span class="dhilfe">zweimal drücken</span><button class="link" id="daaus">Ausschalten</button><button class="link" id="daesc">Esc wie ab Werk</button><label id="dhalt"><input type="checkbox" id="d_holdCancel">Aufnahme-Taste gedrückt halten bricht auch ab</label></div>
+      <div class="dzeile dwarn"><label title="Kommt drei Sekunden lang nichts vom Mikrofon an, blinkt der Bildschirm kurz rot">Warnung ohne Mikrofonsignal <select id="d_warn"><option value="aus">aus</option><option value="haupt">Hauptbildschirm</option><option value="alle">alle Bildschirme</option><option value="auswahl">ausgewählte Bildschirme</option></select></label><button class="knopf" id="dwtest">Vorführen</button><span id="dmonitore"></span></div>
+      <div class="dzeile"><label>Mikrofon <select id="d_mic"></select></label><label>Sprache <select id="d_lang"><option value="auto">automatisch</option><option value="de">Deutsch</option><option value="tr">Türkisch</option><option value="en">Englisch</option></select></label><label>Modell <select id="d_model"></select></label></div>
+      <div class="dzeile"><label><input type="checkbox" id="d_insert">Am Cursor einfügen</label><label><input type="checkbox" id="d_copy">In die Zwischenablage</label><label title="äh, ähm und ein angehängtes „genau“"><input type="checkbox" id="d_fillers">Füllwörter streichen</label><label><input type="checkbox" id="d_history">Verlauf speichern</label><label><input type="checkbox" id="d_autostart">Mit Windows starten (im Hintergrund)</label></div>
+      <h3>Aussehen von ymshTalk</h3>
+      <div class="dzeile"><label>Theme <select id="d_theme"><option value="dunkel">Dunkel</option><option value="glas">Glas</option><option value="schwarz">Schwarz</option><option value="hell">Hell</option></select></label><label>Akzentfarbe <input type="color" id="d_accent"></label><label>Größe <select id="d_uiScale"></select></label></div>
+      <div class="dzeile"><label class="dregler">Zeilenstreifen <input type="range" id="d_stripes" min="0" max="100" step="5"><output></output></label><label class="dregler dglas">Glas milchig <input type="range" id="d_frost" min="0" max="100" step="5"><output></output></label><label class="dregler dglas">Glas Tönung <input type="range" id="d_tint" min="0" max="100" step="5"><output></output></label></div>
+      <div id="dnach" hidden><h3>Nach dem Stoppen</h3>
+      <p class="dhilfe">So lange bleibt das Fenster von ymshTalk noch stehen, sobald der Text fertig ist, und so lange blendet es dann aus. Die Vorschau spielt jede Einstellung sofort vor.</p>
+      <div class="dzeile"><label class="dregler">Bleibt stehen <input type="range" id="d_linger" min="0" max="5000" step="100"><output></output></label><label class="dregler">Ausblenden <input type="range" id="d_fade" min="0" max="1000" step="20"><output></output></label><button class="knopf" id="dspiel">Noch einmal vorspielen</button></div>
+      <div id="dbuehne" aria-hidden="true"><div id="dkasten"><i></i><b>Aufnahme</b><canvas></canvas><p></p></div><div id="dlauf"><span></span><span></span></div><small></small></div></div>
+      <div class="dtitel"><h3>Verlauf</h3><button class="knopf" id="dleeren" disabled title="Der ganze Verlauf wird archiviert, nicht gelöscht. Strg+Z holt ihn zurück.">Verlauf zurücksetzen</button></div>
+      <div id="dverlauf"></div>
+    </div>
+  </section>
+  <section id="woerter" hidden>
+    <div id="winhalt" hidden>
+      <h3>Vorlagen</h3>
+      <p class="dhilfe">Eine Vorlage hält Textbausteine, Schreibweisen und Mail-Stil zusammen fest. „Verschicken“ legt sie als Datei in „Downloads“, zum Weitergeben. Darin steht alles aus der Vorlage, auch Mail-Adresse und Anschrift.</p>
+      <div id="vliste"></div>
+      <div class="vneu"><input type="text" id="vname" placeholder="Name der neuen Vorlage" maxlength="60" aria-label="Name der neuen Vorlage"><button class="knopf haupt" id="vsichern">Aktuelles speichern</button><button class="knopf" id="vladen">Datei einlesen</button><input type="file" id="vdatei" accept=".json" hidden></div>
+      <h3>Textbausteine</h3>
+      <p class="dhilfe">Links steht, was du sagst, rechts, was ymshTalk stattdessen schreibt. Das greift auch mitten im Satz. Beim Diktieren gilt jeder Baustein, in Transkripten von Aufnahmen nur, wenn rechts der Haken sitzt.</p>
+      <div id="dbausteine"><div class="dkopf"><span>Wenn ich sage</span><span>dann schreibe</span><span>in Aufnahmen</span></div><div id="dzeilen"></div></div>
+      <div id="dneu"><button class="knopf haupt" data-sage="">+ Baustein</button><button class="knopf" data-sage="meine Mail" data-hin="deine@adresse.de">+ Meine Mail</button><button class="knopf" data-sage="meine Adresse" data-hin="Straße, Hausnummer, PLZ und Ort">+ Meine Adresse</button><button class="knopf" data-sage="meine Grüße" data-hin="Viele Grüße, dann dein Name in der nächsten Zeile">+ Grußformel</button></div>
+      <div class="dmail"><h3>Stil für Mails</h3>
+      <p class="dhilfe">Gilt nur beim Diktieren. Mit der Mail-Taste wird dein Diktat als E-Mail ausformuliert, lokal über Ollama. Beschreib hier, wie du Mails schreibst: Anrede, Ton, Gruß.</p>
+      <textarea id="dstil" rows="6" placeholder="z. B. Freundlich und kurz, per Du. Anrede „Hallo …,“. Am Ende „Viele Grüße“ und mein Vorname." aria-label="Stil für Mails"></textarea></div>
+      <h3>Richtig schreiben</h3>
+      <p class="dhilfe">Namen und Fachwörter in der richtigen Schreibweise, eines je Zeile. Gilt beim Diktieren und für neue Transkripte von Aufnahmen.</p>
+      <textarea id="dschreib" rows="4" spellcheck="false" placeholder="yumosh&#10;DaVinci Resolve" aria-label="Richtig schreiben"></textarea>
+      <h3>Ausprobieren</h3>
+      <p class="dhilfe">Zeigt, was Textbausteine und Schreibweisen aus einem Satz machen. Gespeichert wird hier nichts.</p>
+      <input id="dprobe" placeholder="Tipp einen Satz, wie du ihn sagen würdest, z. B. „schreib an meine Mail“" aria-label="Probesatz">
+      <p id="dergebnis"></p>
+    </div>
+  </section>
+  <section id="termine" hidden>
+    <div class="kopfzeile"><p>Videos und Audiodateien einlesen. ymshNokta holt nur den Ton heraus und ordnet die Dateien nach Datum, Uhrzeit und Stimmen zu Terminen. Die Originale bleiben unverändert.</p><button class="knopf" id="tordner">Ordner wählen</button><button class="knopf" id="tdateien">Dateien wählen</button></div>
+    <div id="terminliste"></div>
+    <div id="terminfuss" hidden><p id="tstand"></p><button class="link" id="tleeren">Liste leeren</button><button class="knopf haupt" id="tlos"></button></div>
+  </section>
+  <section id="aufnahme">
+    <div class="titel">
+      <label><input id="kurs" list="kurse" placeholder="Kurs oder Projekt" aria-label="Kurs oder Projekt" maxlength="120"></label><datalist id="kurse"></datalist>
+      <label><input id="titel" placeholder="Titel (optional)" aria-label="Titel" maxlength="160"></label>
+    </div>
+    <div class="uhr">
+      <button id="rec" aria-label="Aufnahme starten"></button>
+      <div class="zeit ruht" id="zeit">0:00:00</div>
+      <button class="knopf" id="pause" hidden>Pause</button>
+      <button class="knopf" id="anz" aria-pressed="false" title="Kleine Anzeige mit Pegel und Aufnahmestatus über allen Fenstern">Pegelanzeige</button>
+    </div>
+    <div id="spuren"></div>
+    <div id="mehrzeile"><button class="knopf" id="mikrein" hidden>Mikrofon hinzufügen</button><button class="knopf" id="mehr">Weitere Systemspur</button><p id="doppelt"></p></div>
+    <div id="test"><p id="testtext">Prüft, ob der Systemsound wirklich ankommt.</p><button class="knopf" id="testton">Testton abspielen</button></div>
+  </section>
+  <section id="ansicht" hidden>
+    <div class="titel" style="margin-top:0">
+      <label><input id="akurs" list="kurse" placeholder="Kurs oder Projekt" aria-label="Kurs oder Projekt" maxlength="120"></label>
+      <label><input id="atitel" placeholder="Titel" aria-label="Titel" maxlength="160"></label>
+    </div>
+    <p class="fakten" id="fakten"></p>
+    <div class="unten" id="sendzeile"><button class="knopf haupt" id="nauf">An Notiz-App senden</button><button class="knopf" id="nseite" hidden>In Notion öffnen</button></div>
+    <div id="vorschlag" hidden><p></p><button class="knopf" id="vja"></button><button class="knopf" id="vnein">Passt so</button></div>
+    <div id="fertig">
+      <div id="deck"><div class="spieler"><button id="play" aria-label="Abspielen"></button><output id="stelle"></output><button id="mit" aria-pressed="false" title="Die aktuelle Zeile beim Abspielen verfolgen, Wellenform unten am Fenster"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></svg>Mitlaufen</button></div>
+      <div id="wellen"></div></div>
+      <div id="skript"></div>
+    </div>
+    <div class="unten"><button class="knopf" id="fuegen" hidden>Mit anderer zusammenfügen</button><button class="knopf" id="zeigen">Dateien zeigen</button><button class="knopf gefahr" id="loeschen">Löschen</button></div>
+    <div id="ereignisse"></div>
+  </section>
+</main>
+<div id="meldungen" role="status" popover="manual"></div>
+<dialog id="handy"><h3>Handy verbinden</h3><p id="htext"></p><div id="hfrage" hidden><p id="hwer"></p><p id="hzahl"></p><div class="fuss"><button class="knopf" id="hnein">Ablehnen</button><button class="knopf" id="hja">Ja, verbinden</button></div></div><div id="qr" hidden></div><section id="hfunde"></section><section id="hliste"></section><label id="hname">Name dieses Rechners<input id="hnamefeld" maxlength="40"></label><div class="fuss"><button class="knopf" id="hneu">Neues Handy verbinden</button><button class="knopf" id="hzu">Schließen</button></div></dialog>
+<dialog id="recht"><p>Nimm Gespräche und Vorlesungen nur auf, wenn alle Beteiligten einverstanden sind. Heimliche Aufnahmen des nicht öffentlich gesprochenen Wortes sind in Deutschland strafbar (§ 201 StGB).</p><div><button class="knopf" id="rechtok">Verstanden</button></div></dialog>
+<dialog id="notion"><h3></h3><div id="ninhalt"></div><div class="fuss"></div></dialog>
+<dialog id="update"><h3>Updates</h3><div id="uinhalt"></div><div class="fuss"></div></dialog>
+<dialog id="rechte"><h3>Freigaben</h3><section id="rliste"></section><p id="rneu" hidden>Schon erlaubt, aber hier fehlt es noch? Dann ymshNokta neu starten.</p><div><button class="knopf" id="rstart" hidden>Neu starten</button><button class="knopf" id="rzu">Schließen</button></div></dialog>
+<dialog id="zfdialog"><h3>Stil der Zusammenfassung</h3><p>So soll sie klingen. Beschreib den Ton und füg gern ein paar Sätze von dir als Probe ein. Alles bleibt auf diesem Rechner.</p><textarea id="zftext" rows="14" aria-label="Stil der Zusammenfassung"></textarea><div><button class="knopf" id="zfzu">Abbrechen</button><button class="knopf haupt" id="zfok">Speichern</button></div></dialog>
+<dialog id="wahl"><h3></h3><section class="reihe"></section><div><button class="knopf" id="wahlzu">Abbrechen</button></div></dialog>
+<dialog id="frage"><p></p><label><input type="checkbox" id="nie">Nicht mehr fragen</label><div><button class="knopf" value="0">Abbrechen</button><button class="knopf gefahr" value="1">Löschen</button></div></dialog>
+<script src="/bedienung.js"></script>
+<script>
+"use strict";
+const $ = i => document.getElementById(i), el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e };
+const ROLLEN = ["mikrofon", "system", "system2", "system3", "system4"], FARBE = {mikrofon: "--mik", system: "--sys", system2: "--sys2", system3: "--sys3", system4: "--sys4"};
+const NAME = {mikrofon: "Mikrofon", system: "Systemsound", system2: "Systemsound 2", system3: "Systemsound 3", system4: "Systemsound 4"};
+const farbe = r => getComputedStyle(document.documentElement).getPropertyValue(FARBE[r]);
+const uhrzeit = s => { s = Math.max(0, Math.floor(s)); return `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, 0)}:${String(s % 60).padStart(2, 0)}` };
+const K = new URLSearchParams(location.search).get("k");
+async function api(p, d) {
+  const r = await fetch("/api/" + p, d === undefined ? {headers: {"X-Mitschrift": K}} : {method: "POST", headers: {"Content-Type": "application/json", "X-Mitschrift": K}, body: JSON.stringify(d)});
+  const j = await r.json(); if (!r.ok) throw Error(j.fehler); return j;
+}
+function melde(text, ernst) { const d = el("div", {textContent: text, className: ernst ? "ernst" : ""}); $("meldungen").append(d); try { $("meldungen").hidePopover(); $("meldungen").showPopover() } catch { /* ältere Browser */ } setTimeout(() => d.remove(), ernst ? 20000 : 7000) }
+const tun = f => async (...a) => { try { await f(...a) } catch (e) { melde(e.message, true) } };
+
+let stand = null, geraete = null, seite = "aufnahme", liste = [], offen = null, hinweis = null, spurUI = {}, zuletztBau = null, notion = null;
+
+/* ---- Pegel und Quellen ---- */
+const db = x => x > 1e-6 ? 20 * Math.log10(x) : -120;
+function urteil(q, u) {
+  if (!q || q.zustand === "startet") return ["Verbinde", ""];
+  if (q.zustand !== "läuft") return [q.text || "Getrennt", "rot"];
+  const t = performance.now(), d = db(q.pegel);
+  if (d > -1) u.clip = t;
+  if (d > -60) u.ton = t;
+  u.max = Math.max(d, (u.max ?? -120) - .18);
+  if (t - (u.clip ?? -9e9) < 1500) return ["Übersteuert", "rot"];
+  if (t - (u.ton ?? -9e9) > 2500) return [u.rolle === "mikrofon" ? "Kein Pegel" : "Gerade still", u.rolle === "mikrofon" ? "warn" : ""];
+  return u.max < -38 ? ["Sehr leise", "warn"] : ["Pegel gut", "gut"];
+}
+const spurName = r => stand?.spurnamen?.[r] || NAME[r];
+function spurTitel(r) {
+  const h = el("h2", {className: "um", textContent: spurName(r), title: "Klick benennt die Spur um", tabIndex: 0});
+  const auf = () => {
+    const i = el("input", {className: "spurname", value: spurName(r), maxLength: 30, placeholder: NAME[r], ariaLabel: "Name der Spur"}); let zu = false;
+    const ende = tun(async nehmen => { if (zu) return; zu = true; const neu = i.value.trim() === NAME[r] ? "" : i.value.trim(), alt = stand.spurnamen?.[r] || ""; i.replaceWith(h); if (nehmen && neu !== alt) { merke(() => setzeName(r, alt), () => setzeName(r, neu)); await setzeName(r, neu) } });
+    i.onblur = () => ende(true); i.onkeydown = e => { if (e.key === "Enter") ende(true); if (e.key === "Escape") { e.preventDefault(); ende(false) } };
+    h.replaceWith(i); i.focus(); i.select();
+  };
+  h.onclick = auf; h.onkeydown = e => { if (e.key === "Enter") auf() };
+  return h;
+}
+async function setzeName(r, name) {
+  const n = {...stand.spurnamen, [r]: name}; if (!name) delete n[r];
+  await api("einstellen", {spurnamen: n}); stand.spurnamen = n; if (spurUI[r]) spurUI[r].titel.textContent = spurName(r);
+}
+function baueSpuren() {
+  $("spuren").replaceChildren(); const alt = spurUI; spurUI = {};
+  for (const r of ROLLEN.filter(r => stand.spuren[r])) {
+    const wahl = el("select", {ariaLabel: NAME[r] + " Quelle"}), kanal = el("select", {ariaLabel: "Kanal", hidden: true}),
+      u = {rolle: r, wahl, kanal, urteil: el("div", {className: "urteil"}), leinwand: el("canvas"), balken: el("div"), spitze: el("i"), verlauf: alt[r]?.verlauf || []},
+      weg = u.weg = el("button", {className: "weg", textContent: "×", title: "Spur entfernen", ariaLabel: NAME[r] + " entfernen"});
+    const s = el("div", {className: "spur"}, el("header", {}, u.titel = spurTitel(r), wahl, kanal, u.urteil, weg), u.leinwand, el("div", {className: "pegel"}, u.balken, u.spitze));
+    weg.onclick = tun(() => api("einstellen", {spur_weg: r}));
+    s.style.setProperty("--f", `var(${FARBE[r]})`);
+    wahl.onchange = tun(() => waehle(r, true)); kanal.onchange = tun(() => waehle(r, false));
+    $("spuren").append(s); spurUI[r] = u; fuelleWahl(r);
+  }
+  const n = Object.keys(stand.spuren).filter(r => r !== "mikrofon").length; $("test").hidden = !n; $("mehr").hidden = n > 3; $("mehr").textContent = n ? "Weitere Systemspur" : "Systemspur hinzufügen"; $("mikrein").hidden = !!stand.spuren.mikrofon; pruefeDoppelt();
+}
+function pruefeDoppelt() {
+  const w = Object.entries(stand.spuren).filter(([r]) => r !== "mikrofon").map(([, q]) => q), alles = w.some(q => q.art === "ausgabe"), prog = w.filter(q => q.art === "programm").map(q => q.id.replace(/\.exe$/i, ""));
+  const doppelt = new Set(w.map(q => q.art + q.id)).size < w.length;
+  $("doppelt").textContent = doppelt ? "Zwei Spuren nehmen dieselbe Quelle auf." : alles && prog.length ? `${prog.join(" und ")} ${prog.length > 1 ? "sind" : "ist"} auch in der Spur mit dem Ausgabegerät zu hören. Für saubere Trennung überall „Nur ein Programm“ wählen.` : "";
+}
+function fuelleWahl(r) {
+  const u = spurUI[r]; if (!u || !geraete) return;
+  const w = stand.spuren[r], l = r === "mikrofon" ? geraete.mikrofone : geraete.system;
+  const std = r === "mikrofon" ? geraete.std_mikrofon : geraete.std_ausgabe;
+  const o = (g, t) => el("option", {value: JSON.stringify([g.art, g.id]), textContent: t});
+  u.wahl.replaceChildren(o({art: r === "mikrofon" ? "mikrofon" : "ausgabe", id: ""}, "Standard" + (std ? ` (${std})` : "")));
+  const gr = (t, x) => { if (x.length) u.wahl.append(el("optgroup", {label: t}, ...x.map(g => o(g, g.name)))) };
+  gr(r === "mikrofon" ? "Mikrofone" : "Ausgabegeräte", l.filter(g => g.art !== "programm"));
+  gr("Nur ein Programm", l.filter(g => g.art === "programm"));
+  const v = JSON.stringify([w.art, w.id]);
+  if (![...u.wahl.options].some(x => x.value === v)) u.wahl.append(o(w, `${w.id} (fehlt gerade)`));
+  u.wahl.value = v;
+  const g = r === "mikrofon" && l.find(g => g.id === (w.id || std)); u.kanal.hidden = !g || g.kanaele < 2;
+  if (g) { u.kanal.replaceChildren(el("option", {value: 0, textContent: "Kanal 1 und 2 gemischt"}), ...Array.from({length: Math.min(g.kanaele, 8)}, (_, i) => el("option", {value: i + 1, textContent: `Nur Kanal ${i + 1}`}))); u.kanal.value = w.kanal || 0 }
+}
+async function waehle(r, neu) {
+  const [art, id] = JSON.parse(spurUI[r].wahl.value), w = {art, id};
+  if (r === "mikrofon") w.kanal = neu ? 0 : +spurUI[r].kanal.value;
+  await api("einstellen", r === "mikrofon" ? {mikrofon: w} : {system: {rolle: r, quelle: w}}); stand.spuren[r] = w; spurUI[r].ton = null; fuelleWahl(r); pruefeDoppelt();
+}
+let laedt = false;
+async function ladeGeraete() {
+  if (laedt) return; laedt = true;
+  try {
+    const g = await api("geraete"), gleich = JSON.stringify(g) === JSON.stringify(geraete); geraete = g;
+    if (g.fehler) melde(g.fehler, true);
+    if (gleich) return;
+    $("ordner").textContent = "\u200e" + g.ordner; $("ordner").title = g.ordner; $("ean").checked = g.eingang.an; $("blip").hidden = !g.eingang.blip || (g.eingang.an && g.eingang.ordner === g.eingang.blip); $("ean").parentElement.title = "Liest neue Dateien aus diesem Ordner von selbst ein: " + g.eingang.ordner; kursliste();
+    for (const r in spurUI) if (![spurUI[r].wahl, spurUI[r].kanal].includes(document.activeElement)) fuelleWahl(r);
+  } finally { laedt = false }
+}
+function groesse(c) { const r = devicePixelRatio, w = Math.round(c.clientWidth * r), h = Math.round(c.clientHeight * r); if (c.width !== w || c.height !== h) { c.width = w; c.height = h } return [c.getContext("2d"), w, h, r] }
+const hoehe = d => Math.max(0, (d + 60) / 60);
+const SPALTE = 95;
+function maleLive(u, rest) {   // rest 0..1: wie weit die neue Spalte schon hereingerückt ist
+  const [g, w, h, r] = groesse(u.leinwand), b = 3 * r, n = Math.floor(w / b) + 2; g.clearRect(0, 0, w, h);
+  g.fillStyle = u.farbe ??= farbe(u.rolle); const v = u.verlauf, l = v.length;
+  for (let i = Math.max(0, l - n); i < l; i++) { const x = v[i], a = Math.max(r, x.h * h * .96); g.globalAlpha = x.a ? 1 : .35; g.fillRect(w - (l - i - 1 + rest) * b, (h - a) / 2, 2 * r, a) }
+}
+/* Läuft mit der Bildwiederholrate des Bildschirms, die Messwerte kommen alle 30 ms */
+let letztesBild = 0, letzteSpalte = 0;
+function bild(t) {
+  requestAnimationFrame(bild);
+  const dt = Math.min(100, t - letztesBild); letztesBild = t;
+  if (seite !== "aufnahme" || !stand) return;
+  const a = stand.aufnahme, neu = t - letzteSpalte >= SPALTE; if (neu) letzteSpalte = t - letzteSpalte > 2 * SPALTE ? t : letzteSpalte + SPALTE;
+  for (const r in spurUI) {
+    const u = spurUI[r], z = hoehe(db(stand.quellen[r]?.pegel ?? 0)); u.hoch = Math.max(u.hoch ?? 0, z);
+    u.y = (u.y ?? 0) + (z - (u.y ?? 0)) * (1 - Math.exp(-dt / (z > (u.y ?? 0) ? 12 : 70)));
+    if (z >= (u.sp ?? 0)) { u.sp = z; u.spT = t } else if (t - u.spT > 900) u.sp = Math.max(z, u.sp - dt / 1600);
+    if (neu) { u.verlauf.push({h: u.hoch, a: !!a && !a.pause}); u.hoch = 0; if (u.verlauf.length > 2000) u.verlauf.splice(0, 500) }
+    u.balken.style.transform = `scaleX(${Math.min(1, u.y)})`; u.spitze.style.transform = `translateX(${Math.min(1, u.sp) * 100}%)`; u.spitze.hidden = u.sp < .03;
+    maleLive(u, Math.min(1, (t - letzteSpalte) / SPALTE));
+  }
+}
+requestAnimationFrame(bild);
+
+/* ---- Takt ---- */
+async function takt() {
+  try {
+    const sicht = seite === "aufnahme" && !document.hidden, s = stand = await api("stand" + (sicht ? "?pegel=1" : ""));
+    if (hinweis === null) hinweis = s.hinweise.at(-1)?.nr ?? 0;
+    for (const h of s.hinweise) if (h.nr > hinweis) { melde(h.text, h.ernst); hinweis = h.nr }
+    const bau = "" + Object.keys(s.spuren); if (bau !== zuletztBau) { zuletztBau = bau; baueSpuren() }
+    const a = s.aufnahme;
+    $("mikrein").disabled = !!a; if (document.activeElement !== $("sparen")) $("sparen").checked = s.sparen; if (document.activeElement !== $("fragel")) $("fragel").checked = s.frage_loeschen;
+    $("rec").classList.toggle("an", !!a); $("rec").setAttribute("aria-label", a ? "Aufnahme stoppen" : "Aufnahme starten");
+    $("anz").ariaPressed = !!s.anzeige;
+    $("zeit").textContent = uhrzeit(a?.zeit ?? 0); $("zeit").classList.toggle("ruht", !a || a.pause);
+    $("pause").hidden = !a; $("pause").textContent = a?.pause ? "Weiter aufnehmen" : "Pause"; $("pause").dataset.an = a?.pause ? "" : "1";
+    const ha = s.handy, im = s.import || (ha && {datei: "von " + ha.datei, p: ha.p, warten: 0, empfang: true}); $("importlauf").hidden = !im; if (im) $("importlauf").textContent = a && !im.p && !im.empfang ? `Import startet nach der Aufnahme` : `${im.empfang ? "Empfange" : "Importiere"} ${im.datei}, ${Math.round(im.p * 100)} %` + (im.warten ? `, ${im.warten} weitere` : "");
+    $("neuzeit").textContent = a ? uhrzeit(a.zeit) : ""; $("ordnerwahl").disabled = !!a; zeigeNeu();
+    document.title = a ? uhrzeit(a.zeit) + " · ymshNokta" : "ymshNokta";
+    for (const r in spurUI) { spurUI[r].weg.hidden = !!a || Object.keys(s.spuren).length < 2; if (spurUI[r].titel.textContent !== spurName(r)) spurUI[r].titel.textContent = spurName(r) }
+    const ml = s.transkripte?._modelle, mz = ml && (ml.zustand === "fehler" || /^Lade/.test(ml.text)); $("modelllauf").hidden = !mz; if (mz) $("modelllauf").textContent = ml.zustand === "fehler" ? `Sprachmodell nicht geladen: ${ml.text}` : `${ml.text}, ${Math.round(ml.p * 100)} %`;
+    const tr = offen && s.transkripte?.[offen.id]; if (tr && seite === "ansicht" && (tr.zustand === "läuft" || tr.zustand === "wartet")) zeigeFortschritt(tr);
+    if (s.mitlaufen !== undefined && !mitGelesen) { mitGelesen = true; dock(s.mitlaufen, false) }
+    if (sicht) {
+      const t = performance.now();
+      for (const r in spurUI) {
+        const u = spurUI[r], q = s.quellen[r], d = db(q?.pegel ?? 0), [text, k] = urteil(q, u);
+        const wert = q?.zustand === "läuft" && d > -90 ? `${text}, ${Math.round(d)} dB` : text;
+        if (!u.tText || t - u.tText > 300) { u.tText = t; u.urteil.textContent = wert; u.urteil.className = "urteil " + k; u.wahl.title = q?.name || "" }
+      }
+    }
+    verbunden = true;
+  } catch (e) { if (verbunden) { verbunden = false; melde("Verbindung zur App verloren", true) } }
+  setTimeout(takt, seite === "aufnahme" && !document.hidden ? 30 : Object.keys(stand?.transkripte || {}).length ? 250 : 500);
+}
+let verbunden = true, mitGelesen = false;
+
+/* ---- Liste ---- */
+const name = m => m.titel || m.ki_titel || m.kurs || "Aufnahme";
+const WEG = '<svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10.5 10.5v5M13.5 10.5v5"/></svg>', HIN = '<svg viewBox="0 0 24 24"><path d="M12 19V6M6.5 11.5L12 6l5.5 5.5"/></svg>';
+let gewaehlt = new Set, zuletztGewaehlt = null; const loeschbar = m => m.status !== "aufnahme" && !m.fremd;
+function zeigeAuswahl() {
+  for (const i of [...gewaehlt]) if (!liste.some(m => m.id === i && loeschbar(m))) gewaehlt.delete(i); const l = liste.filter(m => gewaehlt.has(m.id)), n = l.length;
+  $("liste").classList.toggle("waehlt", !!n); $("auswahl").hidden = !n; $("auswahl").querySelector("b").textContent = n === 1 ? "1 Aufnahme ausgewählt" : `${n} Aufnahmen ausgewählt`; $("asenden").hidden = !l.some(m => m.transkript?.zustand === "fertig"); $("askript").hidden = !l.some(m => m.status === "fertig" && !["fertig", "läuft", "wartet"].includes(m.transkript?.zustand));
+}
+function waehleAus(m, an, bis) {
+  if (bis && zuletztGewaehlt) { const s = liste.map(x => x.id), [a, b] = [s.indexOf(zuletztGewaehlt), s.indexOf(m.id)].sort((x, y) => x - y); for (const x of liste.slice(a, b + 1)) if (loeschbar(x)) an ? gewaehlt.add(x.id) : gewaehlt.delete(x.id) } else an ? gewaehlt.add(m.id) : gewaehlt.delete(m.id);
+  zuletztGewaehlt = m.id; zeigeListe();
+}
+/* Fragt einmal, auch bei vielen. Alles landet im Papierkorb. */
+async function loesche(l) {
+  if (!l.length) return;
+  if (stand?.frage_loeschen !== false) {
+    $("frage").querySelector("p").textContent = l.length === 1 ? `„${name(l[0])}“ (${uhrzeit(l[0].dauer)}) in den Papierkorb legen?` : `${l.length} Aufnahmen in den Papierkorb legen?`; $("nie").checked = false; $("frage").returnValue = "0"; $("frage").showModal();
+    await new Promise(f => $("frage").onclose = f); if ($("frage").returnValue !== "1") return; if ($("nie").checked) { stand.frage_loeschen = false; await api("einstellen", {frage_loeschen: false}); melde("Es wird nicht mehr gefragt. In den Einstellungen unter Speicher kannst du das wieder einschalten.") }
+  }
+  if (offen && l.some(m => m.id === offen.id)) { halt(); gehe("aufnahme") } let fehler = null, n = 0;
+  for (const m of l) try { await api("loeschen", {id: m.id}); gewaehlt.delete(m.id); n++ } catch (e) { fehler = e }
+  listeAlt = ""; await ladeListe(); if (stand?.frage_loeschen === false && n) melde(n === 1 ? "Liegt im Papierkorb." : `${n} Aufnahmen liegen im Papierkorb.`); if (fehler) throw fehler;
+}
+const tag = d => { const h = new Date(); h.setHours(0, 0, 0, 0); const x = new Date(d); x.setHours(0, 0, 0, 0); const n = Math.round((h - x) / 864e5);
+  return n === 0 ? "Heute" : n === 1 ? "Gestern" : d.toLocaleDateString("de-DE", {weekday: "short", day: "numeric", month: "long", year: x.getFullYear() === h.getFullYear() ? undefined : "numeric"}) };
+const ZUSTAND = {aufnahme: "nimmt auf", verarbeitung: "wird gesichert", fehler: "Fehler"};
+function zeigeListe() {
+  const f = $("suche").value.toLowerCase(), l = liste.filter(m => `${m.titel} ${m.kurs} ${m.start}`.toLowerCase().includes(f)); let t; const k = [];
+  for (const m of l) {
+    const d = new Date(m.start), g = tag(d); if (g !== t) k.push(el("div", {className: "tag", textContent: t = g}));
+    const z = d.toLocaleTimeString("de-DE", {hour: "2-digit", minute: "2-digit"});
+    const b = el("button", {className: "eintrag" + (offen?.id === m.id && seite === "ansicht" ? " an" : "")}, el("b", {textContent: name(m)}),
+      el("small", {textContent: [z, m.status === "fertig" ? uhrzeit(m.dauer) + ({läuft: ` · Transkript ${Math.round((m.transkript?.p ?? 0) * 100)} %`, wartet: " · Transkript wartet", fehler: " · Transkript fehlgeschlagen"}[m.transkript?.zustand] ?? "") : (ZUSTAND[m.status] + (m.fremd ? " (anderes Gerät)" : "")), m.titel && m.kurs].filter(Boolean).join(" · ")}));
+    b.onclick = tun(ev => ev.ctrlKey || ev.metaKey || ev.shiftKey ? loeschbar(m) && waehleAus(m, !gewaehlt.has(m.id), ev.shiftKey) : m.status === "aufnahme" && !m.fremd ? gehe("aufnahme") : oeffne(m));
+    const x = el("div", {className: "reihe1" + (b.classList.contains("an") ? " an" : "")}, b); k.push(x); if (!loeschbar(m)) { b.style.paddingLeft = "29px"; continue }
+    const h = el("input", {type: "checkbox", className: "haken", checked: gewaehlt.has(m.id), ariaLabel: `„${name(m)}“ auswählen`}); h.onclick = ev => waehleAus(m, h.checked, ev.shiftKey); x.prepend(h);
+    if (m.transkript?.zustand === "fertig") { const n = el("button", {className: "tat", title: m.notion ? "Noch einmal an Notion senden" : "An Notion senden", ariaLabel: `„${name(m)}“ an Notion senden`, innerHTML: HIN}); n.onclick = tun(async () => { await oeffne(m); $("nauf").click() }); x.append(n) }
+    const w = el("button", {className: "tat gefahr", title: "Löschen", ariaLabel: `„${name(m)}“ löschen`, innerHTML: WEG}); w.onclick = tun(() => loesche([m])); x.append(w);
+  }
+  if (!k.length) k.push(el("p", {className: "leer", textContent: f ? "Nichts gefunden." : "Hier erscheinen deine Aufnahmen."}));
+  $("liste").replaceChildren(...k); zeigeAuswahl();
+}
+const auswahlListe = () => liste.filter(m => gewaehlt.has(m.id));
+let listeAlt = ""; const dateien = m => m.spuren.map(s => s.datei).join();
+async function ladeListe() {
+  const l = await api("liste"), j = JSON.stringify(l); if (j === listeAlt) return; listeAlt = j; liste = l; zeigeListe();
+  if (offen && seite === "ansicht") { const m = l.find(m => m.id === offen.id); if (!m) gehe("aufnahme"); else if (m.status !== offen.status || (!spielt && dateien(m) !== dateien(offen))) await oeffne(m); else { const v = offen.transkript?.zustand; offen.transkript = m.transkript; offen.vorschlag = m.vorschlag; offen.notion = m.notion; zeigeRand(); if (m.transkript || v) zeigeTranskript(v !== m.transkript?.zustand) } }
+}
+function gehe(s) {
+  seite = s; for (const x of ["aufnahme", "termine", "ansicht", "diktat", "woerter"]) $(x).hidden = s !== x; $("modi").hidden = s === "ansicht";
+  for (const b of $("modi").querySelectorAll(":scope>button")) { b.classList.toggle("an", b.dataset.s === s); b.setAttribute("aria-pressed", b.dataset.s === s) }
+  setzePille(); zeigeNeu();
+  if (s !== "ansicht") { halt(); offen = null } if (s === "aufnahme") ladeGeraete().catch(() => {}); if (s === "termine") { tFassung = -1; ladeTermine() } if (s === "woerter") { ladeDiktat(); ladeVorlagen() } if (s === "diktat") { ladeDiktat(); api("diktat?geraete=1").then(d => { dmikros = d.mikrofone }).catch(() => {}) }      // Geräte dauern Sekunden, die Ansicht wartet nicht darauf
+  zeigeListe();
+}
+function kursliste() { const n = notion?.gruppen?.flatMap(g => g.kurse.map(k => k.titel)) || []; $("kurse").replaceChildren(...[...new Set([...(geraete?.kurse || []), ...n])].filter(Boolean).map(k => el("option", {value: k}))) }
+
+/* Links oben: auf der Startseite und während einer Aufnahme „Aufnahme“, sonst „Home“ */
+function zeigeNeu() {
+  const laeuft = !!stand?.aufnahme, home = !laeuft && seite !== "aufnahme", b = $("neu");
+  b.classList.toggle("home", home); b.classList.toggle("laeuft", laeuft); b.setAttribute("aria-label", home ? "Home" : "Aufnahme");
+}
+const pille = el("div", {id: "pille", ariaHidden: "true"}, ...[...$("modi").children].map(b => el("span", {textContent: b.textContent})));
+$("modi").append(pille);
+function setzePille(sofort) {
+  const b = $("modi").querySelector("button.an"), m = $("modi"); if (!b || !m.offsetWidth) return;
+  pille.classList.toggle("sofort", !!sofort);
+  pille.style.clipPath = `inset(${b.offsetTop}px ${m.clientWidth - b.offsetLeft - b.offsetWidth}px ${m.clientHeight - b.offsetTop - b.offsetHeight}px ${b.offsetLeft}px round 16px)`;
+}
+new ResizeObserver(() => setzePille(true)).observe($("modi"));
+
+/* ---- Wiedergabe: zwei Spuren, gemeinsam gesteuert ---- */
+let ton = {}, wellen = {}, spielt = false;
+const haupt = () => Object.values(ton)[0];
+function halt() { spielt = false; for (const a of Object.values(ton)) { a.pause(); a.removeAttribute("src"); a.load() } ton = {}; }
+const PLAY = '<svg viewBox="0 0 18 18"><path d="M4 2l12 7-12 7z"/></svg>', STOP = '<svg viewBox="0 0 18 18"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg>';
+async function oeffne(m) {
+  halt(); offen = m; misch.solo.clear(); misch.mute.clear(); gehe("ansicht"); zeigeTranskript(); $("akurs").value = m.kurs; $("atitel").value = m.titel;
+  const d = new Date(m.start);
+  $("fakten").textContent = [d.toLocaleString("de-DE", {dateStyle: "full", timeStyle: "short"}) + " Uhr", uhrzeit(m.dauer), m.teile?.length > 1 && `${m.teile.length} Teile`, m.modus === "import" && "eingelesen", m.von].filter(Boolean).join(" · ")
+    + (m.status === "fertig" ? "" : m.status === "fehler" ? `. Fehler: ${m.fehler}. Die Rohaufnahme liegt noch im Ordner.` : m.fremd ? ". Läuft noch auf dem anderen Gerät." : ". Wird gerade gesichert.");
+  $("fertig").hidden = m.status !== "fertig"; $("loeschen").hidden = !!m.fremd; $("wellen").replaceChildren(); wellen = {};
+  $("ereignisse").replaceChildren(...m.ereignisse.map(e => { const b = el("button", {textContent: uhrzeit(e.t)}); b.onclick = () => springe(e.t); const n = (m.teile || []).findIndex((t, i) => i && Math.abs(t.t - e.t) < .2 && e.text.startsWith("Teil ")), k = [b, e.text];
+    if (n > 0) { const x = el("button", {className: "link", textContent: "Ab hier abtrennen", style: "margin-left:12px"}); x.onclick = tun(() => langsam(x, "Trennt", () => trenne(m, n))); k.push(x) } return el("div", {}, ...k) })); zeigeRand(); $("ereignisse").hidden = !m.ereignisse.length;
+  if (m.status !== "fertig") return;
+  const p = await api("pegel?id=" + encodeURIComponent(m.id)); if (offen !== m) return;
+  for (const s of m.spuren) {
+    const r = s.rolle, a = ton[r] = new Audio(`/ton?id=${encodeURIComponent(m.id)}&rolle=${r}&d=${encodeURIComponent(s.datei)}&k=${K}`); a.preload = "metadata"; a.onended = () => { if (a === haupt()) spiele(false) };
+    a.onerror = () => { if (offen === m && a.src) melde(`${s.titel || NAME[r]} lässt sich nicht abspielen`, true) };
+    const c = el("canvas"), knopf = (k, t) => { const b = el("button", {className: k, textContent: t, ariaPressed: "false"}); b.onclick = () => { const m = misch[k]; m.has(r) ? m.delete(r) : m.add(r); mische() }; return b };
+    c.onpointerdown = e => { const f = x => { const q = c.getBoundingClientRect(); springe(Math.min(1, Math.max(0, (x.clientX - q.left) / q.width)) * m.dauer) }; f(e); c.setPointerCapture(e.pointerId); c.onpointermove = f };
+    c.onpointerup = c.onpointercancel = () => c.onpointermove = null;
+    const k = el("div", {className: "spur welle"}, el("header", {}, el("h2", {textContent: s.titel || spurName(r)}), el("span", {textContent: s.name, style: "color:var(--matt)"}), el("div", {className: "sm"}, knopf("solo", "Solo"), knopf("mute", "Mute"))), c); k.dataset.r = r;
+    k.style.setProperty("--f", `var(${FARBE[r]})`); $("wellen").append(k); wellen[r] = {c, p: p[r] || []};
+  }
+  $("play").innerHTML = PLAY; male();
+}
+function springe(t) { if (offen?.status !== "fertig") return; for (const a of Object.values(ton)) a.currentTime = Math.min(t, offen.dauer - .05); male() }
+async function spiele(an) { spielt = an; $("play").innerHTML = an ? STOP : PLAY; $("play").setAttribute("aria-label", an ? "Anhalten" : "Abspielen");
+  if (!an) return Object.values(ton).forEach(a => a.pause());
+  if (haupt().currentTime >= offen.dauer - .2) springe(0);
+  try { await Promise.all(Object.values(ton).map(a => a.play())) } catch (e) { if (e.name !== "AbortError") { spiele(false); throw e } } schleife() }
+const misch = {solo: new Set, mute: new Set};
+function mische() {   // Solo schlägt Mute, wie am Mischpult
+  for (const k of $("wellen").children) { const r = k.dataset.r, an = misch.solo.size ? misch.solo.has(r) : !misch.mute.has(r); if (ton[r]) ton[r].muted = !an; k.classList.toggle("still", !an);
+    for (const x of ["solo", "mute"]) k.querySelector("." + x).ariaPressed = misch[x].has(r) }
+}
+let abgleich = 0;
+function schleife() { if (!spielt) return; male(); const [a, ...rest] = Object.values(ton), t = performance.now();
+  if (t - abgleich > 1000) for (const b of rest) if (Math.abs(a.currentTime - b.currentTime) > .08) { abgleich = t; b.currentTime = a.currentTime } requestAnimationFrame(schleife) }
+function male() {
+  if (!offen || !haupt()) return; const t = haupt().currentTime || 0;
+  folge(t); $("stelle").replaceChildren(uhrzeit(t) + " ", el("small", {textContent: "von " + uhrzeit(offen.dauer)}));
+  for (const r in wellen) { const {c, p} = wellen[r], [g, w, h, q] = groesse(c), b = 3 * q, n = Math.floor(w / b); g.clearRect(0, 0, w, h); g.fillStyle = farbe(r); const x0 = t / offen.dauer * w;
+    for (let i = 0; i < n; i++) { let m = 0; for (let j = Math.floor(i / n * p.length); j < Math.max((i + 1) / n * p.length, Math.floor(i / n * p.length) + 1) && j < p.length; j++) m = Math.max(m, p[j]);
+      const a = Math.max(q, hoehe(db(m / 255)) * h * .96); g.globalAlpha = i * b < x0 ? 1 : .4; g.fillRect(i * b, (h - a) / 2, 2 * q, a) }
+    g.globalAlpha = 1; g.fillStyle = "#eceae5"; g.fillRect(Math.min(w - 2 * q, x0), 0, 1.5 * q, h) }
+}
+
+/* Mitlaufen: Player und Wellenform gleiten ans untere Ende, das Transkript folgt */
+let mitlaufen = false;
+function dock(an, weich = true) {
+  mitlaufen = an; $("mit").ariaPressed = an; const d = $("deck"), sp = d.querySelector(".spieler"); if (d.classList.contains("gedockt") === an) return;
+  const vor = (an ? sp : d).getBoundingClientRect().top; d.classList.toggle("gedockt", an); an ? $("skript").after(d) : $("skript").before(d); male();
+  if (!weich || !d.offsetParent && an || !dar.bewegung) return;
+  for (const e of an ? [d] : [sp, $("wellen")]) { const y = Math.max(-innerHeight, Math.min(innerHeight, vor - (an ? d : sp).getBoundingClientRect().top)) / (groesseWert / 100);
+    e.animate([{transform: `translateY(${y}px)`}, {transform: "none"}], {duration: 550, easing: "cubic-bezier(.3,.7,.2,1)"}) }
+}
+const zurZeile = () => zeilen[aktivZeile]?.scrollIntoView({block: "center", behavior: "smooth"});
+$("mit").onclick = tun(async () => { dock(!mitlaufen); vonHand = 0; if (mitlaufen) zurZeile(); await api("einstellen", {mitlaufen}) });
+
+/* ---- Transkript ---- */
+const STIMMEN = ["#ff8a5c", "#5cc8d6", "#c79bf2", "#e3c178", "#83cf8b", "#8fb0ff", "#f28fb1", "#b8c0cc"], SPRACHE = {auto: "Sprache erkennen", gemischt: "Mehrere Sprachen gemischt", de: "Deutsch", en: "Englisch", tr: "Türkisch", es: "Spanisch", it: "Italienisch", fr: "Französisch", pt: "Portugiesisch"};
+let skript = null, zeilen = [], aktivZeile = -1, selbstScroll = 0, vonHand = 0;
+const auswahl = (o, w, label) => { const x = el("select", {ariaLabel: label}, ...o.map(([v, t]) => el("option", {value: v, textContent: t}))); x.value = w; return x };
+function startleiste(text) {
+  const w = geraete?.transkript || {modell: "genau", sprache: "auto", trennen: true, anzahl: 0, geraeusche: true};
+  const m = auswahl([["genau", "Genau"], ["schnell", "Schnell"]], w.modell, "Genauigkeit"), s = auswahl(Object.entries(SPRACHE), w.sprache, "Sprache"),
+    n = auswahl([["0", "Personen erkennen"], ...[2, 3, 4, 5, 6, 7, 8].map(i => [i, `Genau ${i} Personen`]), ["aus", "Personen nicht trennen"]], w.trennen ? w.anzahl : "aus", "Personen"),
+    b = el("button", {className: "knopf", textContent: text}), a = el("input", {type: "checkbox", checked: geraete?.auto_transkript ?? true}), g = el("input", {type: "checkbox", checked: w.geraeusche !== false});
+  b.onclick = tun(async () => { const d = {modell: m.value, sprache: s.value, trennen: n.value !== "aus", anzahl: +n.value || 0, geraeusche: g.checked}; b.disabled = true; try { await api("transkribieren", {id: offen.id, ...d}) } finally { b.disabled = false } geraete.transkript = d; skript = null; await ladeListe() });
+  a.onchange = tun(async () => { await api("einstellen", {auto_transkript: a.checked}); geraete.auto_transkript = a.checked });
+  return el("div", {className: "startleiste"}, m, s, n, b, el("label", {title: "Lachen, Klopfen, Musik, *miau* und mehr"}, g, "Geräusche erkennen"), el("label", {}, a, "Neue Aufnahmen automatisch transkribieren"));
+}
+let skriptId = null;
+function zeigeFortschritt(t) {
+  const k = $("skript"), i = k.querySelector(".fortschritt i"); if (!i) return;
+  i.style.transform = `scaleX(${t.p})`; const laden = /^Lade/.test(t.text); k.querySelector(".fortschritt p").textContent = t.zustand === "wartet" ? (stand?.aufnahme ? "Startet nach der laufenden Aufnahme" : "Wartet") : `${t.text}, ${laden ? (t.p * 100).toFixed(1).replace(".", ",") : Math.round(t.p * 100)} %`;
+}
+async function zeigeTranskript(neu = true) {
+  const k = $("skript"), t = offen.transkript, id = offen.id; if (skriptId !== id) { skriptId = id; skript = null; zeilen = []; aktivZeile = -1; neu = true }
+  if (offen.status !== "fertig") return k.replaceChildren();
+  if (t?.zustand === "läuft" || t?.zustand === "wartet") {
+    if (neu || !k.querySelector(".fortschritt")) { const b = el("button", {className: "knopf", textContent: "Abbrechen"}); b.onclick = tun(async () => { await api("transkript_stopp", {id}); await ladeListe() }); k.replaceChildren(el("h3", {textContent: "Transkript"}), el("div", {className: "fortschritt"}, el("div", {}, el("i")), el("p"), b)); skript = null }
+    zeigeFortschritt(t); return;
+  }
+  if (!neu && k.childElementCount) return;
+  if (t?.zustand !== "fertig") return k.replaceChildren(el("h3", {textContent: "Transkript"}), ...(t?.zustand === "fehler" ? [el("p", {className: "fehlertext", textContent: t.text})] : []), startleiste(t ? "Noch einmal versuchen" : "Transkribieren"));
+  const d = await api("transkript?id=" + encodeURIComponent(id)); if (offen?.id !== id) return; skript = d; baueSkript();
+}
+function baueSkript() {
+  const k = $("skript"), leute = Object.keys(skript.sprecher), farbeVon = Object.fromEntries(leute.map((p, i) => [p, STIMMEN[i % STIMMEN.length]])), zeit = {}; aktivZeile = -1;
+  for (const a of skript.abschnitte) zeit[a.sprecher] = (zeit[a.sprecher] || 0) + a.bis - a.von;
+  const aendern = tun(async d => { skript = (await api("transkript_aendern", {id: offen.id, ...d})).wert; const y = $("ansicht").parentElement.scrollTop; baueSkript(); $("ansicht").parentElement.scrollTop = y });
+  const such = el("input", {placeholder: "Im Transkript suchen", ariaLabel: "Im Transkript suchen"}), kopie = el("button", {className: "link", textContent: "Kopieren"}), datei = el("button", {className: "link", textContent: "Als Textdatei"}), nochmal = el("button", {className: "link", textContent: "Neu transkribieren"}), leiste = startleiste("Neu transkribieren"); leiste.hidden = true;
+  kopie.onclick = tun(async () => { const t = (await api("transkript_text", {id: offen.id})).wert, f = el("textarea", {value: t}); document.body.append(f); f.select(); const ok = document.execCommand("copy"); f.remove(); if (!ok) await navigator.clipboard.writeText(t); melde("Transkript kopiert") });
+  datei.onclick = tun(async () => { await api("transkript_text", {id: offen.id}); await api("ordner_zeigen", {id: offen.id}) }); nochmal.onclick = () => leiste.hidden = !leiste.hidden;
+  const personen = el("div", {className: "personen"}, ...leute.map(p => { const i = el("input", {value: skript.sprecher[p], ariaLabel: "Name der Person", maxLength: 60}); i.size = Math.max(6, i.value.length); i.oninput = () => i.size = Math.max(6, i.value.length);
+    i.onkeydown = e => { if (e.key === "Enter") i.blur() }; i.onchange = () => i.value.trim() ? aendern({op: "name", sprecher: p, name: i.value}) : i.value = skript.sprecher[p];
+    const e = el("label", {title: "Namen ändern. Gleicher Name fasst zwei Personen zusammen."}, el("b"), i, el("small", {textContent: uhrzeit(zeit[p] || 0).replace(/^0:/, "")})); e.style.setProperty("--f", farbeVon[p]); return e }));
+  zeilen = skript.abschnitte.map((a, i) => {
+    const z = el("button", {className: "wann", textContent: uhrzeit(a.von)}), w = el("button", {className: "wer", textContent: skript.sprecher[a.sprecher], title: "Andere Person zuordnen"}), t = el("p", {textContent: a.text}), e = el("div", {className: "zeile"}, z, w, t);
+    e.style.setProperty("--f", farbeVon[a.sprecher]); z.onclick = () => springe(a.von);
+    w.onclick = ev => { ev.stopPropagation(); const auf = e.classList.contains("offen"); schliesseMenue(); if (auf) return; const m = el("div", {className: "menue"});
+      for (const p of leute) if (p !== a.sprecher) { const b = el("button", {textContent: skript.sprecher[p]}); b.style.setProperty("--f", farbeVon[p]); b.onclick = () => aendern({op: "zuordnen", i, sprecher: p}); m.append(b) }
+      const n = el("button", {textContent: "Neue Person"}); n.onclick = () => aendern({op: "zuordnen", i, sprecher: "neu"}); m.append(n); e.classList.add("offen"); e.append(m) };
+    t.onclick = ev => { if (t.isContentEditable || !getSelection().isCollapsed) return; const c = document.caretPositionFromPoint?.(ev.clientX, ev.clientY), r = c ? null : document.caretRangeFromPoint?.(ev.clientX, ev.clientY), kn = c ? c.offsetNode : r?.startContainer; if (!kn || !t.contains(kn)) return; const bis = new Range; bis.setStart(t, 0); bis.setEnd(kn, c ? c.offset : r.startOffset); const q = bis.toString().length; clearTimeout(t.warte); t.warte = setTimeout(() => { let n = -(a.w[0]?.[2].match(/^\s*/)[0].length ?? 0); for (const x of a.w) { n += x[2].length; if (q < n) return springe(x[0]) } }, 220) };
+    t.ondblclick = () => { clearTimeout(t.warte); t.textContent = a.text; t.contentEditable = "plaintext-only"; t.focus() };
+    t.onkeydown = ev => { if (!t.isContentEditable) return; if (ev.key === "Enter") { ev.preventDefault(); t.blur() } if (ev.key === "Escape") { t.textContent = a.text; t.blur() } };
+    t.onblur = () => { if (!t.isContentEditable) return; t.contentEditable = "false"; if (t.textContent.trim() !== a.text) aendern({op: "text", i, text: t.textContent}) };
+    return e });
+  const toene = (skript.geraeusche || []).map(a => { const z = el("button", {className: "wann", textContent: uhrzeit(a.von)}), e = el("div", {className: "zeile geraeusch"}, z, el("span"), el("p", {textContent: a.text})); z.onclick = () => springe(a.von); return [a, e] });
+  const alle = [...skript.abschnitte.map((a, i) => [a, zeilen[i]]), ...toene].sort((x, y) => x[0].von - y[0].von);
+  const liste = el("div", {className: "zeilen"}, ...alle.map(x => x[1]));
+  such.oninput = () => { const f = such.value.toLowerCase(); for (const [a, e] of alle) e.hidden = f && !a.text.toLowerCase().includes(f) };
+  k.replaceChildren(el("div", {className: "kopf"}, el("h3", {textContent: "Transkript"}), such, kopie, datei, nochmal), leiste, personen, el("p", {className: "tipp", textContent: "Klick auf ein Wort springt dorthin, Doppelklick bearbeitet den Text, Klick auf den Namen ordnet die Person neu zu."}), alle.length ? liste : el("p", {className: "leer", textContent: "Keine Sprache gefunden."}));
+}
+const schliesseMenue = () => document.querySelectorAll(".zeile.offen").forEach(e => { e.classList.remove("offen"); e.querySelector(".menue")?.remove() });
+addEventListener("click", schliesseMenue); addEventListener("wheel", () => vonHand = performance.now(), {passive: true});
+function zerlege(i, an) {   // nur die aktuelle Zeile bekommt je Wort ein eigenes Element
+  const p = zeilen[i]?.querySelector("p"); if (!p || p.isContentEditable) return; const x = skript.abschnitte[i];
+  if (!an) return void (p.textContent = x.text);
+  p.replaceChildren(...x.w.flatMap((w, k) => [k ? w[2].match(/^\s*/)[0] : "", el("span", {textContent: w[2].trim()})]));
+}
+function folge(t) {   // aktuelle Zeile und aktuelles Wort markieren
+  if (!skript || !zeilen.length) return; const a = skript.abschnitte; let l = 0, h = a.length - 1, i = -1;
+  while (l <= h) { const m = (l + h) >> 1; if (a[m].von <= t + .05) { i = m; l = m + 1 } else h = m - 1 }
+  if (i !== aktivZeile) { if (aktivZeile >= 0) zerlege(aktivZeile, false); zeilen[aktivZeile]?.classList.remove("jetzt"); aktivZeile = i; if (i >= 0) zerlege(i, true); zeilen[i]?.classList.add("jetzt"); if (mitlaufen && spielt && performance.now() - vonHand > 5000) zurZeile() }
+  if (i < 0) return; const sp = zeilen[i].querySelectorAll("p span"), w = a[i].w; if (!sp.length) return;
+  let k = -1; if (t <= a[i].bis + .3) while (k + 1 < w.length && w[k + 1][0] <= t + .02) k++;
+  sp.forEach((s, n) => s.classList.toggle("wort", n === k));
+}
+
+/* ---- Vorschlag, Trennen, Zusammenfügen ---- */
+const langsam = async (b, text, f) => { const t = b.textContent; b.disabled = true; b.textContent = text; try { return await f() } finally { b.disabled = false; b.textContent = t } };
+async function zeigeNeue(id) { await ladeListe(); const m = liste.find(m => m.id === id); if (m) await oeffne(m) }
+async function trenne(m, n) { halt(); const [a] = (await api("trennen", {id: m.id, teil: n})).wert; await zeigeNeue(a); melde("Getrennt. Die alte Fassung liegt im Papierkorb.") }
+async function fuege(m, id) { halt(); const n = (await api("zusammen", {id: m.id, mit: id})).wert; await zeigeNeue(n); melde("Zusammengefügt. Die Einzelteile liegen im Papierkorb.") }
+const amSelbenTag = m => liste.filter(x => x.id !== m.id && x.status === "fertig" && !x.fremd && new Date(x.start).toDateString() === new Date(m.start).toDateString());
+function zeigeRand() {
+  const m = offen, v = m.vorschlag, fertig = m.status === "fertig", nah = amSelbenTag(m); $("vorschlag").hidden = !fertig || !v || (v.art === "zusammen" && !nah.some(x => x.id === v.mit)); if (v) { $("vorschlag").querySelector("p").textContent = v.text; if (!$("vja").disabled) $("vja").textContent = v.art === "trennen" ? "Trennen" : "Zusammenfügen" }
+  $("fuegen").hidden = !fertig || !nah.length; if (!$("nauf").disabled) $("nauf").textContent = m.notion ? "Noch einmal senden" : "An Notiz-App senden"; $("nseite").hidden = !m.notion?.url;
+}
+$("vja").onclick = tun(() => { const m = offen, v = m.vorschlag; return langsam($("vja"), "Moment", () => v.art === "trennen" ? trenne(m, v.teil) : fuege(m, v.mit)) });
+$("vnein").onclick = tun(async () => { await api("passt", {id: offen.id}); delete offen.vorschlag; zeigeRand(); await ladeListe() });
+$("fuegen").onclick = () => { const m = offen; $("wahl").querySelector("h3").textContent = "Womit zusammenfügen?"; $("wahl").querySelector(".reihe").replaceChildren(...amSelbenTag(m).sort((a, b) => a.start < b.start ? -1 : 1).map(x => { const b = el("button", {className: "knopf", textContent: `${hhmm(x.start)} Uhr, ${uhrzeit(x.dauer)}, ${name(x)}`}); b.onclick = tun(() => { $("wahl").close(); return langsam($("fuegen"), "Fügt zusammen", () => fuege(m, x.id)) }); return b })); $("wahl").showModal() };
+$("wahlzu").onclick = () => $("wahl").close();
+
+/* ---- Vorhandene Aufnahmen ---- */
+let tFassung = -1, tUhr = 0, tDaten = null;
+const hhmm = d => new Date(d).toLocaleTimeString("de-DE", {hour: "2-digit", minute: "2-digit"});
+async function ladeTermine() { clearTimeout(tUhr); if (seite !== "termine") return; try { zeigeTermine(await api("termine")) } catch (e) { if (verbunden) melde(e.message, true) } clearTimeout(tUhr); if (seite === "termine") tUhr = setTimeout(ladeTermine, tDaten?.arbeitet ? 400 : 1500) }
+const termin = async d => zeigeTermine((await api("termine", d)).wert);
+function zeigeTermine(d) {
+  tDaten = d; const an = d.termine.filter(t => t.an).length, n = d.termine.length; $("terminfuss").hidden = !n && !d.arbeitet; $("tstand").textContent = d.arbeitet || (n ? `${n === 1 ? "1 Termin" : n + " Termine"} aus ${d.termine.reduce((n, t) => n + t.teile.length, 0)} Dateien` : "");
+  $("tlos").textContent = an === 1 ? "1 Termin einlesen" : `${an} Termine einlesen`; $("tlos").disabled = !an || d.arbeitet.startsWith("Sehe"); $("tlos").hidden = $("tleeren").hidden = !n;
+  if (d.fassung === tFassung || ($("terminliste").contains(document.activeElement) && document.activeElement.matches("input:not([type=checkbox])"))) return; tFassung = d.fassung; const k = [];
+  for (const t of d.termine) {
+    const angabe = x => termin({angabe: {id: t.id, ...x}}), s = new Date(t.start);
+    if (t.vor && t.vor.text !== "Anderer Tag") { const b = el("button", {className: "link", textContent: "Gehört zusammen"}); b.onclick = tun(() => termin({verbinden: t.id})); k.push(el("div", {className: "zwischen" + (t.vor.unklar ? " unklar" : "")}, t.vor.text, b)) }
+    const wahl = el("input", {type: "checkbox", checked: t.an, ariaLabel: "Einlesen"}), kurs = el("input", {value: t.kurs, placeholder: "Kurs oder Projekt", ariaLabel: "Kurs oder Projekt", maxLength: 120}), titel = el("input", {value: t.titel, placeholder: "Titel (optional)", ariaLabel: "Titel", maxLength: 160}), zeit = el("button", {className: "link", textContent: "Zeit ändern"});
+    kurs.setAttribute("list", "kurse"); wahl.onchange = tun(() => angabe({an: wahl.checked})); kurs.onchange = tun(() => angabe({kurs: kurs.value})); titel.onchange = tun(() => angabe({titel: titel.value}));
+    zeit.onclick = () => { const p = n => String(n).padStart(2, 0), e = el("input", {type: "datetime-local", ariaLabel: "Beginn", value: `${s.getFullYear()}-${p(s.getMonth() + 1)}-${p(s.getDate())}T${p(s.getHours())}:${p(s.getMinutes())}`}); let zu = false; e.onblur = tun(async () => { if (zu) return; zu = true; const v = e.value; e.replaceWith(zeit); tFassung = -1; await (v ? angabe({start: v}) : termin({})) }); e.onkeydown = x => { if (x.key === "Enter") e.blur() }; zeit.replaceWith(e); e.focus() };
+    const kopf = el("header", {}, wahl, el("h3", {textContent: `${s.toLocaleDateString("de-DE", {weekday: "short", day: "numeric", month: "long", year: "numeric"})}, ${hhmm(s)} bis ${hhmm(t.ende)}`}), el("span", {textContent: `${uhrzeit(t.dauer)} Ton${t.da ? ", schon eingelesen" : ""}`}), zeit), teile = [];
+    t.teile.forEach((f, n) => {
+      if (n) { const b = el("button", {className: "link", textContent: "Hier trennen"}); b.onclick = tun(() => termin({trennen: f.id})); teile.push(el("div", {className: "naht" + (f.grenze.unklar ? " unklar" : "")}, f.grenze.text, b)) }
+      const w = el("button", {className: "weg", textContent: "×", title: "Aus der Liste nehmen", ariaLabel: f.name + " aus der Liste nehmen"}); w.onclick = tun(() => termin({weg: f.id}));
+      teile.push(el("div", {className: "teil"}, el("span", {textContent: hhmm(f.start)}), el("b", {textContent: f.name, title: f.ordner}), el("span", {textContent: [uhrzeit(f.dauer), f.spuren > 1 && `${f.spuren} Tonspuren`].filter(Boolean).join(", ")}), w));
+    });
+    k.push(el("section", {className: "termin" + (t.an ? "" : " aus")}, kopf, el("div", {className: "angaben"}, kurs, titel), ...teile));
+  }
+  $("terminliste").replaceChildren(...k);
+}
+for (const [b, w] of [["tordner", "ordner"], ["tdateien", "dateien"]]) $(b).onclick = tun(() => termin({waehlen: w}).then(ladeTermine));
+$("tleeren").onclick = tun(() => termin({leeren: true}));
+$("tlos").onclick = tun(async () => { document.activeElement?.blur(); await new Promise(f => setTimeout(f, 150)); const n = (await api("termine", {los: true})).wert; melde(n === 1 ? "Der Termin wird eingelesen." : `${n} Termine werden eingelesen.`); tFassung = -1; await ladeTermine() });
+
+/* ---- Notion ---- */
+const nDialog = $("notion"), nKopf = nDialog.querySelector("h3"), nFuss = nDialog.querySelector(".fuss"), nInhalt = $("ninhalt"), knopf = (t, f, k = "knopf") => { const b = el("button", {className: k, textContent: t}); b.onclick = tun(() => f(b)); return b };
+async function ladeNotion(neu) { notion = await api("notion" + (neu ? "?neu=1" : "")); kursliste(); return notion }
+let nNur = false;      // aus der Seitenleiste geöffnet: nur die Profile, nichts senden
+async function notionVerbinden() {
+  const l = await api("notion_profile");
+  nKopf.textContent = l.profile.length ? "Notion-Profile" : "Notion ist noch nicht verbunden";
+  const n = el("input", {maxLength: 40, placeholder: "z. B. Uni (leer: Name des Arbeitsbereichs)", ariaLabel: "Name des Profils"}), s = el("input", {type: "password", autocomplete: "off", placeholder: "Schlüssel hier einfügen", ariaLabel: "Schlüssel"}), web = knopf("Notion öffnen", () => api("oeffnen", {adresse: "https://www.notion.so/developers/tokens"}), "link");
+  const zeilen = l.profile.map(p => { const r = el("input", {type: "radio", name: "profil", checked: p.id === l.aktiv}), x = knopf("Entfernen", async () => { await api("notion", {trennen: p.id, nur_profile: true}); notion = null; kursliste(); await notionVerbinden() }, "link");
+    r.onchange = tun(async () => { await api("notion", {waehle: p.id, nur_profile: true}); notion = null; kursliste(); await notionVerbinden() }); return el("div", {className: "profil"}, el("label", {}, r, el("span", {textContent: p.name})), x) });
+  nInhalt.replaceChildren(...(l.profile.length ? [...zeilen, el("p", {textContent: "Weiteres Profil hinzufügen:", style: "margin-top:14px"})] : [el("p", {textContent: "Einmal verbinden, danach genügt ein Klick. So geht es in drei Schritten, hier geht es danach gleich weiter. Der Schlüssel bleibt auf diesem Rechner. Er sieht alles, was du in Notion siehst; ymshNokta liest damit nur Seitentitel und schickt nur Transkripte."})]),
+    el("ol", {}, el("li", {}, web, " und „New token“ wählen."), el("li", {textContent: "Als Namen „Nokta“ eintragen, „Notion API“ ankreuzen und „Create token“ klicken."}), el("li", {textContent: "Schlüssel kopieren und hier einfügen."})), el("label", {}, "Schlüssel", s), el("label", {}, "Name des Profils", n));
+  const weiter = async () => { if (!nNur && offen?.transkript?.zustand === "fertig") { await ladeNotion(); await notionSenden() } else await notionVerbinden() };
+  const los = knopf(l.profile.length ? "Hinzufügen" : "Verbinden", b => langsam(b, "Verbindet", async () => { await api("notion", {schluessel: s.value, name: n.value, nur_profile: true}); s.value = ""; notion = null; melde("Notion ist verbunden."); await weiter() }), "knopf haupt");
+  for (const i of [s, n]) i.onkeydown = e => { if (e.key === "Enter") los.click() };
+  const fertig = knopf(l.profile.length ? "Fertig" : "Abbrechen", async () => { if (!nNur && l.profile.length && offen?.transkript?.zustand === "fertig") { await ladeNotion(); await notionSenden() } else nDialog.close() });
+  nFuss.replaceChildren(fertig, los); if (!l.profile.length) setTimeout(() => s.focus());
+}
+const kursSeite = t => notion.gruppen.flatMap(x => x.kurse).find(k => k.titel.toLowerCase() === (t || "").toLowerCase())?.id;
+/* Titelbaukasten: anklicken fügt hinzu, ziehen (oder Pfeiltasten) ordnet um, × nimmt weg */
+const STEIN = {datum: "Datum", zeit: "Uhrzeit", titel: "Titel", ki: "KI-Titel", kurs: "Kurs", dauer: "Dauer", strich: "–", punkt: "·", komma: ","}, MEHRFACH = ["strich", "punkt", "komma"];
+function titelbau(teile, geaendert, merke) {
+  const feld = el("div", {className: "bau", role: "list", ariaLabel: "Titel, Reihenfolge ändern durch Ziehen"}), dazu = el("div", {className: "dazu"}), text = t => t.startsWith("text:") ? `„${t.slice(5)}“` : STEIN[t];
+  let zuletzt = [...teile];
+  const setze = l => { feld.replaceChildren(...l.map(stein)); fertig(true) };
+  const lies = () => [...feld.children].map(e => e.dataset.t), fertig = (ausVerlauf) => { feld.classList.toggle("leerbau", !feld.childElementCount); const da = lies(); for (const b of dazu.children) b.disabled = !!b.dataset.t && !MEHRFACH.includes(b.dataset.t) && da.includes(b.dataset.t); if (ausVerlauf !== true && da.join("\n") !== zuletzt.join("\n")) { const alt = zuletzt; merke(() => setze(alt), () => setze(da)) } zuletzt = da; geaendert(da) };
+  const stein = t => { const x = el("button", {textContent: "×", ariaLabel: text(t) + " entfernen"}), e = el("div", {className: "stein", tabIndex: 0, role: "listitem"}, text(t), x); e.dataset.t = t; x.onclick = () => { e.remove(); fertig() };
+    e.onkeydown = k => { if (k.target !== e) return; const n = k.key === "ArrowLeft" ? e.previousElementSibling : k.key === "ArrowRight" ? e.nextElementSibling : null; if (k.key === "Delete" || k.key === "Backspace") { k.preventDefault(); x.click() } else if (n) { k.preventDefault(); k.key === "ArrowLeft" ? n.before(e) : n.after(e); e.focus(); fertig() } };
+    e.onpointerdown = d => { if (d.target === x || d.button) return; d.preventDefault(); e.focus(); const vorher = lies().join(); e.classList.add("zieht");
+      const zug = p => { for (const n of feld.children) { if (n === e) continue; const q = n.getBoundingClientRect(); if (p.clientY < q.top || p.clientY > q.bottom || p.clientX < q.left || p.clientX > q.right) continue; const vorn = p.clientX < q.left + q.width / 2; if (vorn ? n.previousElementSibling !== e : n.nextElementSibling !== e) vorn ? n.before(e) : n.after(e); break } };
+      const los = () => { removeEventListener("pointermove", zug); removeEventListener("pointerup", los); removeEventListener("pointercancel", los); e.classList.remove("zieht"); if (lies().join() !== vorher) fertig() }; addEventListener("pointermove", zug); addEventListener("pointerup", los); addEventListener("pointercancel", los) }; return e };
+  for (const t in STEIN) { const b = el("button", {textContent: STEIN[t] === "," ? "Komma" : STEIN[t], title: MEHRFACH.includes(t) ? "Trennzeichen" : ""}); b.dataset.t = t; b.onclick = () => { feld.append(stein(t)); fertig() }; dazu.append(b) }
+  const frei = el("button", {textContent: "Eigener Text"}); frei.onclick = () => { const i = el("input", {maxLength: 60, placeholder: "Text", ariaLabel: "Eigener Text", style: "width:140px;padding:4px 9px"}); let zu = false; const ende = () => { if (zu) return; zu = true; const v = i.value.trim(); i.replaceWith(frei); if (v) { feld.append(stein("text:" + v)); fertig() } }; i.onblur = ende; i.onkeydown = k => { if (k.key === "Enter") ende(); if (k.key === "Escape") { k.preventDefault(); i.value = ""; ende() } }; frei.replaceWith(i); i.focus() }; dazu.append(frei);
+  feld.append(...teile.map(stein)); fertig(); return [feld, dazu];
+}
+/* ---- Neues Projekt und weitere Notiz-Apps (MCP) ---- */
+async function projektNeu() {
+  const l = await api("notion_profile"); if (!l.profile.length) { nNur = true; nDialog.showModal(); return notionVerbinden() }
+  await ladeNotion(true); const g = notion.gruppen || [], seiten = [...g.filter(x => x.id && x.titel !== "Weitere Seiten").map(x => [x.id, x.titel]), ...g.flatMap(x => x.kurse).filter(k => !g.some(x => x.id === k.id)).map(k => [k.id, k.titel])];
+  nKopf.textContent = "Neues Projekt in Notion";
+  const name = el("input", {maxLength: 200, ariaLabel: "Name des Projekts"}), unter = el("select", {}, ...seiten.map(([value, textContent]) => el("option", {value, textContent})));
+  nInhalt.replaceChildren(...(seiten.length ? [el("label", {}, "Name", name), el("label", {}, "Anlegen unter", unter)] : [el("p", {textContent: "Die Verbindung sieht noch keine Seiten. Gib in Notion zuerst eine Seite für sie frei."})]));
+  const los = knopf("Anlegen", b => langsam(b, "Legt an", async () => { await api("notion_projekt", {name: name.value, unter: unter.value}); nDialog.close(); melde(`„${name.value.trim()}“ ist in Notion angelegt.`); await ladeNotion() }), "knopf haupt"); los.disabled = !seiten.length;
+  name.onkeydown = e => { if (e.key === "Enter") los.click() };
+  nFuss.replaceChildren(knopf("Abbrechen", () => nDialog.close()), los); if (!nDialog.open) nDialog.showModal(); name.focus();
+}
+$("pneu").onclick = tun(projektNeu);
+async function ladeMcp() {
+  const n = (await api("integrationen")).namen;
+  $("mcpliste").textContent = n.length ? "Eingerichtet: " + n.join(", ") : "Noch keine eingerichtet.";
+}
+$("mcpdatei").onclick = tun(() => api("integrationen_datei", {}));
+addEventListener("focus", () => ladeMcp().catch(() => {}));
+ladeMcp().catch(e => melde(e.message, true));
+/* Seitenbaum wie in Notion: suchen, Klick wählt, + legt direkt darunter eine neue Seite an, Ziehen verschiebt */
+const baumAuf = new Set(), ordnung = new Map();      // die Reihenfolge bleibt gemerkt, damit beim zweiten Öffnen nichts springt
+function seitenbaum(start, gewaehlt, vorschlag) {
+  const box = el("div", {className: "baum", role: "tree", ariaLabel: "Seite in Notion"}), geholt = new Set();
+  const suche = el("input", {type: "search", placeholder: "Seite suchen", ariaLabel: "Seite suchen"}), neu = el("button", {className: "knopf haupt", textContent: "+ Neue Seite", title: "Neue Seite auf oberster Ebene"});
+  const huelle = el("div", {className: "baumhuelle"}, el("div", {className: "baumleiste"}, suche, neu), box, el("p", {className: "baumtipp", textContent: "Eine Unterseite auf eine andere ziehen verschiebt sie in Notion, Strg+Z holt sie zurück."}));
+  let seiten = notion.seiten, wahl = start, neuUnter = null, gezogen = false;
+  const finde = id => seiten.find(s => s.id === id), da = id => !!finde(id), eltern = s => s.eltern && da(s.eltern) ? s.eltern : null;
+  const kinder = id => {
+    const l = seiten.filter(s => eltern(s) === id), o = ordnung.get(id), platz = s => { const i = o ? o.indexOf(s.id) : -1; return i < 0 ? 1e6 : i };
+    return l.sort((a, b) => platz(a) - platz(b) || (id === null ? !!kinder(b.id).length - !!kinder(a.id).length : 0) || a.titel.localeCompare(b.titel, "de", {numeric: true}));
+  };
+  const hole = async id => { if (geholt.has(id)) return; geholt.add(id); try { const l = await api("notion_ordnung?id=" + encodeURIComponent(id)); const anders = "" + ordnung.get(id) !== "" + l; ordnung.set(id, l); if (anders) male() } catch { geholt.delete(id) } };      // ohne Reihenfolge bleibt es nach Titel sortiert
+  const pfad = s => { const l = []; for (let x = finde(s.eltern), n = 0; x && n < 20; x = finde(x.eltern), n++) l.unshift(x.titel); return l.join(" › ") };
+  const oeffneBis = id => { for (let s = finde(id), n = 0; s && eltern(s) && n < 20; s = finde(s.eltern), n++) baumAuf.add(s.eltern) };
+  const anlegen = tun(async (name, unter) => {
+    const n = (await api("notion_projekt", {name, unter})).wert; await ladeNotion(); seiten = notion.seiten; neuUnter = null; if (unter) { baumAuf.add(unter); geholt.delete(unter) } waehle(n.id); if (unter) hole(unter); box.querySelector(".gewaehlt")?.scrollIntoView({block: "nearest"}); melde(`„${name}“ ist in Notion angelegt.`);
+  });
+  const haenge = async (id, unter, zurueck) => {
+    const s = finde(id); if (!s) return; const alt = s.eltern;
+    await api("notion_verschieben", {id, unter}); s.eltern = unter; baumAuf.add(unter); for (const x of [alt, unter]) { ordnung.delete(x); geholt.delete(x) } male(); hole(unter);
+    melde(zurueck || !finde(unter) ? `„${s.titel}“ liegt wieder an der früheren Stelle.` : `„${s.titel}“ liegt jetzt unter „${finde(unter).titel}“.`);
+  };
+  const verschiebe = tun(async (id, unter) => { const alt = finde(id).eltern; await haenge(id, unter); nDialog.merke(tun(() => haenge(id, alt, true)), tun(() => haenge(id, unter))) });
+  const darf = (id, ziel) => { if (!ziel || ziel === id || finde(id).eltern === ziel) return false; for (let x = finde(ziel), n = 0; x && n < 50; x = finde(x.eltern), n++) if (x.id === id) return false; return true };
+  function ziehbar(r, s) {
+    r.onpointerdown = d => {
+      if (d.button || d.target.closest(".pfeil,.plus")) return; gezogen = false; let ziel = null;
+      const zug = p => {
+        if (!gezogen && Math.hypot(p.clientX - d.clientX, p.clientY - d.clientY) < 7) return;
+        if (!gezogen) { gezogen = true; if (!s.eltern) { los(); gezogen = true; return melde("Diese Seite liegt auf der obersten Ebene oder in einer Datenbank. Verschieben geht dafür nur in Notion selbst.", true) } }
+        const q = box.getBoundingClientRect(); if (p.clientY < q.top + 26) box.scrollTop -= 9; if (p.clientY > q.bottom - 26) box.scrollTop += 9;
+        box.querySelector(`[data-id="${CSS.escape(s.id)}"]`)?.classList.add("zieht"); box.querySelector(".ziel")?.classList.remove("ziel"); ziel = null;
+        const t = document.elementFromPoint(p.clientX, p.clientY)?.closest(".seite[data-id]");
+        if (t && box.contains(t) && darf(s.id, t.dataset.id)) { ziel = t.dataset.id; t.classList.add("ziel") }
+      };
+      const los = e => { removeEventListener("pointermove", zug); removeEventListener("pointerup", los); removeEventListener("pointercancel", los); box.querySelector(".ziel")?.classList.remove("ziel"); box.querySelector(".zieht")?.classList.remove("zieht"); if (e?.type === "pointerup" && ziel) verschiebe(s.id, ziel); setTimeout(() => gezogen = false) };
+      addEventListener("pointermove", zug); addEventListener("pointerup", los); addEventListener("pointercancel", los);
+    };
+  }
+  const eingabe = (unter, links) => {
+    const i = el("input", {maxLength: 200, value: vorschlag && !seiten.some(x => x.titel.toLowerCase() === vorschlag.toLowerCase()) ? vorschlag : "", placeholder: "Name der neuen Seite, Enter legt an", ariaLabel: "Name der neuen Seite"});
+    i.onkeydown = e => { if (e.key === "Enter" && i.value.trim()) { e.preventDefault(); i.disabled = true; anlegen(i.value.trim(), unter).finally(() => i.disabled = false) } if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); neuUnter = null; male() } };
+    const z = el("div", {className: "seite neu"}, i); z.style.paddingLeft = links + "px"; return z;
+  };
+  const zeile = (s, klasse, ...inhalt) => { const r = el("div", {className: klasse + (s.id === wahl ? " gewaehlt" : ""), role: "treeitem", ariaSelected: String(s.id === wahl)}, ...inhalt); r.dataset.id = s.id; return r };
+  const reihe = (s, tiefe) => {
+    const k = kinder(s.id), offen = baumAuf.has(s.id), pfeil = el("button", {className: "pfeil", textContent: k.length ? (offen ? "▾" : "▸") : "", ariaLabel: (offen ? "Zuklappen: " : "Aufklappen: ") + s.titel, disabled: !k.length});
+    const name = el("button", {className: "name", textContent: (s.zeichen ? s.zeichen + " " : "") + s.titel, title: s.titel}), plus = el("button", {className: "plus", textContent: "+", title: "Neue Seite unter „" + s.titel + "“", ariaLabel: "Neue Seite unter " + s.titel});
+    pfeil.onclick = () => { offen ? baumAuf.delete(s.id) : baumAuf.add(s.id); male(); if (!offen) hole(s.id) };
+    name.onclick = () => gezogen || waehle(s.id, true);
+    plus.onclick = () => { neuUnter = s.id; baumAuf.add(s.id); male(); hole(s.id); box.querySelector("input")?.focus() };
+    const r = zeile(s, "seite", pfeil, name, plus); r.style.paddingLeft = 4 + tiefe * 18 + "px"; ziehbar(r, s);
+    const aus = [r];
+    if (neuUnter === s.id) aus.push(eingabe(s.id, 4 + (tiefe + 1) * 18 + 26));
+    if (offen) for (const x of k) aus.push(...reihe(x, tiefe + 1));
+    return aus;
+  };
+  const treffer = f => {
+    const l = seiten.filter(s => s.titel && !s.datum && s.titel.toLowerCase().includes(f)).sort((a, b) => b.titel.toLowerCase().startsWith(f) - a.titel.toLowerCase().startsWith(f)).slice(0, 80);
+    return l.length ? l.map(s => { const name = el("button", {className: "name", title: s.titel}, (s.zeichen ? s.zeichen + " " : "") + s.titel, el("small", {textContent: pfad(s)})); name.onclick = () => { suche.value = ""; waehle(s.id, true); male(); box.querySelector(".gewaehlt")?.scrollIntoView({block: "center"}) }; return zeile(s, "seite", name) }) : [el("p", {textContent: "Keine Seite gefunden.", style: "padding:8px 12px;margin:0"})];
+  };
+  const male = () => { const o = box.scrollTop, f = box.contains(document.activeElement) && document.activeElement, war = f && f.tagName === "BUTTON" && [f.closest(".seite").dataset.id, f.className], q = suche.value.trim().toLowerCase(); box.replaceChildren(...(q ? treffer(q) : [...(neuUnter === "" ? [eingabe("", 30)] : []), ...kinder(null).flatMap(s => reihe(s, 0))])); box.scrollTop = o; if (war) box.querySelector(`[data-id="${CSS.escape(war[0])}"] .${war[1].split(" ")[0]}`)?.focus({preventScroll: true}) };
+  const setze = id => { wahl = id; oeffneBis(id); male(); gewaehlt() };
+  const waehle = (id, merken) => { if (id === wahl) return; const alt = wahl; if (merken) nDialog.merke(() => setze(alt), () => setze(id)); setze(id) };
+  suche.oninput = () => { box.scrollTop = 0; male() };
+  suche.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); box.querySelector(".name")?.click() } if (e.key === "Escape" && suche.value) { e.preventDefault(); e.stopPropagation(); suche.value = ""; male() } };
+  neu.onclick = () => { suche.value = ""; neuUnter = ""; male(); box.scrollTop = 0; box.querySelector("input")?.focus() };
+  const wurzeln = kinder(null).filter(s => kinder(s.id).length); if (wurzeln.length <= 3) wurzeln.forEach(s => baumAuf.add(s.id));
+  oeffneBis(wahl); male(); for (const id of baumAuf) if (da(id)) hole(id);
+  return {box: huelle, get value() { return da(wahl) ? wahl : "" }, get titel() { return finde(wahl)?.titel || "" }, zeigeWahl: () => box.querySelector(".gewaehlt")?.scrollIntoView({block: "nearest"})};
+}
+async function notionSenden() {
+  const m = offen, g = notion.gruppen, finde = kursSeite; nKopf.textContent = "An Notion senden";
+  if (!notion.seiten.length) { nInhalt.replaceChildren(el("p", {textContent: "Die Verbindung steht, sieht aber keine Seiten. Bei einer internen Verbindung musst du deine Uni-Seite in Notion erst für sie freigeben."})); nFuss.replaceChildren(knopf("Profile", () => notionVerbinden(), "link"), knopf("Abbrechen", () => nDialog.close()), knopf("Neu laden", b => langsam(b, "Lädt", async () => { await ladeNotion(true); await notionSenden() }), "knopf haupt")); return }
+  const schritte = [], wieder = []; nDialog.merke = (z, v) => { schritte.push([z, v]); wieder.length = 0 };
+  nDialog.verlauf = vor => { const s = (vor ? wieder : schritte).pop(); if (!s) return; (vor ? schritte : wieder).push(s); s[vor ? 1 : 0]() };
+  let fertig = false;
+  const kurs = seitenbaum(m.notion?.kurs || notion.kurse[m.kurs] || finde(m.kurs) || "", () => fertig && zeige(), m.kurs.trim());
+  const wohin = el("select"), wort = el("input", {value: m.titel, maxLength: 200, placeholder: m.ki_titel || "Leer: KI-Titel aus dem Transkript"});
+  const lWohin = el("label", {}, "Seite für diesen Termin", wohin), vor = el("p", {id: "nvor"}), ki = knopf("KI-Titel", b => langsam(b, "Liest", async () => { const w = (await api("ki_titel", {id: m.id, neu: !!m.ki_titel})).wert; if (!w.titel) throw Error("Im Transkript steht zu wenig für einen Titel"); m.ki_titel = wort.value = w.titel; if (!w.womit) melde("Ollama läuft nicht. Der Titel besteht aus den häufigsten Stichworten."); await schau() })), lWort = el("div", {style: "display:block"}, el("label", {style: "margin:0"}, "Titel dieser Aufnahme"), el("div", {className: "mitknopf"}, wort, ki), el("label", {style: "margin:14px 0 0"}, "Seitentitel in Notion"));
+  let teile = notion.titel, folgt = 0; const schau = tun(async () => { const n = ++folgt, kn = kurs.titel, v = (await api("notion_titel", {id: m.id, teile, titel: wort.value, kurs: kn})).wert; if (n !== folgt) return; notion.titel = v.teile; vor.textContent = v.vorschau ? "Sieht so aus: " + v.vorschau : "Ohne Bausteine steht dort nur das Datum."; if (!wort.value && !m.ki_titel && teile.some(t => t === "titel" || t === "ki")) vor.textContent += " (der KI-Titel kommt beim Senden dazu)" });
+  lWort.append(...titelbau(teile, t => { teile = t; schau() }, (z, v) => nDialog.merke(z, v)), vor); wort.oninput = () => { clearTimeout(wort.warte); wort.warte = setTimeout(schau, 250) };
+  const los = knopf("Senden", b => langsam(b, "Sendet", async () => { if (wort.value.trim() !== m.titel) await api("aendern", {id: m.id, titel: wort.value}); if (!kurs.value) throw Error("Wähle zuerst eine Seite aus oder lege mit + eine an"); const d = {id: m.id, stichwort: wort.value, kurs: kurs.value, seite: wohin.value || null};
+    const aus = (await api("notion_senden", d)).wert; nDialog.close(); melde("Das Transkript liegt in Notion." + (aus.zusammenfassung ? " Die Zusammenfassung folgt in ein paar Minuten." : "")); listeAlt = ""; await ladeListe(); if (offen?.id === m.id) { const x = liste.find(x => x.id === m.id); $("akurs").value = x.kurs; $("atitel").value = x.titel } ladeNotion().catch(() => {}) }), "knopf haupt");
+  const zeige = tun(async () => { lWohin.hidden = !kurs.value; wohin.replaceChildren(el("option", {value: "", textContent: `Neue Unterseite, ${new Date(m.start).toLocaleString("de-DE", {dateStyle: "medium", timeStyle: "short"})}`})); lWort.hidden = false; if (!kurs.value) return schau();
+    los.disabled = true; try { const v = kurs.value, l = await api(`notion_seiten?id=${encodeURIComponent(m.id)}&kurs=${v}`); if (kurs.value !== v) return; if (m.notion?.seite && m.notion.kurs === v && !l.some(x => x.id === m.notion.seite)) l.unshift({id: m.notion.seite, titel: "bisherige Seite"}); wohin.append(...l.map(x => el("option", {value: x.id, textContent: "Vorhandene Seite: " + x.titel}))); if (l.some(x => x.id === m.notion?.seite)) wohin.value = m.notion.seite } finally { los.disabled = false } lWort.hidden = !!wohin.value; schau() });
+  wohin.onchange = () => { const neu = wohin.value, alt = wohin.dataset.alt || "", setze = v => { wohin.value = wohin.dataset.alt = v; lWort.hidden = !!v; if (!v) schau() }; nDialog.merke(() => setze(alt), () => setze(neu)); setze(neu) };
+  const profil = el("select", {}, ...notion.profile.map(p => el("option", {value: p.id, textContent: p.name}))); profil.value = notion.aktiv; profil.onchange = tun(async () => { await api("notion", {waehle: profil.value, nur_profile: true}); notion = null; await ladeNotion(); await notionSenden() });
+  nInhalt.replaceChildren(...(notion.profile.length > 1 ? [el("label", {}, "Profil", profil)] : []), el("div", {className: "baumkopf", textContent: "Kurs oder Projekt"}), kurs.box, lWohin, lWort); nFuss.replaceChildren(knopf("Profile", () => notionVerbinden(), "link"), knopf("Seiten neu laden", b => langsam(b, "Lädt", async () => { ordnung.clear(); await ladeNotion(true); await notionSenden() })), knopf("Abbrechen", () => nDialog.close()), los); fertig = true; lWohin.hidden = lWort.hidden = !kurs.value; requestAnimationFrame(kurs.zeigeWahl);
+  zeige().then(() => wohin.dataset.alt = wohin.value);      // der Dialog steht schon, während Notion noch antwortet
+}
+addEventListener("keydown", e => {      // am Fenster: nach dem Neuzeichnen liegt der Fokus oft nicht mehr im Dialog
+  if (!nDialog.open) return;
+  const feld = nInhalt.querySelector(".bau"), t = e.key.toLowerCase(), wieder = t === "y" || (t === "z" && e.shiftKey);
+  if (!feld || !(e.ctrlKey || e.metaKey) || (!wieder && t !== "z") || e.target.matches("input,textarea")) return;     // im Textfeld gilt dessen eigenes Rückgängig
+  e.preventDefault(); nDialog.verlauf(wieder);
+});
+$("pauf").onclick = tun(async () => { nNur = true; await notionVerbinden(); nDialog.showModal() });
+async function anNotion() { nNur = false; await langsam($("nauf"), "Moment", async () => { if (!notion?.da) await ladeNotion(); if (notion.da) await notionSenden(); else await notionVerbinden(); nDialog.showModal() }); zeigeRand() }
+/* Erst das Transkript, dann die App wählen: Notion und alles, was über MCP eingerichtet ist */
+$("nauf").onclick = tun(async () => {
+  const m = offen, z = m.transkript?.zustand, reihe = $("wahl").querySelector(".reihe"), kopf = $("wahl").querySelector("h3");
+  const wahl = (text, f) => { const b = el("button", {className: "knopf", textContent: text}); b.onclick = tun(async () => { $("wahl").close(); await f() }); return b };
+  if (z !== "fertig") {
+    const laeuft = z === "läuft" || z === "wartet";
+    kopf.textContent = "Noch kein Transkript";
+    reihe.replaceChildren(el("p", {textContent: m.status !== "fertig" ? "Die Aufnahme wird noch gesichert. Danach kann sie transkribiert und gesendet werden." : laeuft ? "Das Transkript entsteht gerade. Sobald es fertig ist, kannst du hier senden." : "Gesendet wird der Text, nie der Ton. Erstelle zuerst das Transkript und klicke danach noch einmal auf „An Notiz-App senden“."}),
+      ...(m.status === "fertig" && !laeuft ? [wahl("Jetzt transkribieren", async () => { await api("transkribieren", {id: m.id, ...(geraete?.transkript || {})}); listeAlt = ""; await ladeListe() })] : []));
+  } else {
+    const namen = (await api("integrationen")).namen;
+    kopf.textContent = "An welche Notiz-App?";
+    reihe.replaceChildren(wahl("Notion", anNotion), ...namen.map(n => wahl(n, () => langsam($("nauf"), "Sendet", async () => { await api("integration_senden", {id: m.id, name: n}); melde("An " + n + " gesendet.") }).then(zeigeRand))));
+  }
+  $("wahl").showModal();
+});
+$("nseite").onclick = tun(() => api("oeffnen", {adresse: offen.notion.url}));
+
+/* ---- Handy ---- */
+let hTakt = 0, hAlt = null, hNr = null, hZahl = 0, hFunde = "";
+function zeigeHandy(h) {
+  const k = h.koppeln, n = h.geraete.length; if (k?.qr !== hAlt) { hAlt = k?.qr; $("qr").innerHTML = k?.qr || "" } $("qr").hidden = !k?.qr; $("hneu").hidden = !!k;
+  const f = h.anfrage; $("hfrage").hidden = !f; if (f) { $("hwer").textContent = `„${f.name}“ möchte sich verbinden. Zeigt das Handy dieselbe Zahl?`; $("hzahl").textContent = f.zahl.replace(/(...)(...)/, "$1 $2"); hNr = f.nr; $("qr").hidden = true }
+  const funde = JSON.stringify(h.handys || []);
+  if (funde !== hFunde) { hFunde = funde; $("hfunde").replaceChildren(...(h.handys?.length ? [el("p", {textContent: "Im WLAN gefunden:", style: "margin:0"}), ...h.handys.map(x => el("div", {className: "geraet"}, el("span", {}, x.name, el("small", {textContent: x.ip})), knopf("Verbinden", async () => { zeigeHandy((await api("handy", {einladen: x.ip})).wert); melde("Am Handy erscheint jetzt eine Zahl zum Vergleichen.") })))] : [])) }
+  if (document.activeElement !== $("hnamefeld")) $("hnamefeld").value = h.name || "";
+  $("htext").textContent = h.fehler || (k ? (k.qr ? `Das Handy erscheint hier, sobald dort ymshNokta offen ist. Oder am Handy diesen Rechner wählen oder den Code scannen. Beide im selben WLAN. Fragt ${navigator.platform.startsWith("Mac") ? "macOS" : "Windows"} nach dem Netzwerkzugriff, auf „Zulassen“ klicken. Der Code gilt noch ${Math.max(1, Math.ceil(k.rest / 60))} min.` : "Dieser Rechner ist gerade in keinem Netzwerk.")
+    : n ? "Aufnahmen kommen von selbst an, sobald Handy und Rechner im selben WLAN sind und ymshNokta hier läuft." : "Aufnahmen vom Handy landen dann von selbst hier, verschlüsselt und nur über dein WLAN.");
+  $("hliste").replaceChildren(...h.geraete.map(g => { const b = el("button", {className: "link", textContent: "Trennen"}); b.onclick = tun(async () => zeigeHandy((await api("handy", {trennen: g.id})).wert));
+    return el("div", {className: "geraet"}, el("span", {}, g.name, el("small", {textContent: g.zuletzt ? "Letzte Aufnahme " + new Date(g.zuletzt).toLocaleString("de-DE", {dateStyle: "medium", timeStyle: "short"}) : "Noch keine Aufnahme"})), b) }));
+}
+$("hauf").onclick = tun(async () => { let h = await api("handy"); if (!h.geraete.length) h = (await api("handy", {koppeln: true})).wert; zeigeHandy(h); $("handy").showModal(); clearInterval(hTakt); hTakt = setInterval(tun(async () => { if (!$("handy").open) return clearInterval(hTakt); zeigeHandy(hZahl++ % 2 ? await api("handy") : (await api("handy", {suchen: true})).wert) }), 1500) });
+$("hja").onclick = tun(async () => zeigeHandy((await api("handy", {zusagen: hNr})).wert)); $("hnein").onclick = tun(async () => zeigeHandy((await api("handy", {ablehnen: hNr})).wert));
+$("hnamefeld").onchange = tun(async () => zeigeHandy((await api("handy", {name: $("hnamefeld").value})).wert));
+$("hneu").onclick = tun(async () => zeigeHandy((await api("handy", {koppeln: true})).wert)); $("hzu").onclick = () => $("handy").close();
+$("handy").onclose = () => { clearInterval(hTakt); hAlt = null; api("handy", {koppeln: false}).catch(() => {}) };
+$("rechtok").onclick = tun(async () => { await api("einstellen", {hinweis_gelesen: true}); $("recht").close() });
+
+/* ---- Updates von GitHub ---- */
+let uStand = null, uUhr = 0; const uDialog = $("update"), uInhalt = $("uinhalt"), uFuss = uDialog.querySelector(".fuss");
+async function ladeUpdate(d) { uStand = d ? (await api("update", d)).wert : await api("update"); $("uversion").textContent = "Version " + uStand.version; $("uauf").textContent = uStand.neu ? `Update auf ${uStand.neu.version}` : "Nach Updates sehen"; $("uauf").classList.toggle("neu", !!uStand.neu); $("einst").classList.toggle("neu", !!uStand.neu); return uStand }
+function zeigeUpdate() {
+  const u = uStand, zu = knopf("Schließen", () => uDialog.close()), p = t => el("p", {textContent: t}); clearInterval(uUhr);
+  const wann = u.geprueft ? new Date(u.geprueft * 1000).toLocaleString("de-DE", {dateStyle: "medium", timeStyle: "short"}) : "", such = knopf("Jetzt prüfen", b => langsam(b, "Sucht", async () => { await ladeUpdate({suche: true}); zeigeUpdate() }));
+  const rueck = u.vorher ? knopf(`Zurück auf ${u.vorher}`, async () => { await ladeUpdate({zurueck: true}); zeigeUpdate() }, "link") : null;
+  const auto = el("input", {type: "checkbox", checked: u.auto}), autoZeile = el("label", {title: "Lädt neue Fassungen im Hintergrund und spielt sie ein, wenn gerade nichts aufgenommen oder transkribiert wird"}, auto, "Automatisch aktualisieren");
+  const setze = async w => { await api("einstellen", {auto_update: w}); await ladeUpdate(); if (uDialog.open) zeigeUpdate() };
+  auto.onchange = () => { const w = auto.checked; merke(() => setze(!w), () => setze(w)); setze(w).catch(e => melde(e.message, true)) };
+  const z = u.zuletzt, zuletzt = z ? p(`Zuletzt aktualisiert: ${z.von} auf ${z.auf}, ${new Date(z.wann * 1000).toLocaleDateString("de-DE")}.`) : null;
+  if (u.lauf) { uInhalt.replaceChildren(el("div", {className: "fortschritt"}, el("div", {}, el("i", {style: `transform:scaleX(${u.lauf.p})`})), p(`${u.lauf.text}, ${Math.round(u.lauf.p * 100)} %`))); uFuss.replaceChildren(); uUhr = setInterval(async () => { try { await ladeUpdate(); zeigeUpdate() } catch { clearInterval(uUhr); uInhalt.replaceChildren(p("ymshNokta startet neu. Dieses Fenster schließt sich gleich.")) } }, 700); return }
+  if (u.neu) uInhalt.replaceChildren(p(`Version ${u.neu.version} ist da, ${Math.round(u.neu.groesse / 1e6)} MB. Du hast ${u.version}.`), ...(u.neu.text ? [el("pre", {textContent: u.neu.text})] : []), p(u.auto && !u.gesperrt.includes(u.neu.version) ? "Sie wird von allein eingespielt, sobald nichts läuft und dieses Fenster nicht vorn ist. Deine Aufnahmen bleiben." : "ymshNokta schließt sich, installiert das Update und öffnet sich wieder. Deine Aufnahmen bleiben."));
+  else uInhalt.replaceChildren(p(u.fehler || `Version ${u.version} ist die neueste.` + (wann ? ` Zuletzt geprüft: ${wann} Uhr.` : "")));
+  uInhalt.append(...(zuletzt ? [zuletzt] : []), autoZeile);
+  uFuss.replaceChildren(...(rueck ? [rueck] : []), zu, such); if (u.neu) uFuss.append(knopf("Installieren", async () => { await ladeUpdate({los: true}); zeigeUpdate() }, "knopf haupt"));
+}
+$("uauf").onclick = tun(async () => { await ladeUpdate(); zeigeUpdate(); uDialog.showModal() }); uDialog.onclose = () => clearInterval(uUhr); ladeUpdate().catch(() => {}); setInterval(() => uDialog.open || ladeUpdate().catch(() => {}), 60000);
+
+/* ---- Diktat (ymshTalk): das ganze Einstellungsmenü ---- */
+const DIKTAT = ["mode", "lang", "mic", "model", "insert", "copy", "fillers", "history", "autostart", "theme", "accent", "uiScale", "stripes", "frost", "tint", "linger", "fade", "holdCancel", "warn"];
+const DZAHL = ["uiScale", "stripes", "frost", "tint", "linger", "fade"];
+const DMAC = navigator.platform.startsWith("Mac");
+const DAB = {hotkey: "Control+Shift+Space", hotLabel: DMAC ? "⌃ + ⇧ + Leertaste" : "Strg + Umschalt + Leertaste", mode: "toggle", lang: "auto", mic: "", model: "large-v3-turbo", insert: true, copy: true, fillers: true, history: true, autostart: false, words: "", theme: "dunkel", accent: "#ff6a1a", uiScale: 100, stripes: 45, frost: 50, tint: 50, linger: 2500, fade: 300};
+let dmikros = [], dmodelle = [], dakt = {...DAB}, dverlaufAlt = "", dUhr = 0, dhoert = null;      // dhoert: welche Taste gerade gelernt wird
+/* Listen nur neu füllen, wenn sich etwas geändert hat und sie nicht offen sind: sonst klappen sie zu */
+function dliste(f, werte) {
+  const k = JSON.stringify(werte); if (f.dataset.k === k || document.activeElement === f) return; f.dataset.k = k;
+  f.replaceChildren(...werte.map(([v, t]) => el("option", {value: v, textContent: t})));
+}
+async function ladeDiktat() {
+  clearTimeout(dUhr);
+  try {
+    const s = await api("diktat"), e = s.einstellungen; dakt = {...DAB, ...e, mailStil: s.mailStil, inAufnahmen: s.inAufnahmen}; dmodelle = s.modelle;
+    for (const x of document.querySelectorAll(".dmail")) x.hidden = !("mailHotkey" in e);      // erst ab ymshTalk 2.13
+    if (document.activeElement !== $("dstil")) $("dstil").value = s.mailStil;
+    if (dhoert !== "mail") $("dmtaste").textContent = e.mailHotkey ? e.mailHotLabel || e.mailHotkey : "aus"; $("dmaus").hidden = !e.mailHotkey; $("dmrec").hidden = !s.programm;
+    $("dinhalt").hidden = !s.windows; $("winhalt").hidden = !!s.fehler;
+    $("dstand").textContent = !s.windows ? "Diktieren gibt es unter Windows und am Mac." : s.fehler ? s.fehler : !s.programm ? "ymshTalk ist noch nicht installiert. Du findest es auf github.com/Yumosh20/ymsh-talk." : s.laeuft ? "ymshTalk läuft im Hintergrund." : "ymshTalk läuft gerade nicht.";
+    $("dalle").hidden = $("drec").hidden = !s.programm; $("dstart").hidden = !s.programm || s.laeuft;
+    if (dhoert !== "diktat") $("dtaste").textContent = dakt.hotLabel;
+    for (const x of document.querySelectorAll(".dwarn")) x.hidden = !("warn" in e);      // erst ab ymshTalk 2.17
+    dakt.warn = e.warn || "haupt"; dakt.warnMonitors = e.warnMonitors || [];
+    zeigeMonitore(s.monitore); $("dwtest").hidden = !s.programm || dakt.warn === "aus";
+    for (const x of document.querySelectorAll(".dabbr")) x.hidden = !("cancelHotkey" in e);      // erst ab ymshTalk 2.15
+    if (dhoert !== "abbruch") $("datast").textContent = e.cancelHotkey ? e.cancelHotLabel || e.cancelHotkey : "aus"; $("daaus").hidden = !e.cancelHotkey; $("daesc").hidden = e.cancelHotkey === "Escape";
+    dliste($("d_mic"), ["", ...new Set([...dmikros, dakt.mic].filter(Boolean))].map(m => [m, m || "Standardmikrofon"]));
+    dliste($("d_model"), [...new Set([...dmodelle, dakt.model])].map(m => [m, m.includes("turbo") ? "large-v3-turbo (schnell)" : m.includes("large") ? "large-v3 (präzise)" : m]));
+    dliste($("d_uiScale"), [...new Set([75, 100, 125, 150, 175, 200, 225, 250, dakt.uiScale])].sort((a, b) => a - b).map(v => [String(v), v + " %"]));
+    $("d_holdCancel").disabled = dakt.mode === "hold"; $("dhalt").title = dakt.mode === "hold" ? "Gilt nur bei „einmal drücken zum Starten und Stoppen“" : "";
+    for (const k of DIKTAT) { const f = $("d_" + k); if (document.activeElement === f) continue; if (f.type === "checkbox") f.checked = dakt[k]; else f.value = dakt[k]; if (f.type === "range") f.nextElementSibling.textContent = dwertText(k, dakt[k]) }
+    zeigeWoerter(dakt.words);
+    /* Regler nur zeigen, wenn das installierte ymshTalk die Einstellung kennt */
+    const nach = "linger" in e && "fade" in e; if (nach && $("dnach").hidden) { $("dnach").hidden = false; dspiele() } else $("dnach").hidden = !nach;
+    $("d_stripes").parentElement.hidden = !("stripes" in e);
+    for (const k of ["frost", "tint"]) $("d_" + k).parentElement.hidden = !(k in e) || dakt.theme !== "glas";
+    const j = JSON.stringify(s.verlauf);
+    if (j !== dverlaufAlt) {
+      dverlaufAlt = j;
+      $("dverlauf").replaceChildren(...(s.verlauf.length ? s.verlauf.map(v => {
+        const b = el("button", {title: "Kopieren"}, el("small", {textContent: new Date(v.zeit * 1000).toLocaleString("de-DE", {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"})}), el("span", {textContent: v.text}));
+        if (v.abgebrochen) { b.className = "abbruch"; b.insertBefore(el("em", {textContent: "Abgebrochen"}), b.lastChild) }
+        b.onclick = tun(async () => { await navigator.clipboard.writeText(v.text); melde("Kopiert") }); return b }) : [el("p", {className: "dhilfe", textContent: "Noch keine Diktate."})]));
+      $("dleeren").disabled = !s.verlauf.length;
+    }
+  } catch (e) { $("dstand").textContent = e.message }
+  if (beiTalk()) dUhr = setTimeout(ladeDiktat, 2000);
+}
+const beiTalk = () => seite === "diktat" || seite === "woerter";
+const dwertText = (k, v) => k === "linger" || k === "fade" ? (v / 1000).toLocaleString("de-DE", {minimumFractionDigits: k === "fade" ? 2 : 1}) + " s" : v + " %";
+/* Vorschau „Nach dem Stoppen“: kurz aufnehmen, dann genau so lange stehen und ausblenden wie eingestellt */
+let dlaufNr = 0;
+function dspiele() {
+  const k = $("dkasten"), c = k.querySelector("canvas"), [a, b] = $("dlauf").children, klein = $("dbuehne").querySelector("small"), nr = ++dlaufNr;
+  const halt = +$("d_linger").value, aus = +$("d_fade").value, AUF = 1400, satz = "So sieht es aus, wenn du fertig gesprochen hast.".split(" "), start = performance.now();
+  $("dbuehne").style.setProperty("--da", dakt.accent); a.style.flex = `${Math.max(1, halt)} 0 0`; b.style.flex = `${Math.max(1, aus)} 0 0`;
+  const bild = t => {
+    if (nr !== dlaufNr || !k.offsetParent) return;
+    const x = t - start, sprich = x < AUF, weg = Math.min(1, Math.max(0, aus ? (x - AUF - halt) / aus : x >= AUF + halt ? 1 : 0)), rein = Math.min(1, x / 180);
+    k.style.opacity = rein * (1 - weg); k.style.transform = `translateY(${-12 * weg}px) scale(${1 - .03 * weg})`;
+    k.classList.toggle("fertig", !sprich); k.querySelector("b").textContent = sprich ? "Aufnahme" : "Fertig";
+    k.querySelector("p").textContent = satz.slice(0, Math.ceil(satz.length * Math.min(1, x / AUF))).join(" ");
+    const [g, w, h, r] = groesse(c); g.clearRect(0, 0, w, h); g.fillStyle = sprich ? dakt.accent : "#8a827c"; g.globalAlpha = sprich ? 1 : .35;
+    for (let i = 0; i * 6 * r < w; i++) { const hoch = 2 * r + (h - 4 * r) * Math.abs(Math.sin(i * .7 + Math.min(x, AUF) / 110) * Math.sin(i * .23 + Math.min(x, AUF) / 260)); g.fillRect(i * 6 * r, (h - hoch) / 2, 3 * r, hoch) }
+    a.style.setProperty("--p", Math.min(1, Math.max(0, halt ? (x - AUF) / halt : x >= AUF ? 1 : 0))); b.style.setProperty("--p", weg);
+    klein.textContent = sprich ? "Du sprichst noch" : weg >= 1 ? `Weg nach ${((halt + aus) / 1000).toLocaleString("de-DE", {maximumFractionDigits: 2})} s` : weg ? "Blendet aus" : "Steht noch";
+    if (weg < 1) requestAnimationFrame(bild);
+  };
+  requestAnimationFrame(bild);
+}
+for (const i of ["d_linger", "d_fade"]) $(i).addEventListener("change", () => dspiele());
+$("dspiel").onclick = () => dspiele();
+
+/* Rückgängig und Wiederholen: je Änderung die Werte davor und danach */
+const dzurueck = [], dvor = [];
+async function dsetze(neu, merken = true) {
+  const alt = Object.fromEntries(Object.keys(neu).map(k => [k, dakt[k]]));
+  if (Object.keys(neu).every(k => JSON.stringify(alt[k]) === JSON.stringify(neu[k]))) return;
+  const {inAufnahmen, ...talk} = neu;      // das eine gehört ymshNokta, der Rest ymshTalk
+  if (inAufnahmen) await api("einstellen", {aufnahme_bausteine: inAufnahmen});
+  if (Object.keys(talk).length) await api("diktat", {setze: talk});
+  Object.assign(dakt, neu);
+  if (merken) { dzurueck.push([alt, neu]); dvor.length = 0 }
+}
+for (const k of DIKTAT) {
+  const f = $("d_" + k);
+  if (f.type === "range") f.oninput = () => { f.nextElementSibling.textContent = dwertText(k, +f.value) };
+  f.onchange = tun(async () => { const v = f.type === "checkbox" ? f.checked : DZAHL.includes(k) ? +f.value : f.value; if (f.tagName === "SELECT") f.blur(); await dsetze({[k]: v}); await ladeDiktat() });
+}
+addEventListener("keydown", tun(async e => {
+  if (!beiTalk() || dhoert || !(e.ctrlKey || e.metaKey) || e.target.matches("#vliste input, #vname, #dbausteine textarea, #dbausteine input:not([type=checkbox]), #dschreib, #dprobe, #dstil")) return;     // im Textfeld gilt dessen eigenes Rückgängig
+  const t = e.key.toLowerCase(), wieder = t === "y" || (t === "z" && e.shiftKey);
+  if (!wieder && t !== "z") return;
+  e.preventDefault();
+  const s = (wieder ? dvor : dzurueck).pop(); if (!s) return;
+  if (typeof s === "function") await s(wieder);
+  else await dsetze(wieder ? s[1] : s[0], false);
+  (wieder ? dzurueck : dvor).push(s);
+  document.activeElement?.blur(); await ladeDiktat();
+  if (s[0] && ("linger" in s[0] || "fade" in s[0])) dspiele();
+}));
+$("dleeren").onclick = tun(async () => {
+  let archiv = (await api("diktat", {verlauf_leeren: true})).wert?.archiv;
+  if (!archiv) return;
+  dzurueck.push(async wieder => { if (wieder) archiv = (await api("diktat", {verlauf_leeren: true})).wert?.archiv || archiv; else await api("diktat", {verlauf_zurueck: archiv}) }); dvor.length = 0;
+  await ladeDiktat(); melde("Verlauf archiviert. Strg+Z holt ihn zurück.");
+});
+/* Textbausteine und Schreibweisen: gespeichert als Zeilen „gehört = richtig“ oder nur das Wort, so liest sie ymshTalk */
+let dwort = null;
+function dreihe(sage = "", hin = "", platz = "Was soll dort stehen?") {
+  const a = el("input", {value: sage, placeholder: "z. B. meine Mail", ariaLabel: "Wenn ich sage", maxLength: 80}), b = el("textarea", {value: hin, placeholder: platz, ariaLabel: "dann schreibe", rows: Math.max(1, hin.split("\n").length), spellcheck: false}), x = el("button", {textContent: "×", title: "Baustein entfernen", ariaLabel: "Baustein entfernen"});
+  const h = el("input", {type: "checkbox", checked: !!dakt.inAufnahmen?.includes(sage), ariaLabel: "Auch in Aufnahmen"});
+  const r = el("div", {className: "dreihe"}, a, b, el("label", {className: "dauf", title: "Auch in Transkripten von Aufnahmen ersetzen"}, h), x);
+  h.onchange = tun(dspeichere); a.onchange = b.onchange = tun(dspeichere); b.oninput = () => { b.rows = Math.max(1, b.value.split("\n").length); dprobe() };
+  x.onclick = tun(async () => { r.remove(); await dspeichere() }); return r;
+}
+function zeigeWoerter(w) {
+  const stempel = w + JSON.stringify(dakt.inAufnahmen);
+  if (stempel === dwort || document.activeElement?.closest("#dbausteine textarea, #dbausteine input:not([type=checkbox]), #dschreib")) return; dwort = stempel;
+  const paare = [], schreib = [];
+  for (const z of w.split("\n")) { const i = z.indexOf("="); if (i < 0) { if (z.trim()) schreib.push(z.trim()) } else paare.push([z.slice(0, i).trim(), z.slice(i + 1).trim().replaceAll("\\n", "\n")]) }
+  $("dzeilen").replaceChildren(...paare.map(p => dreihe(...p))); $("dschreib").value = schreib.join("\n"); dprobe();
+}
+const dpaare = () => [...$("dzeilen").children].map(r => [r.children[0].value.replaceAll("=", "").trim(), r.children[1].value.trim()]).filter(([a, b]) => a && b);
+const dschreibweisen = () => $("dschreib").value.split("\n").map(z => z.replaceAll("=", "").trim()).filter(Boolean);
+async function dspeichere() {
+  const words = [...dschreibweisen(), ...dpaare().map(([a, b]) => `${a} = ${b.replaceAll("\n", "\\n")}`)].join("\n");
+  const inAufnahmen = [...$("dzeilen").children].filter(r => r.querySelector("[type=checkbox]").checked).map(r => r.children[0].value.replaceAll("=", "").trim()).filter(Boolean);
+  dwort = words + JSON.stringify(inAufnahmen); dprobe(); await dsetze({words, inAufnahmen});
+}
+/* Vorschau: dieselbe Regel wie in ymshTalk (nur ganze Wörter, längste zuerst, ein Durchgang) */
+function dprobe() {
+  const regeln = [...dschreibweisen().map(w => [w, w]), ...dpaare()].sort((a, b) => b[0].length - a[0].length), t = $("dprobe").value;
+  if (!t || !regeln.length) return $("dergebnis").textContent = "";
+  const muster = new RegExp("(?<![\\p{L}\\p{N}])(" + regeln.map(([a]) => a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")(?![\\p{L}\\p{N}])", "giu");
+  $("dergebnis").textContent = "Daraus wird: " + t.replace(muster, f => regeln.find(([a]) => a.toLowerCase() === f.toLowerCase())?.[1] ?? f);
+}
+$("dprobe").oninput = dprobe;
+$("dschreib").onchange = tun(dspeichere); $("dschreib").oninput = dprobe;
+for (const b of $("dneu").children) b.onclick = () => {
+  const r = dreihe(b.dataset.sage, "", b.dataset.hin); $("dzeilen").append(r); r.children[b.dataset.sage ? 1 : 0].focus();
+};
+/* Vorlagen: Textbausteine, Schreibweisen und Mail-Stil zusammen */
+let vorlagen = [];
+async function ladeVorlagen() { try { vorlagen = (await api("wortvorlagen")).liste; zeigeVorlagen() } catch (e) { melde(e.message, true) } }
+const vschreibe = async l => { vorlagen = (await api("wortvorlagen", {liste: l})).wert; zeigeVorlagen() };
+async function vaendere(neu) { const alt = vorlagen; await vschreibe(neu); dzurueck.push(wieder => vschreibe(wieder ? neu : alt)); dvor.length = 0 }
+const vjetzt = name => ({name, words: dakt.words, mailStil: dakt.mailStil || "", inAufnahmen: dakt.inAufnahmen || []});
+function vfrei(name) { let n = name, i = 1; while (vorlagen.some(v => v.name === n)) n = `${name} (${++i})`; return n }
+/* Dazunehmen: Eigenes bleibt, gleich gesagte Bausteine kommen aus der Vorlage */
+function vmische(eigen, neu) {
+  const m = new Map(); for (const z of (eigen + "\n" + neu).split("\n")) { if (z.trim()) m.set(z.split("=")[0].trim().toLowerCase() + (z.includes("=") ? "=" : ""), z.trim()) }
+  return [...m.values()].join("\n");
+}
+async function vnimm(v, ersetzen) {
+  const d = {words: ersetzen ? v.words : vmische(dakt.words, v.words), inAufnahmen: ersetzen ? v.inAufnahmen : [...new Set([...(dakt.inAufnahmen || []), ...v.inAufnahmen])]};
+  if (v.mailStil && (ersetzen || !dakt.mailStil)) d.mailStil = v.mailStil;
+  await dsetze(d); document.activeElement?.blur(); await ladeDiktat(); melde(`„${v.name}“ übernommen. Strg+Z nimmt es zurück.`);
+}
+function zeigeVorlagen() {
+  $("vliste").replaceChildren(...(vorlagen.length ? vorlagen.map((v, i) => {
+    const name = el("input", {type: "text", value: v.name, maxLength: 60, ariaLabel: "Name der Vorlage"});
+    name.onchange = tun(async () => { if (!name.value.trim()) return zeigeVorlagen(); await vaendere(vorlagen.map((x, j) => j === i ? {...x, name: name.value.trim()} : x)) });
+    const k = (text, tipp, tut, klasse = "knopf") => { const b = el("button", {className: klasse, textContent: text, title: tipp, ariaLabel: tipp}); b.onclick = tun(tut); return b };
+    return el("div", {className: "vzeile"}, name,
+      k("Dazunehmen", "Zu deinen Bausteinen und Schreibweisen hinzufügen", () => vnimm(v, false)),
+      k("Ersetzen", "Deine Bausteine und Schreibweisen durch diese ersetzen", () => vnimm(v, true)),
+      k("Überschreiben", "Mit dem aktuellen Stand überschreiben", async () => { await vaendere(vorlagen.map((x, j) => j === i ? vjetzt(x.name) : x)); melde("Überschrieben") }),
+      k("Duplizieren", "Kopie anlegen", () => vaendere([...vorlagen.slice(0, i + 1), {...v, name: vfrei(v.name)}, ...vorlagen.slice(i + 1)])),
+      k("Verschicken", "Als Datei in „Downloads“ ablegen", async () => melde("Liegt in „Downloads“: " + (await api("wortvorlagen", {verschicken: v})).wert.split(/[\\/]/).pop())),
+      k("×", "Vorlage entfernen, Strg+Z holt sie zurück", () => vaendere(vorlagen.filter((_, j) => j !== i)), "x"));
+  }) : [el("p", {className: "dhilfe", textContent: "Noch keine Vorlagen."})]));
+}
+$("vsichern").onclick = tun(async () => { await vaendere([...vorlagen, vjetzt(vfrei($("vname").value.trim() || "Meine Wörter"))]); $("vname").value = "" });
+$("vladen").onclick = () => $("vdatei").click();
+$("vdatei").onchange = tun(async () => {
+  const f = $("vdatei").files[0]; $("vdatei").value = ""; if (!f) return;
+  let v; try { v = JSON.parse(await f.text()) } catch { throw Error("Die Datei ist keine Vorlage") }
+  if (v?.art !== "ymshNokta Wortvorlage") throw Error("Die Datei ist keine Vorlage");
+  await vaendere([...vorlagen, {...v, name: vfrei(String(v.name || "Vorlage"))}]); melde("Eingelesen. Mit „Dazunehmen“ oder „Ersetzen“ übernehmen.");
+});
+/* Bildschirme für die rote Warnung */
+let dmonAlt = "";
+function zeigeMonitore(liste) {
+  const k = JSON.stringify([liste, dakt.warnMonitors]); $("dmonitore").hidden = dakt.warn !== "auswahl";
+  if (k === dmonAlt || $("dmonitore").contains(document.activeElement)) return; dmonAlt = k;
+  $("dmonitore").replaceChildren(...(liste.length ? liste.map(m => {
+    const h = el("input", {type: "checkbox", checked: dakt.warnMonitors.includes(m.name)});
+    h.onchange = tun(async () => { const an = new Set(dakt.warnMonitors); h.checked ? an.add(m.name) : an.delete(m.name); h.blur(); dmonAlt = ""; await dsetze({warnMonitors: [...an]}); await ladeDiktat() });
+    return el("label", {}, h, m.label);
+  }) : [el("small", {textContent: "Starte ymshTalk einmal, dann erscheinen hier die Bildschirme."})]));
+}
+$("dwtest").onclick = tun(() => api("diktat", {warntest: true}));
+/* Aufnahme-Taste lernen */
+const DTASTEN = {Escape: "Esc", Space: "Leertaste", Enter: "Enter", Tab: "Tab", Backspace: "Rücktaste", Insert: "Einfg", Delete: "Entf", Home: "Pos1", End: "Ende", PageUp: "Bild ↑", PageDown: "Bild ↓", ArrowLeft: "←", ArrowUp: "↑", ArrowRight: "→", ArrowDown: "↓", Pause: "Pause", ScrollLock: "Rollen"};
+function dlernen(e) {
+  e.preventDefault(); e.stopPropagation();
+  if (/^(Control|Shift|Alt|Meta|OS)/.test(e.code)) return;
+  const mods = [e.ctrlKey && ["Control", DMAC ? "⌃" : "Strg"], e.shiftKey && ["Shift", DMAC ? "⇧" : "Umschalt"], e.altKey && ["Alt", DMAC ? "⌥" : "Alt"], e.metaKey && ["Super", DMAC ? "⌘" : "Win"]].filter(Boolean);
+  const fuer = dhoert; dende();
+  if (e.code === "Escape" && !mods.length && fuer !== "abbruch") return ladeDiktat();      // als Abbrechen-Taste ist Esc wählbar
+  const name = DTASTEN[e.code] || e.code.replace(/^(Key|Digit)/, "").replace(/^Numpad/, "Num ");
+  tun(async () => { const k = [...mods.map(m => m[0]), e.code].join("+"), t = [...mods.map(m => m[1]), name].join(" + ");
+    const [feld, schild] = {diktat: ["hotkey", "hotLabel"], mail: ["mailHotkey", "mailHotLabel"], abbruch: ["cancelHotkey", "cancelHotLabel"]}[fuer];
+    if (["hotkey", "mailHotkey", "cancelHotkey"].some(f => f !== feld && dakt[f] === k)) throw Error("Diese Taste ist schon vergeben");
+    await dsetze({[feld]: k, [schild]: t}); await ladeDiktat() })();
+}
+function dende() { dhoert = null; for (const b of [$("dtaste"), $("dmtaste"), $("datast")]) b.classList.remove("hoert"); removeEventListener("keydown", dlernen, true) }
+function dhoere(b, fuer) { if (dhoert) return; dhoert = fuer; b.classList.add("hoert"); b.textContent = "Taste drücken …"; addEventListener("keydown", dlernen, true) }
+$("dtaste").onclick = () => dhoere($("dtaste"), "diktat"); $("dmtaste").onclick = () => dhoere($("dmtaste"), "mail"); $("datast").onclick = () => dhoere($("datast"), "abbruch");
+$("daaus").onclick = tun(async () => { await dsetze({cancelHotkey: "", cancelHotLabel: ""}); await ladeDiktat() });
+$("daesc").onclick = tun(async () => { await dsetze({cancelHotkey: "Escape", cancelHotLabel: "Esc"}); await ladeDiktat() });
+addEventListener("blur", () => { if (dhoert) { dende(); ladeDiktat() } });
+$("dmaus").onclick = tun(async () => { await dsetze({mailHotkey: "", mailHotLabel: ""}); await ladeDiktat() });
+$("dmrec").onclick = tun(() => api("diktat", {mail: true}));
+$("dstil").onchange = tun(() => dsetze({mailStil: $("dstil").value}));
+$("drec").onclick = tun(() => api("diktat", {umschalten: true}));
+$("dalle").onclick = tun(() => api("diktat", {oeffne: true}));
+$("dstart").onclick = tun(async () => { await api("diktat", {dienst: true}); setTimeout(ladeDiktat, 800) });
+
+/* ---- Rückgängig und Wiederholen für alles, was in den Einstellungen oder am Fenster verstellt wird ---- */
+const zurueck = [], vor = [];
+function merke(z, v) { zurueck.push([z, v]); vor.length = 0 }
+addEventListener("keydown", e => {
+  const t = (e.key || "").toLowerCase(), wieder = t === "y" || (t === "z" && e.shiftKey);
+  if (!(e.ctrlKey || e.metaKey) || (!wieder && t !== "z") || e.target.closest?.("input:not([type=checkbox]):not([type=range]):not([type=color]),textarea") || document.querySelector("dialog[open]")) return;
+  if (beiTalk() && !einstAuf && !e.target.closest?.("#teiler")) return;      // dort hat ymshTalk sein eigenes
+  const s = (wieder ? vor : zurueck).pop(); if (!s) return;
+  e.preventDefault(); e.stopImmediatePropagation(); (wieder ? zurueck : vor).push(s);
+  Promise.resolve(s[wieder ? 1 : 0]()).catch(x => melde(x.message, true));
+}, true);
+
+/* ---- Tasten (änderbar): W, E und 1 wirken wie Strg+Z, Strg+Umschalt+Z und Entf, also in jedem Bereich wie dort ---- */
+const weiter = (ev, key, strg, um) => { if (!dhoert) ev.target.dispatchEvent(new KeyboardEvent("keydown", {key, ctrlKey: !!strg, shiftKey: !!um, bubbles: true, cancelable: true})) };
+const tastenFeld = Bedienung.tasten({
+  aktionen: [{id: "rueck", name: "Rückgängig", ab: "W", tu: ev => weiter(ev, "z", true)},
+    {id: "wieder", name: "Wiederholen", ab: "E", tu: ev => weiter(ev, "z", true, true)},
+    {id: "weg", name: "Ausgewähltes löschen", ab: "1", tu: ev => weiter(ev, "Delete")}],
+  lies: () => dar.tasten, schreibe: neu => aendereDar("tasten", neu),
+});
+
+/* ---- Darstellung: Streifen, Farben, Spaltenbreite ---- */
+const dar = {streifen: 45, streifenfarbe: "akzent", akzent: "#ff6a1a", breite: 290, bewegung: true, anzeige_auto: true, tasten: {}, hoehen: {}};
+/* ---- Höhe der Kästen: Spurkarten und Wellenformen ziehen, Doppelklick stellt die Ausgangshöhe her ---- */
+let zug = null;
+const kasten = (k, el, bild, css) => Bedienung.hoehe(el, {min: 24,
+  mass: () => el.querySelector(bild)?.offsetHeight || 60,
+  lies: () => (zug || dar.hoehen || {})[k] || null,
+  wende: h => document.documentElement.style[h ? "setProperty" : "removeProperty"](css, h ? Math.min(h, 400) + "px" : null),
+  merke: () => zug = {...dar.hoehen}, verwerfe: () => zug = null,
+  schreibe: v => { if (v) zug = {...(zug || dar.hoehen), [k]: Math.min(v, 400)}; else { zug = {...(zug || dar.hoehen)}; delete zug[k] } },
+  fertig: () => { const neu = zug; zug = null; aendereDar("hoehen", neu) },
+});
+const kaesten = [kasten("spur", $("spuren"), "canvas", "--spurh"), kasten("welle", $("wellen"), "canvas", "--welleh")];
+
+function zeigeDar(k, w) {
+  const h = document.documentElement;
+  if (k === "tasten") tastenFeld.zeige($("tasten"));
+  if (k === "hoehen") kaesten.forEach(f => f());
+  if (k === "anzeige_auto") $("anzeige_auto").checked = w;
+  if (k === "bewegung") { h.classList.toggle("ruhig", !w); $("bewegung").checked = w }
+  if (k === "streifen") { h.style.setProperty("--staerke", w + "%"); $("streifen").value = w; $("stwert").textContent = w + " %" }
+  if (k === "streifenfarbe") { h.classList.toggle("grau", w === "grau"); $("stfarbe").value = w }
+  if (k === "akzent") {
+    const [r, g, b] = [1, 3, 5].map(i => parseInt(w.slice(i, i + 2), 16));
+    h.style.setProperty("--a", w); h.style.setProperty("--auf", r * .299 + g * .587 + b * .114 > 110 ? "#140a04" : "#fff"); $("akzent").value = w;
+  }
+  if (k === "breite") { h.style.setProperty("--breite", w + "px"); setzePille(true); if (seite === "ansicht") male() }
+}
+function setzeDar(k, w) { dar[k] = w; zeigeDar(k, w); api("einstellen", {[k]: w}).catch(e => melde(e.message, true)) }
+function aendereDar(k, w) { const alt = dar[k]; if (w === alt) return zeigeDar(k, w); merke(() => setzeDar(k, alt), () => setzeDar(k, w)); setzeDar(k, w) }
+$("streifen").oninput = () => zeigeDar("streifen", +$("streifen").value);
+$("streifen").onchange = () => aendereDar("streifen", +$("streifen").value);
+$("stfarbe").onchange = () => aendereDar("streifenfarbe", $("stfarbe").value);
+$("akzent").oninput = () => zeigeDar("akzent", $("akzent").value);
+$("akzent").onchange = () => aendereDar("akzent", $("akzent").value);
+$("bewegung").onchange = () => aendereDar("bewegung", $("bewegung").checked);
+$("anzeige_auto").onchange = () => aendereDar("anzeige_auto", $("anzeige_auto").checked);
+$("farbeab").onclick = () => aendereDar("akzent", "#ff6a1a");
+
+const zeigeAg = w => { $("agroesse").value = w || groesseWert; $("agwert").textContent = (w || groesseWert) + " %"; $("agab").hidden = !w };
+let agAlt = 0;
+const setzeAg = w => { agAlt = w; zeigeAg(w); api("einstellen", {anzeige_groesse: w}).catch(e => melde(e.message, true)) };
+function aendereAg(w) { const alt = agAlt; if (w === alt) return; merke(() => setzeAg(alt), () => setzeAg(w)); setzeAg(w) }
+$("agroesse").oninput = () => { $("agwert").textContent = $("agroesse").value + " %" };
+$("agroesse").onchange = () => aendereAg(+$("agroesse").value);
+$("agab").onclick = () => aendereAg(0);
+$("einstellungen").addEventListener("toggle", () => zeigeAg(agAlt));
+
+const teiler = $("teiler"), grenze = w => Math.round(Math.min(600, Math.max(220, w)));
+teiler.onpointerdown = e => {
+  if (e.button) return; e.preventDefault(); teiler.focus(); teiler.setPointerCapture(e.pointerId); teiler.classList.add("zieht");
+  const a = document.querySelector("aside"), r = a.getBoundingClientRect(), mass = r.width / a.offsetWidth || 1, alt = dar.breite, ab = e.clientX - r.right;
+  teiler.onpointermove = x => { dar.breite = grenze((x.clientX - ab - r.left) / mass); zeigeDar("breite", dar.breite) };
+  teiler.onpointerup = teiler.onpointercancel = () => { teiler.onpointermove = teiler.onpointerup = teiler.onpointercancel = null; teiler.classList.remove("zieht"); const neu = dar.breite; dar.breite = alt; aendereDar("breite", neu) };
+};
+teiler.ondblclick = () => aendereDar("breite", 290);
+teiler.onkeydown = e => { const d = {ArrowLeft: -10, ArrowRight: 10}[e.key]; if (d) { e.preventDefault(); aendereDar("breite", grenze(dar.breite + d)) } };
+
+/* ---- Zusammenfassung: an oder aus und ihr Stil ---- */
+let zfAlt = null;
+const zfSetze = w => { $("zfan").checked = w; api("einstellen", {zusammenfassung: w}).catch(e => melde(e.message, true)) };
+$("zfan").onchange = () => { const w = $("zfan").checked; merke(() => zfSetze(!w), () => zfSetze(w)); zfSetze(w) };
+$("einstellungen").addEventListener("toggle", () => api("stand").then(s => { $("zfan").checked = s.zusammenfassung }).catch(() => {}));
+$("zfstil").onclick = tun(async () => { zfAlt = (await api("zusammenfassung", {})).wert.stil; $("zftext").value = zfAlt; einstellungen(false); $("zfdialog").showModal() });
+$("zfzu").onclick = () => $("zfdialog").close();
+$("zfok").onclick = tun(async () => {
+  const neu = $("zftext").value, alt = zfAlt; await api("zusammenfassung", {stil: neu});
+  if (neu !== alt) merke(async () => { await api("zusammenfassung", {stil: alt}); melde("Stil zurückgenommen.") }, async () => { await api("zusammenfassung", {stil: neu}); melde("Stil wiederhergestellt.") });
+  $("zfdialog").close(); melde("Stil gespeichert.");
+});
+
+/* ---- Größe ---- */
+let groesseWert = 100;
+function setzeGroesse(g, merken = true) {
+  groesseWert = Math.min(200, Math.max(60, Math.round(g / 10) * 10));
+  document.documentElement.style.zoom = groesseWert / 100; document.documentElement.style.setProperty("--z", groesseWert / 100);
+  $("gwert").textContent = groesseWert + " %"; if (seite === "ansicht") male();
+  if (merken) api("einstellen", {groesse: groesseWert}).catch(e => melde(e.message, true));
+}
+function waehleGroesse(g) { const alt = groesseWert; setzeGroesse(g); const neu = groesseWert; if (neu !== alt) merke(() => setzeGroesse(alt), () => setzeGroesse(neu)) }
+$("kleiner").onclick = () => waehleGroesse(groesseWert - 10); $("groesser").onclick = () => waehleGroesse(groesseWert + 10); $("gwert").onclick = () => waehleGroesse(100);
+addEventListener("keydown", e => { if (!(e.ctrlKey || e.metaKey)) return; const d = {"+": 10, "=": 10, "-": -10, "0": 0}[e.key]; if (d !== undefined) { e.preventDefault(); waehleGroesse(d ? groesseWert + d : 100) } });
+addEventListener("wheel", e => { if (e.ctrlKey) { e.preventDefault(); waehleGroesse(groesseWert - Math.sign(e.deltaY) * 10) } }, {passive: false});
+
+/* ---- Einstellungen als Wassertropfen: die ganze Box, samt Rand und Schatten, wächst aus ihrem Knopf ----
+   Ein Zustand (auf oder zu) und eine Bewegung, die sich jederzeit umdrehen lässt: auch schnelles Hin und Her bleibt heil. */
+let einstAuf = false, lauf = [];
+function tropfenBau() {
+  const m = $("einstellungen"), z = groesseWert / 100, k = $("einst").getBoundingClientRect(), B = 268, D = 640;
+  const rechts = Math.max(B + 12, k.right / z), unten = (innerHeight - k.top) / z + 8, kb = k.width / z, kh = k.height / z, ku = (innerHeight - k.bottom) / z;
+  m.style.left = rechts - B + "px"; m.style.bottom = unten + "px"; m.style.top = m.style.right = "auto";
+  const H = m.offsetHeight, form = (b, h, u, rund, mehr = {}) => ({width: b + "px", height: h + "px", left: rechts - b + "px", bottom: u + "px", borderRadius: rund, padding: "7px", overflow: "hidden", ...mehr});
+  const kasten = m.animate([
+    form(kb, kh, ku, "15px 15px 15px 15px / 15px 15px 15px 15px", {padding: "0px"}),
+    form(kb * 1.6, H * .34, ku + kh * .5, "50% 50% 46% 46% / 66% 66% 30% 30%", {offset: .24}),
+    form(B * .7, H * .82, unten, "48% 52% 30% 38% / 30% 36% 18% 22%", {offset: .5}),
+    form(B * 1.05, H * 1.035, unten, "40px 30px 26px 34px / 34px 40px 30px 26px", {offset: .72}),
+    form(B * .98, H * .985, unten, "17px 22px 20px 18px / 22px 17px 18px 20px", {offset: .87}),
+    form(B, H, unten, "19px 19px 19px 19px / 19px 19px 19px 19px")], {duration: D, easing: "ease-in-out", fill: "both"});
+  const leer = {opacity: 0, transform: "translateY(12px)", filter: "blur(6px)"}, da = {opacity: 1, transform: "none", filter: "blur(0px)"};
+  return [kasten, ...[...m.children].map((c, i) => { const ab = 250 + (m.children.length - 1 - i) * 28; return c.animate([leer, {...leer, offset: ab / D}, {...da, offset: Math.min(1, (ab + 240) / D)}, da], {duration: D, fill: "both"}) })];
+}
+function fertigGestellt() {
+  const m = $("einstellungen"); if (!einstAuf) m.hidden = true;
+  lauf.forEach(a => a.cancel()); lauf = []; m.classList.remove("laeuft");
+}
+function einstellungen(auf) {
+  const m = $("einstellungen"); if (auf === einstAuf) return;
+  einstAuf = auf; $("einst").setAttribute("aria-expanded", auf); m.hidden = false;
+  if (auf) m.dispatchEvent(new Event("toggle"));      // Haken und Regler darin auffrischen
+  if (!dar.bewegung) return fertigGestellt();
+  if (!lauf.length) { lauf = tropfenBau(); if (!auf) lauf.forEach(a => a.currentTime = a.effect.getComputedTiming().duration) }
+  m.classList.add("laeuft");
+  for (const a of lauf) { a.playbackRate = auf ? 1 : -1.8; a.play() }
+  const jetzt = lauf[0]; jetzt.onfinish = () => { if (lauf[0] === jetzt) fertigGestellt() };
+}
+$("einst").onclick = () => einstellungen(!einstAuf);
+addEventListener("pointerdown", e => { if (einstAuf && !e.target.closest("#einstellungen,#einst,dialog")) einstellungen(false) }, true);
+addEventListener("keydown", e => { if (einstAuf && e.key === "Escape" && !document.querySelector("dialog[open]")) { einstellungen(false); $("einst").focus() } });
+
+/* ---- Freigaben (nur Mac): Stand, Zweck, je ein Knopf; nach der Rückkehr neu geprüft ---- */
+const FG = {ok: "✓ erteilt", fehlt: "fehlt", offen: "noch nicht gefragt", unbekannt: "nicht prüfbar"};
+let fgAlt = "", fgDort = false, fgGemeldet = false;
+async function ladeFreigaben() {
+  const l = await api("freigaben"), neu = JSON.stringify(l) + fgDort; if (neu === fgAlt) return; fgAlt = neu;
+  $("fgeintrag").hidden = !l.length;
+  const fehlt = l.filter(r => r.stand === "fehlt").length;
+  $("fgtitel").textContent = fehlt ? `Freigaben (${fehlt} fehlt)` : "Freigaben";
+  if (fehlt && !fgGemeldet) { fgGemeldet = true; melde("Eine macOS-Freigabe fehlt. Unter Einstellungen, Freigaben steht welche.", true) }
+  const offen = l.some(r => r.stand === "fehlt" || r.stand === "offen");
+  $("rneu").hidden = $("rstart").hidden = !(fgDort && offen);
+  $("rliste").replaceChildren(...l.map(r => {
+    const text = el("div"), name = el("b", {textContent: r.name + " "});
+    text.append(name, el("span", {className: r.stand, textContent: FG[r.stand]}), el("p", {textContent: r.wofuer + (r.hinweis ? " " + r.hinweis : "")}));
+    const b = el("button", {className: "knopf", textContent: r.stand === "offen" ? "Anfragen" : "Einstellungen öffnen"});
+    b.onclick = tun(async () => { await api("freigaben", {id: r.id}); fgDort = true });
+    const zeile = el("div", {className: "geraet"}); zeile.append(text, b); return zeile;
+  }));
+}
+$("fgauf").onclick = tun(async () => { einstellungen(false); await ladeFreigaben(); $("rechte").showModal() });
+$("rzu").onclick = () => $("rechte").close(); $("rstart").onclick = tun(() => api("freigaben", {neustart: true}));
+addEventListener("focus", () => ladeFreigaben().catch(() => {}));
+setInterval(() => { if ($("rechte").open) ladeFreigaben().catch(() => {}) }, 2000);
+ladeFreigaben().catch(() => {});
+
+/* ---- Bedienung ---- */
+$("modi").onclick = e => { const s = e.target.dataset.s; if (s && s !== seite) gehe(s) };
+const setzeAnz = an => api("einstellen", {anzeige: an}).then(() => { if (an && dar.anzeige_auto) melde("Die Pegelanzeige erscheint während der Aufnahme, sobald dieses Fenster nicht zu sehen ist.") });
+$("anz").onclick = tun(() => { const an = $("anz").ariaPressed !== "true"; merke(() => setzeAnz(!an), () => setzeAnz(an)); return setzeAnz(an) });
+$("mikrein").onclick = tun(() => api("einstellen", {mikrofon_an: true})); $("fragel").onchange = tun(() => api("einstellen", {frage_loeschen: $("fragel").checked})); $("sparen").onchange = tun(() => api("einstellen", {sparen: $("sparen").checked}));
+$("rec").onclick = tun(async () => {
+  $("rec").disabled = true;
+  try {
+    if (stand.aufnahme) { const i = (await api("stopp", {})).wert; $("titel").value = ""; await ladeListe(); const m = liste.find(m => m.id === i); if (m) await oeffne(m) }
+    else { await api("start", {titel: $("titel").value, kurs: $("kurs").value}); for (const r in spurUI) spurUI[r].verlauf = []; await ladeListe() }
+  } finally { $("rec").disabled = false }
+});
+$("mehr").onclick = tun(async () => {
+  await ladeGeraete(); const belegt = Object.values(stand.spuren).map(q => q.art + q.id), l = geraete.system, std = geraete.std_ausgabe;
+  const g = (Object.keys(stand.spuren).some(r => r !== "mikrofon") && (l.find(g => g.art === "programm" && !belegt.includes("programm" + g.id)) || l.find(g => g.art === "ausgabe" && g.id !== std && !belegt.includes("ausgabe" + g.id)))) || {art: "ausgabe", id: ""};
+  await api("einstellen", {system: {quelle: {art: g.art, id: g.id}}});
+});
+$("pause").onclick = tun(() => api("pause", {an: !!$("pause").dataset.an}));
+for (const k of ["titel", "kurs"]) {
+  $(k).onchange = tun(async () => { if (stand.aufnahme) { await api("aendern", {id: stand.aufnahme.id, [k]: $(k).value}); await ladeListe() } });
+  $("a" + k).onchange = tun(async () => { offen[k] = $("a" + k).value; await api("aendern", {id: offen.id, [k]: offen[k]}); await ladeListe() });
+}
+$("neu").onclick = () => gehe("aufnahme"); $("suche").oninput = zeigeListe;
+$("play").onclick = tun(() => spiele(!spielt));
+$("zeigen").onclick = tun(() => api("ordner_zeigen", {id: offen.id})); $("ordneroeffnen").onclick = tun(() => api("ordner_zeigen", {}));
+$("ean").onchange = tun(async () => { await api("eingang", {an: $("ean").checked}); await ladeGeraete() });
+$("eauf").onclick = tun(() => api("eingang_zeigen", {})); $("ewahl").onclick = tun(async () => { await api("eingang", {waehlen: true}); await ladeGeraete(); eingangGesetzt() });
+const eingangGesetzt = () => melde("Neue Aufnahmen aus " + geraete.eingang.ordner + " werden ab jetzt eingelesen, schon vorhandene nicht.");
+$("blip").onclick = tun(async () => { await api("eingang", {an: true, ordner: geraete.eingang.blip}); await ladeGeraete(); eingangGesetzt() });
+$("ordnerwahl").onclick = tun(async () => { await api("ordner_waehlen", {}); await ladeGeraete(); await ladeListe() });
+for (const b of $("frage").querySelectorAll("button")) b.onclick = () => $("frage").close(b.value);
+$("loeschen").onclick = tun(() => loesche([offen]));
+$("aweg").onclick = tun(() => loesche(auswahlListe())); $("aende").onclick = () => { gewaehlt.clear(); zeigeListe() };
+$("askript").onclick = tun(async () => { for (const m of auswahlListe()) if (m.status === "fertig" && !["fertig", "läuft", "wartet"].includes(m.transkript?.zustand)) await api("transkribieren", {id: m.id, ...(geraete?.transkript || {})}); gewaehlt.clear(); await ladeListe(); zeigeListe() });
+$("asenden").onclick = tun(() => langsam($("asenden"), "Sendet", async () => {
+  if (!notion?.da) await ladeNotion(); if (!notion.da) { notionVerbinden(); return nDialog.showModal() } const finde = kursSeite; let n = 0; const ohne = [];
+  for (const m of auswahlListe()) { if (m.transkript?.zustand !== "fertig") { ohne.push(m); continue } const kurs = m.notion?.kurs || notion.kurse[m.kurs] || finde(m.kurs); if (!kurs) { ohne.push(m); continue } await api("notion_senden", {id: m.id, kurs, seite: m.notion?.kurs === kurs ? m.notion.seite : null, stichwort: m.titel}); gewaehlt.delete(m.id); n++ }
+  listeAlt = ""; await ladeListe(); if (n) melde(n === 1 ? "1 Transkript liegt in Notion." : `${n} Transkripte liegen in Notion.`); if (ohne.length) melde(`${ohne.length === 1 ? "1 Aufnahme hat" : ohne.length + " Aufnahmen haben"} noch kein Transkript oder keinen Kurs, der zu einer Notion-Seite passt. Sie bleiben ausgewählt.`, true);
+}));
+addEventListener("keydown", e => { if (!gewaehlt.size || document.querySelector("dialog[open]") || e.target.closest("input:not(.haken),textarea,select,[contenteditable=plaintext-only]")) return; if (e.key === "Delete") { e.preventDefault(); $("aweg").click() } if (e.key === "Escape") $("aende").click() });
+$("testton").onclick = tun(async () => {
+  const c = new AudioContext(), o = c.createOscillator(), g = c.createGain(); o.frequency.value = 660; g.gain.setValueAtTime(0, c.currentTime); g.gain.linearRampToValueAtTime(.12, c.currentTime + .05); g.gain.setValueAtTime(.12, c.currentTime + 1.4); g.gain.linearRampToValueAtTime(0, c.currentTime + 1.5);
+  $("testton").disabled = true; $("testtext").textContent = "Testton läuft."; let max = -120; o.connect(g).connect(c.destination); o.start(); o.stop(c.currentTime + 1.6);
+  const i = setInterval(() => max = Math.max(max, ...Object.entries(stand.quellen).map(([r, q]) => r === "mikrofon" ? -120 : db(q.pegel))), 50); await new Promise(f => setTimeout(f, 2200)); clearInterval(i); c.close(); $("testton").disabled = false;
+  const w = Object.entries(stand.spuren).filter(([r]) => r !== "mikrofon").map(([, q]) => q);
+  $("testtext").textContent = max > -60 ? `Systemsound kommt an (${Math.round(max)} dB).` : w.every(q => q.art === "programm") ? "Bei einem einzelnen Programm ist der Testton nicht zu hören. Spiel dort selbst etwas ab."
+    : navigator.platform.startsWith("Mac") ? "Nichts angekommen. Erlaube ymshNokta unter Systemeinstellungen, Datenschutz & Sicherheit, Bildschirm- & Systemaudioaufnahme und starte die App neu."
+    : "Nichts angekommen. Wähle das Ausgabegerät, über das du gerade hörst.";
+});
+addEventListener("keydown", e => { if (e.code === "Space" && seite === "ansicht" && !e.target.closest("input,button,select,textarea,dialog,[contenteditable=plaintext-only]")) { e.preventDefault(); $("play").click() } });
+addEventListener("resize", () => seite === "ansicht" ? male() : 0);
+addEventListener("visibilitychange", () => { if (!document.hidden && seite === "aufnahme") ladeGeraete().catch(() => {}) });
+setzeGroesse(100, false); api("stand").then(s => { setzeGroesse(s.groesse, false); for (const k in dar) { dar[k] = s[k] ?? dar[k]; zeigeDar(k, dar[k]) } setzePille(true); agAlt = s.anzeige_groesse; zeigeAg(agAlt); if (!s.hinweis_gelesen) $("recht").showModal() }).catch(() => {});
+gehe("aufnahme"); ladeNotion().catch(() => {}); takt(); ladeGeraete().catch(e => melde(e.message, true)); ladeListe().catch(() => {});
+setInterval(() => ladeListe().catch(() => {}), 2000);
+setInterval(() => { if (seite === "aufnahme" && !document.hidden) ladeGeraete().catch(() => {}) }, 15000);
+</script>

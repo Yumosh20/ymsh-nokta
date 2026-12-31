@@ -1,0 +1,17 @@
+__pycache__/
+/fertig/
+# Aufnahmen, Modelle und Schlüssel gehören nie hier hinein
+*.flac
+*.wav
+*.m4a
+*.ogg
+*.opus
+*.pegel
+*.onnx
+*.p12
+*.jks
+*.keystore
+/android/build/
+/android/app/build/
+/android/.gradle/
+/android/local.properties

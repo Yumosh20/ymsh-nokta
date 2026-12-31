@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>ymshNokta</title>
+<script>addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.key||"").toLowerCase()==="s")e.preventDefault()},true)</script>
+<style>
+:root{--bg:#1b1715;--rand:#26201d;--feld:#2f2825;--hell:#433a35;--linie:#3b332f;--text:#f1ece9;--matt:#c9c0ba;--a:#ff6a1a;--mik:#ff8a5c;--sys:#5cc8d6;--rot:#f0524f;--gut:#83cf8b;--warn:#f1c65b;
+font:16px/1.45 Figtree,Roboto,system-ui,sans-serif;color:var(--text);background:var(--bg);color-scheme:dark}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{height:calc(100vh / var(--z,1));display:flex;flex-direction:column;overflow:hidden auto;user-select:none;-webkit-user-select:none}
+button,input{font:inherit;color:inherit}button{border:0;background:none;padding:0}
+:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px 6px;padding:14px 20px 4px}header h1{font-size:19px;font-weight:600;flex:1}
+.rund{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none}.rund:active{background:var(--feld)}.rund.punkt{position:relative}.rund.punkt::after{content:"";position:absolute;right:9px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--gut)}.rund svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#oben{padding:4px 20px 18px;border-bottom:1px solid var(--linie)}
+.felder{display:grid;gap:2px}.felder input,.blatt input[type=text]{width:100%;background:none;border:0;border-bottom:1px solid var(--linie);border-radius:0;padding:11px 0;user-select:text;-webkit-user-select:text;outline:0}.felder input:focus,.blatt input:focus{border-color:var(--text)}input::placeholder{color:var(--matt)}
+.uhr{display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;margin-top:20px}.uhr>div{flex:1 1 180px;min-width:0}
+#rec{width:78px;height:78px;border-radius:50%;border:2px solid var(--matt);display:grid;place-items:center;flex:none}
+#rec::before{content:"";width:60px;height:60px;border-radius:50%;background:var(--rot);transition:all .16s}#rec:active{border-color:var(--text)}#rec.an::before{width:29px;height:29px;border-radius:6px}
+#zeit{font-size:min(46px,calc((100vw/var(--z,1) - 40px)/4.4));font-weight:300;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}#zeit.ruht{color:var(--matt)}
+.unter{color:var(--matt);font-size:14.5px;margin-top:5px}
+.knopf{padding:12px 18px;border-radius:11px;background:var(--feld);min-height:48px;text-align:center}.knopf:active{background:var(--hell)}.knopf.haupt{background:var(--text);color:var(--bg);font-weight:600}.knopf:disabled{opacity:.5}.gefahr{color:var(--rot)}
+canvas{display:block;width:100%;height:56px;margin-top:16px}
+#zusatz{display:flex;gap:10px;margin-top:16px}#zusatz .knopf{flex:1}
+#hinweis{color:var(--warn);margin-top:12px}
+#lage{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:12px 20px;color:var(--matt);font-size:14.5px;border-bottom:1px solid var(--linie)}#lage i{width:9px;height:9px;border-radius:50%;background:var(--matt);flex:none}#lage.gut i{background:var(--gut)}#lage.warn i{background:var(--warn)}#lage span{flex:1}
+#liste{overflow:auto;flex:1 0 210px;height:0;padding:4px 8px 30px;overscroll-behavior:contain}
+.tag{color:var(--matt);font-size:14px;padding:16px 12px 4px}
+.wisch{position:relative;overflow:hidden;border-radius:12px;touch-action:pan-y}.wisch>.unten{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:14.5px;font-weight:600;opacity:0;border-radius:12px;color:var(--bg)}.wisch.rechts>.unten{background:var(--gut);opacity:1}.wisch.links>.unten{background:var(--sys);opacity:1}.wisch.rechts .r,.wisch.links .l{visibility:hidden}.wisch.weit>.unten{filter:none}.wisch:not(.weit)>.unten{filter:saturate(.35) brightness(.7)}
+.karte{display:flex;align-items:center;position:relative;background:var(--bg);border-radius:12px}.karte.ruckt{transition:transform .2s ease-out}.karte.an{background:var(--feld)}
+.eintrag{display:block;flex:1;min-width:0;text-align:left;padding:11px 4px 11px 2px;border-radius:12px}
+.haken{-webkit-appearance:none;appearance:none;flex:none;width:46px;height:52px;margin:0;display:grid;place-items:center;opacity:.5}.haken::before{content:"";width:20px;height:20px;border:2px solid var(--matt);border-radius:6px}.haken:checked,.waehlt .haken{opacity:1}.haken:checked::before{background:var(--text);border-color:var(--text)}.haken:checked::after{content:"";position:absolute;width:10px;height:5px;border:solid var(--bg);border-width:0 0 2.5px 2.5px;transform:translateY(-2px) rotate(-45deg)}
+.tat{flex:none;width:44px;height:52px;display:grid;place-items:center;color:var(--matt);border-radius:10px}.tat:active{background:var(--feld)}.tat svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.waehlt .tat{display:none}.eng .haken{width:40px}.eng #liste:not(.waehlt) .haken{display:none}.eng .eintrag{padding-left:10px}.eng .tat{width:38px}
+#teile{display:flex;gap:4px;padding:10px 16px 2px}#teile button{flex:1;padding:9px 6px;border-radius:10px;color:var(--matt);min-height:42px}#teile button.an{background:var(--feld);color:var(--text);font-weight:600}
+#auswahl{display:flex;align-items:center;gap:2px;padding:6px 8px 0 16px}#auswahl b{flex:1;font-weight:600;font-size:15px;min-width:0}#auswahl .rund{width:44px;height:44px}
+.spieler{flex-wrap:wrap}.wellenfeld{flex:1 1 100%;position:relative;height:64px;margin:4px 0 2px}.wellenfeld canvas{height:64px;margin:0}.wellenfeld input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;touch-action:none}.wellenfeld input:focus-visible+canvas{outline:2px solid var(--text)}
+.vorrat{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}.vorrat button{padding:9px 13px;border-radius:10px;background:var(--feld);text-align:left}.vorrat button.an{background:var(--text);color:var(--bg)}
+#b_name h3{font-size:14px;font-weight:400;color:var(--matt);margin:12px 0 4px}
+.nie{display:flex;gap:12px;align-items:center;margin-top:16px;color:var(--matt);min-height:44px}.nie .haken{width:24px;height:44px}
+.eintrag b{display:block;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.eintrag small{color:var(--matt);font-size:14px;font-variant-numeric:tabular-nums}
+.balken{height:4px;border-radius:2px;background:var(--feld);margin-top:7px;overflow:hidden}.balken i{display:block;height:100%;background:var(--sys);transform-origin:left;transition:transform .3s}
+.leer{color:var(--matt);padding:26px 12px}
+#vorhang{position:fixed;top:0;left:0;right:0;bottom:0;background:#000a;z-index:5}
+.blatt{position:fixed;left:0;right:0;bottom:0;max-height:92%;overflow:auto;background:var(--rand);border-radius:20px 20px 0 0;padding:22px 20px 24px;z-index:6;animation:hoch .18s ease-out;overscroll-behavior:contain}@keyframes hoch{from{transform:translateY(40px);opacity:0}}
+.blatt h2{font-size:19px;font-weight:600;margin-bottom:12px}.blatt p{color:var(--matt)}.blatt .felder{margin-bottom:12px}
+.reihe{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}.reihe .knopf{flex:1 1 auto}
+.zeile{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid var(--linie);min-height:58px;width:100%;text-align:left}.zeile>span{flex:1 1 0;min-width:0}div.zeile{flex-wrap:wrap}div.zeile>span{flex:1 1 120px}.zeile small{display:block;color:var(--matt);font-size:14px}
+.wahl{display:flex;align-items:center;gap:10px;background:var(--feld);border-radius:10px;padding:11px 12px;max-width:100%;min-height:46px;text-align:left}.wahl::after{content:"";width:7px;height:7px;border:solid var(--matt);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none}.wahl[aria-expanded=true]::after{transform:translateY(2px) rotate(-135deg)}
+.menue{background:var(--feld);border-radius:14px;padding:6px;margin:4px 0 10px;animation:auf .14s ease-out}@keyframes auf{from{transform:translateY(-6px);opacity:0}}.menue button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:10px 12px;border-radius:10px;text-align:left}.menue button:active{background:var(--hell)}.menue button[aria-selected=true]{font-weight:600}.menue button[aria-selected=true]::after{content:"";width:12px;height:6px;border:solid var(--text);border-width:0 0 2px 2px;transform:translateY(-2px) rotate(-45deg);flex:none}
+.liste-an{user-select:none}
+.schalter{appearance:none;width:50px;height:30px;border-radius:15px;background:var(--hell);position:relative;flex:none;transition:background .15s}.schalter::before{content:"";position:absolute;width:24px;height:24px;border-radius:50%;left:3px;top:3px;background:var(--text);transition:transform .15s}.schalter:checked{background:var(--gut)}.schalter:checked::before{transform:translateX(20px);background:#1b1715}
+.groesse{display:flex;gap:7px}.groesse button{min-width:46px;height:44px;border-radius:10px;background:var(--feld);font-variant-numeric:tabular-nums;padding:0 8px}
+.spieler{display:flex;align-items:center;gap:14px;margin:4px 0 6px}#play{background:var(--text);color:var(--bg)}#play svg{fill:currentColor;stroke:none;width:19px}#pos{flex:1;accent-color:var(--mik);min-width:0}#stelle{font-variant-numeric:tabular-nums;color:var(--matt);font-size:14px}
+#ereignisse{margin-top:12px;color:var(--matt);font-size:14px}
+#meldungen{position:fixed;left:16px;right:16px;top:14px;display:grid;gap:8px;z-index:9;pointer-events:none}#meldungen div{background:var(--hell);border-radius:12px;padding:13px 16px;box-shadow:0 8px 26px #0008}#meldungen button{pointer-events:auto;font-weight:600;text-decoration:underline;margin-left:14px;padding:6px 0}#meldungen .ernst{background:var(--rot);color:#1a0b0b}
+@font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:block}
+@font-face{font-family:Figtree;src:url(figtree-ext.woff2) format("woff2");font-weight:300 900;font-display:block;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+body{background:radial-gradient(90% 45% at 100% 0,#ff6a1a40,transparent 70%),radial-gradient(70% 40% at 0 100%,#ff6a1a26,transparent 70%),var(--bg)}
+.karte{background:#1b1715}.karte.an{background:var(--feld)}
+.knopf,.wahl,.vorrat button,.groesse button,#teile button,#meldungen div{border-radius:99px}
+.wisch,.wisch>.unten,.karte,.eintrag{border-radius:16px}.menue{border-radius:18px}.blatt{border-radius:24px 24px 0 0;box-shadow:inset 0 1px 0 #ffffff24}
+.knopf.haupt,#teile button.an,.vorrat button.an{background:var(--a);color:#140a04}
+#play{background:var(--a);color:#140a04}.schalter:checked{background:var(--a)}
+header .rund svg,.menue svg,.tat svg{color:var(--a)}.tat{color:var(--a)}header h1 span{color:var(--a)}
+.felder input:focus,.blatt input:focus{border-color:var(--a)}
+@media(min-aspect-ratio:1/1){#oben{padding-bottom:12px}canvas{height:34px}.felder{grid-template-columns:1fr 1fr;gap:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<header><h1>ymsh<span>Nokta</span></h1><button class="rund" id="uauf" aria-label="Updates"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></button><button class="rund" id="auf" aria-label="Einstellungen"><svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.4"/><circle cx="8.5" cy="17" r="2.4"/></svg></button></header>
+<section id="oben">
+  <div class="felder"><input id="kurs" autocomplete="off" placeholder="Kurs oder Projekt" aria-label="Kurs oder Projekt" maxlength="120" enterkeyhint="next"><input id="titel" placeholder="Titel (optional)" aria-label="Titel" maxlength="160" enterkeyhint="done"></div>
+  <div class="uhr"><button id="rec" aria-label="Aufnahme starten"></button><div><div id="zeit" class="ruht">0:00:00</div><p class="unter" id="unter"></p></div></div>
+  <canvas id="welle" hidden></canvas>
+  <p id="hinweis" hidden></p>
+  <div id="zusatz"><button class="knopf" id="pause" hidden>Pause</button><button class="knopf" id="extern"></button></div>
+</section>
+<button id="lage"><i></i><span></span></button>
+<div id="teile" role="tablist"><button id="t_neu" role="tab">Aktuelles</button><button id="t_erl" role="tab">Schon erledigt</button></div>
+<div id="auswahl" hidden role="group" aria-label="Auswahl"><b></b><button class="rund" id="wsenden" aria-label="Übertragen"></button><button class="rund" id="werledigt"></button><button class="rund" id="wweg" aria-label="Löschen"></button><button class="rund" id="wende" aria-label="Auswahl beenden"></button></div>
+<div id="liste"></div>
+<div id="vorhang" hidden></div>
+<section class="blatt" id="b_aufnahme" hidden role="dialog" aria-label="Aufnahme">
+  <div class="felder"><input type="text" id="akurs" autocomplete="off" placeholder="Kurs oder Projekt" aria-label="Kurs oder Projekt" maxlength="120"><input type="text" id="atitel" placeholder="Titel" aria-label="Titel" maxlength="160"></div>
+  <p id="fakten"></p>
+  <div class="spieler" id="hoeren"><div class="wellenfeld"><input type="range" id="pos" min="0" max="1000" value="0" aria-label="Stelle"><canvas id="spur"></canvas></div><button class="rund" id="play" aria-label="Abspielen"></button><span id="stelle"></span></div>
+  <div id="ereignisse"></div>
+  <div class="reihe"><button class="knopf" id="teilen">Teilen</button><button class="knopf" id="nochmal">Noch einmal übertragen</button><button class="knopf gefahr" id="loeschen">Löschen</button></div>
+</section>
+<section class="blatt" id="b_name" hidden role="dialog" aria-label="Umbenennen">
+  <h2>Umbenennen</h2>
+  <div class="felder"><input type="text" id="ntitel" placeholder="Titel" aria-label="Titel" maxlength="160" enterkeyhint="done"><input type="text" id="nkurs" placeholder="Kurs oder Projekt" aria-label="Kurs oder Projekt" maxlength="120" enterkeyhint="done"></div>
+  <div id="nvorrat"></div>
+  <div class="reihe"><button class="knopf" id="nab">Abbrechen</button><button class="knopf haupt" id="nok">Speichern</button></div>
+</section>
+<section class="blatt" id="b_wahl" hidden role="dialog" aria-label="Einstellungen">
+  <h2>Einstellungen</h2>
+  <div class="zeile"><span>Rechner<small id="pcname"></small></span><button class="knopf" id="pcknopf"></button></div>
+  <label class="zeile"><span>Nach dem Übertragen löschen<small>Erst wenn der Rechner den vollständigen Empfang bestätigt hat</small></span><input type="checkbox" class="schalter" id="w_loeschen"></label>
+  <label class="zeile"><span>Vor dem Löschen fragen</span><input type="checkbox" class="schalter" id="w_fragen"></label>
+  <div class="zeile"><span>Roter Knopf</span><button class="wahl" id="w_aufnehmen" aria-haspopup="listbox"></button></div>
+  <button class="zeile" id="w_app"><span>Andere Aufnahme-App<small id="appname"></small></span></button>
+  <div class="zeile"><span>Mikrofon</span><button class="wahl" id="w_mikrofon" aria-haspopup="listbox"></button></div>
+  <div class="zeile"><span>Name dieses Handys</span><input type="text" id="w_name" aria-label="Name dieses Handys" maxlength="40" enterkeyhint="done"></div>
+  <div class="zeile"><span>Größe der Oberfläche</span><div class="groesse"><button id="kleiner" aria-label="Kleiner">−</button><button id="gwert"></button><button id="groesser" aria-label="Größer">+</button></div></div>
+  <button class="zeile" id="w_update"><span>Updates<small id="version"></small></span></button>
+</section>
+<section class="blatt" id="b_verbinden" hidden role="dialog" aria-label="Rechner verbinden">
+  <h2 id="vkopf">Rechner verbinden</h2>
+  <div id="vjetzt" hidden><div class="zeile"><span><b id="vname" style="font-weight:600"></b><small id="vstand"></small></span></div><div class="reihe" style="margin:0 0 18px"><button class="knopf haupt" id="vsenden">Jetzt übertragen</button><button class="knopf" id="vtrennen">Trennen</button></div><h3 style="font-size:14px;font-weight:400;color:var(--matt);margin-bottom:6px">Anderen Rechner verbinden</h3></div>
+  <p>Am Rechner in ymshNokta unten links auf „Handy verbinden“ klicken und ihn hier wählen. Beide müssen im selben WLAN sein.</p>
+  <div id="rechner" style="margin-top:12px"></div>
+  <p style="margin-top:14px;font-size:14px">Taucht er nicht auf:</p>
+  <button class="knopf haupt" id="scannen" style="width:100%;margin-top:10px">QR-Code scannen</button>
+  <input type="text" id="link" placeholder="Oder die Adresse aus dem Code einfügen" aria-label="Adresse aus dem Code" autocapitalize="off" autocomplete="off" spellcheck="false" style="margin-top:14px">
+  <div class="reihe"><button class="knopf" id="linkok">Weiter</button></div>
+</section>
+<section class="blatt" id="b_koppeln" hidden role="dialog" aria-label="Verbindung bestätigen">
+  <h2 id="kfrage"></h2><p>Aufnahmen gehen danach verschlüsselt über dein WLAN dorthin. Verbinde nur deinen eigenen Rechner.</p>
+  <div class="reihe"><button class="knopf" id="knein">Abbrechen</button><button class="knopf haupt" id="kja">Verbinden</button></div>
+</section>
+<section class="blatt" id="b_update" hidden role="dialog" aria-label="Updates">
+  <h2>Updates</h2><p id="utext"></p><div class="balken" id="ulauf" hidden style="margin-top:14px"><i></i></div>
+  <div class="reihe"><button class="knopf" id="usuch">Jetzt prüfen</button><button class="knopf haupt" id="ulos">Installieren</button></div>
+  <button class="knopf" id="uladen" style="width:100%;margin-top:10px">Von GitHub laden</button>
+  <button class="zeile" id="urepo" style="margin-top:6px"><span>github.com/Yumosh20/ymsh-nokta<small>Alle Fassungen</small></span></button>
+</section>
+<section class="blatt" id="b_zahl" hidden role="dialog" aria-label="Zahl vergleichen">
+  <h2 id="zfrage"></h2><p id="ztext"></p><p id="zzahl" style="color:var(--text);white-space:nowrap;font-size:32px;font-weight:300;letter-spacing:.08em;font-variant-numeric:tabular-nums;margin-top:10px"></p>
+  <div class="reihe"><button class="knopf" id="znein">Abbrechen</button><button class="knopf haupt" id="zja">Zahl stimmt</button></div>
+</section>
+<section class="blatt" id="b_apps" hidden role="dialog" aria-label="Aufnahme-App wählen"><h2>Andere Aufnahme-App</h2><p>Die obere Gruppe gibt Aufnahmen von selbst zurück. Bei allen anderen nimmst du dort auf und tippst danach auf Teilen, ymshNokta.</p><div id="apps" style="margin-top:12px"></div></section>
+<section class="blatt" id="b_frage" hidden role="alertdialog" aria-label="Löschen"><h2 id="ftext"></h2><p id="fzusatz"></p><label class="nie"><input type="checkbox" class="haken" id="nie">Nicht mehr fragen</label><div class="reihe"><button class="knopf" id="fnein">Abbrechen</button><button class="knopf gefahr" id="fja">Löschen</button></div></section>
+<section class="blatt" id="b_recht" hidden role="alertdialog" aria-label="Hinweis"><h2>Vor der ersten Aufnahme</h2><p>Nimm Gespräche und Vorlesungen nur auf, wenn alle Beteiligten einverstanden sind. Heimliche Aufnahmen des nicht öffentlich gesprochenen Wortes sind in Deutschland strafbar (§ 201 StGB).</p><div class="reihe"><button class="knopf haupt" id="rechtok">Verstanden</button></div></section>
+<div id="meldungen" role="status"></div>
+<script>
+"use strict";
+if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = function (...k) { this.textContent = ""; this.append(...k) };      // für ältere Android-Fassungen
+const fuellen = (g, x, y, b, h, r) => { g.beginPath(); g.roundRect ? g.roundRect(x, y, b, h, r) : g.rect(x, y, b, h); g.fill() };
+const $ = i => document.getElementById(i), el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e };
+const rufe = (was, d = {}) => { const a = JSON.parse(Nokta.rufe(was, JSON.stringify(d))); if (a.fehler) throw Error(a.fehler); return a.wert };
+function melde(text, ernst, knopf, ms) { const d = el("div", {textContent: text, className: ernst ? "ernst" : ""}); if (knopf) { const b = el("button", {textContent: knopf[0]}); b.onclick = () => { d.remove(); knopf[1]() }; d.append(b) } $("meldungen").append(d); while ($("meldungen").childElementCount > 3) $("meldungen").firstChild.remove(); setTimeout(() => d.remove(), ms || (ernst ? 9000 : 4500)) }
+const tun = f => (...a) => { try { return f(...a) } catch (e) { melde(e.message, true) } };
+const zwei = n => String(n).padStart(2, 0), uhr = s => { s = Math.max(0, Math.floor(s || 0)); return `${Math.floor(s / 3600)}:${zwei(Math.floor(s / 60) % 60)}:${zwei(s % 60)}` };
+const PLAY = '<svg viewBox="0 0 18 18"><path d="M4 2l12 7-12 7z"/></svg>', HALT = '<svg viewBox="0 0 18 18"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg>';
+let zuletztGesucht = 0, gezeigt = null, stand = null, liste = [], offen = null, blatt = null, davor = null, nr = null, fassung = -1, zieht = false, verlauf = [], frage = null;
+
+/* ---- Blätter ---- */
+function zeige(b, merke) { menueZu(); if (blatt) $(blatt).hidden = true; davor = merke || null; blatt = b; $("vorhang").hidden = !b; if (b) { $(b).hidden = false; $(b).scrollTop = 0 } else document.activeElement?.blur() }
+function schliesse() { if (blatt === "b_recht") return true; if (!blatt) return false; document.activeElement?.blur(); if (blatt === "b_koppeln") tun(rufe)("koppeln", {an: false}); if (blatt === "b_zahl") tun(rufe)("abbrechen"); if (blatt === "b_aufnahme" && stand?.spieler?.an) tun(rufe)("spiele", {id: stand.spieler.id}); if (blatt === "b_aufnahme" && !davor) offen = null; zeige(davor); return true }
+window.zurueck = () => menueZu() || schliesse() || auswahlAus() || (bereich === "erl" && (bereich = "neu", baue(), true)); $("vorhang").onclick = schliesse;
+
+/* ---- Menüs ---- */
+let kurse = [];
+const menueZu = () => { const m = document.querySelector(".menue"); if (!m) return false; m.anker?.setAttribute("aria-expanded", "false"); m.remove(); return true };
+function menue(nach, anker, eintraege, jetzt, nimm) {
+  menueZu();
+  const m = el("div", {className: "menue"}, ...eintraege.map(([wert, text]) => { const b = el("button", {textContent: text, type: "button"}); b.setAttribute("role", "option"); b.setAttribute("aria-selected", wert === jetzt); b.onpointerdown = p => p.preventDefault(); b.onclick = () => { menueZu(); nimm(wert) }; return b }));
+  m.setAttribute("role", "listbox"); m.anker = anker; anker.setAttribute("aria-expanded", "true"); nach.after(m); m.scrollIntoView({block: "nearest"});
+}
+/* Kurse vorschlagen, ohne die Liste von Android */
+function vorschlag(i) {
+  const v = i.value.trim().toLowerCase(), l = kurse.filter(k => k.toLowerCase().includes(v) && k.toLowerCase() !== v).slice(0, 4);
+  menueZu(); if (l.length) menue(i.closest(".felder"), i, l.map(k => [k, k]), null, k => { i.value = k; i.dispatchEvent(new Event("change")); i.blur() });
+}
+function wahlfeld(id, eintraege, wert) {
+  const b = $(id); b.textContent = (eintraege.find(e => e[0] === wert) || eintraege[0])[1]; b.value = wert;
+  b.onclick = () => { if (b.getAttribute("aria-expanded") === "true") return menueZu(); menue(b.closest(".zeile"), b, eintraege, b.value, w => tun(() => { rufe("einstellen", {[id.slice(2)]: w}); wahlfeld(id, eintraege, w) })()) };
+}
+
+/* ---- Takt ---- */
+function takt() {
+  let s; try { s = stand = rufe("stand") } catch (e) { return setTimeout(takt, 1000) }
+  const a = s.aufnahme;
+  if (nr === null) { nr = 0; setzeGroesse(s.groesse, false) }
+  for (const m of s.meldungen) if (m.nr > nr) { melde(m.text, m.ernst); nr = m.nr }
+  if (!s.hinweis_gelesen && !blatt) zeige("b_recht");
+  if (s.koppeln && blatt !== "b_koppeln" && blatt !== "b_recht") { $("kfrage").textContent = `Mit „${s.koppeln.name}“ verbinden?`; zeige("b_koppeln") }
+  if (!s.koppeln && blatt === "b_koppeln") zeige(null);
+  if (s.koppeln) { $("kja").disabled = s.koppeln.laeuft; $("kja").textContent = s.koppeln.laeuft ? "Verbinde" : "Verbinden" }
+  const af = s.anfrage;
+  if (af && blatt !== "b_zahl" && blatt !== "b_recht") zeige("b_zahl");
+  if (!af && blatt === "b_zahl") zeige(null);
+  if (af && blatt === "b_zahl") {
+    $("zfrage").textContent = af.zahl ? `Mit „${af.name}“ verbinden?` : `Frage „${af.name}“`;
+    $("ztext").textContent = !af.zahl ? "Einen Moment" : af.wartet ? "Jetzt am Rechner bestätigen." : "Zeigt der Rechner dieselbe Zahl?";
+    $("zzahl").textContent = af.zahl ? af.zahl.replace(/(...)(...)/, "$1 $2") : ""; $("zja").hidden = !af.zahl || af.wartet;
+  }
+  if (blatt === "b_verbinden") {
+    $("vjetzt").hidden = !s.pc; $("vkopf").textContent = s.pc ? "Verbindung" : "Rechner verbinden"; if (s.pc) { $("vname").textContent = s.pc.name; $("vstand").textContent = $("lage").lastChild.textContent }
+    if (Date.now() - zuletztGesucht > 2500) { zuletztGesucht = Date.now(); tun(rufe)("suche") }
+    const neu = JSON.stringify(s.rechner || []);
+    if (neu !== gezeigt) { gezeigt = neu; const l = (s.rechner || []).map(r => { const b = el("button", {className: "zeile"}, el("span", {}, r.name, el("small", {textContent: r.ip}))); b.onclick = tun(() => rufe("paare", r)); return b });
+      $("rechner").replaceChildren(...(l.length ? l : [el("p", {textContent: "Suche Rechner im WLAN"})])) }
+  }
+  if (s.fassung !== fassung) { fassung = s.fassung; ladeListe() }
+  const ex = s.aufnehmen === "extern";
+  $("rec").classList.toggle("an", !!a); $("rec").setAttribute("aria-label", a ? "Aufnahme stoppen" : "Aufnahme starten");
+  $("zeit").textContent = uhr(a?.zeit); $("zeit").classList.toggle("ruht", !a || a.pause);
+  $("unter").textContent = a ? (a.pause ? "Pausiert" : "Läuft auch bei ausgeschaltetem Display") : ex ? `Öffnet ${s.externName || "eine andere App"}` : "Bereit";
+  $("pause").hidden = !a; $("pause").textContent = a?.pause ? "Weiter aufnehmen" : "Pause";
+  $("extern").hidden = !!a; $("extern").textContent = ex ? "Mit ymshNokta aufnehmen" : `Mit ${s.externName || "anderer App"} aufnehmen`;
+  $("hinweis").hidden = !a?.hinweis; $("hinweis").textContent = a?.hinweis || "";
+  $("welle").hidden = !a; if (a) { if (!a.pause) verlauf.push(a.pegel); if (verlauf.length > 400) verlauf.splice(0, 100); male() } else verlauf = [];
+  lage(s); spieler(s.spieler); if (blatt === "b_update") zeigeUpdate(); const un = s.update?.neu; $("uauf").classList.toggle("punkt", !!un); if (blatt === "b_wahl") $("version").textContent = `Version ${s.version}` + (un ? `, ${un} ist da` : ""); if (un && un !== gemeldet) { gemeldet = un; melde(`ymshNokta ${un} ist da. Tippe oben auf den Update-Knopf.`) }
+  const pc = s.pc; for (const b of document.querySelectorAll(".balken[data-id]")) { const an = pc?.sendet === b.dataset.id; b.hidden = !an; if (an) b.firstChild.style.transform = `scaleX(${pc.p})` }
+  if (blatt === "b_wahl") { if (document.activeElement !== $("w_name")) $("w_name").value = s.eigenname || ""; $("pcname").textContent = pc ? pc.name : "Noch keiner verbunden"; $("pcknopf").textContent = pc ? "Trennen" : "Verbinden"; $("appname").textContent = s.externName || "Jedes Mal auswählen" }
+  setTimeout(takt, document.hidden ? 1500 : a && !a.pause ? 100 : s.spieler?.an || pc?.sendet ? 250 : 500);
+}
+function lage(s) {
+  const n = liste.filter(m => m.status === "fertig" && !weg.has(m.id)).length, pc = s.pc, stueck = n === 1 ? "1 Aufnahme" : n + " Aufnahmen"; let t, k = "";
+  if (s.kopiert) t = `Übernehme ${s.kopiert === 1 ? "eine Datei" : s.kopiert + " Dateien"}`;
+  else if (!pc) t = n ? `${stueck} auf dem Handy. Tippen, um den Rechner zu verbinden` : "Tippen, um den Rechner zu verbinden";
+  else if (pc.sendet) { t = `Überträgt an ${pc.name}, ${Math.round(pc.p * 100)} %`; k = "gut" }
+  else if (!n) { t = `Verbunden mit ${pc.name}, alles übertragen`; k = "gut" }
+  else if (pc.sucht) t = `Sucht ${pc.name}`;
+  else { t = pc.fehler ? `${pc.fehler}` : `${stueck} noch nicht übertragen`; k = "warn" }
+  if ($("lage").lastChild.textContent !== t) $("lage").lastChild.textContent = t; $("lage").className = k;
+}
+function male() {
+  const c = $("welle"), r = devicePixelRatio, w = Math.round(c.clientWidth * r), h = Math.round(c.clientHeight * r); if (c.width !== w || c.height !== h) { c.width = w; c.height = h }
+  const g = c.getContext("2d"), b = 5 * r, n = Math.floor(w / b); g.clearRect(0, 0, w, h); g.fillStyle = "#ff8a5c";
+  verlauf.slice(-n).forEach((x, i, v) => { const d = x > 0 ? Math.max(0, (20 * Math.log10(x) + 55) / 55) : 0, a = Math.max(2 * r, d * h); fuellen(g, w - (v.length - i) * b, (h - a) / 2, 3 * r, a, 1.5 * r) });
+}
+
+/* ---- Liste ---- */
+const name = m => m.titel || m.kurs || (m.name || "").replace(/\.[a-z0-9]{2,4}$/i, "") || "Aufnahme";
+function tag(d) { const h = new Date; h.setHours(0, 0, 0, 0); const x = new Date(d); x.setHours(0, 0, 0, 0); const n = Math.round((h - x) / 864e5); return n === 0 ? "Heute" : n === 1 ? "Gestern" : d.toLocaleDateString("de-DE", {weekday: "short", day: "numeric", month: "long", year: x.getFullYear() === h.getFullYear() ? undefined : "numeric"}) }
+const mb = b => b > 1e6 ? (b / 1e6).toLocaleString("de-DE", {maximumFractionDigits: 1}) + " MB" : Math.max(1, Math.round((b || 0) / 1e3)) + " KB";
+const SVG = p => `<svg viewBox="0 0 24 24"><path d="${p}"/></svg>`, WEG = SVG("M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10.5 10.5v5M13.5 10.5v5"), HIN = SVG("M12 19V6M6.5 11.5L12 6l5.5 5.5"), OK = SVG("M5 12.5l4.5 4.5L19 7.5"), KREUZ = SVG("M6 6l12 12M18 6L6 18"), RUECK = SVG("M9 7l-5 5 5 5M4 12h11a5 5 0 0 1 0 10h-1");
+let bereich = "neu", gewaehlt = new Set; const weg = new Set, sichtbar = () => liste.filter(m => m.status !== "aufnahme" && !weg.has(m.id) && !!m.erledigt === (bereich === "erl")), auswahl = () => liste.filter(m => gewaehlt.has(m.id));
+const mehr = n => n === 1 ? "1 Aufnahme" : `${n} Aufnahmen`;
+/* Kästchen antippen oder gedrückt halten wählt aus; nach rechts wischen verschiebt, nach links benennt um */
+function karte(m) {
+  const d = new Date(m.start), teile = [d.toLocaleTimeString("de-DE", {hour: "2-digit", minute: "2-digit"}), uhr(m.dauer), m.status === "gesendet" ? "übertragen" : mb(m.groesse)]; if (m.titel && m.kurs) teile.push(m.kurs);
+  const b = el("div", {className: "balken", hidden: true}, el("i")); b.dataset.id = m.id; const n = name(m), h = el("input", {type: "checkbox", className: "haken", checked: gewaehlt.has(m.id)}); h.setAttribute("aria-label", `„${n}“ auswählen`); h.onchange = () => waehle(m, h.checked);
+  const e = el("button", {className: "eintrag"}, el("b", {textContent: n}), el("small", {textContent: teile.join(" · ")}), b), k = el("div", {className: "karte" + (gewaehlt.has(m.id) ? " an" : "")}, h, e);
+  if (m.da) { const x = el("button", {className: "tat", innerHTML: HIN}); x.setAttribute("aria-label", `„${n}“ ${m.status === "gesendet" ? "noch einmal " : ""}übertragen`); x.onclick = tun(() => uebertrage([m])); k.append(x) }
+  const w = el("button", {className: "tat", innerHTML: WEG}); w.setAttribute("aria-label", `„${n}“ löschen`); w.onclick = tun(() => loesche([m])); k.append(w);
+  const o = el("div", {className: "wisch"}, el("div", {className: "unten"}, el("span", {className: "l", textContent: m.erledigt ? "Zurück zu Aktuelles" : "Schon erledigt"}), el("span", {className: "r", textContent: "Umbenennen"})), k); o.dataset.id = m.id;
+  let x0, y0, dx = 0, art = null, uhr_ = 0, geschluckt = false; const los = () => { wischt = false; clearTimeout(uhr_); k.classList.add("ruckt"); k.style.transform = ""; o.classList.remove("rechts", "links", "weit"); art = null; dx = 0 };
+  o.onpointerdown = p => { if (!p.isPrimary || p.button) return; wischt = true; x0 = p.clientX; y0 = p.clientY; dx = 0; art = null; geschluckt = false; k.classList.remove("ruckt"); clearTimeout(uhr_); if (!p.target.closest(".haken,.tat")) uhr_ = setTimeout(() => { if (art) return; art = "halten"; geschluckt = true; rufe("tippen"); zugAn(m, p.pointerId, o); waehle(m, !gewaehlt.has(m.id)) }, 450) };
+  o.onpointermove = p => { if (x0 === undefined || art === "halten") return; const z = gross / 100; dx = (p.clientX - x0) / z; const dy = (p.clientY - y0) / z; if (!art) { if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { clearTimeout(uhr_); x0 = undefined; return } if (Math.abs(dx) < 12 || gewaehlt.size) return; art = "wischen"; geschluckt = true; clearTimeout(uhr_); o.setPointerCapture(p.pointerId) }
+    k.style.transform = `translateX(${dx}px)`; o.classList.toggle("rechts", dx > 0); o.classList.toggle("links", dx < 0); o.classList.toggle("weit", Math.abs(dx) > 84) };
+  o.onpointerup = tun(p => { zugAus(); o.onpointermove(p); const a = art, x = dx; x0 = undefined; los(); if (a !== "wischen" || Math.abs(x) <= 84) return; x > 0 ? verschiebe([m], !m.erledigt) : umbenennen(m) }); o.onpointercancel = () => { zugAus(); x0 = undefined; los() };
+  o.addEventListener("click", c => { if (geschluckt) { c.preventDefault(); c.stopPropagation(); geschluckt = false } }, true); o.oncontextmenu = c => c.preventDefault();
+  e.onclick = () => gewaehlt.size ? waehle(m, !gewaehlt.has(m.id)) : oeffne(m); return o;
+}
+/* Nach dem Gedrückthalten weiterziehen: alles bis unter den Finger wird mit ausgewählt, zurückziehen nimmt es wieder heraus */
+let zug = null;
+function zugAn(m, finger, o) { zug = {von: m.id, an: !gewaehlt.has(m.id), vorher: new Set(gewaehlt), x: 0, y: null, takt: 0}; try { o.setPointerCapture(finger) } catch (e) { /* Finger schon weg */ } }
+function zugAus() { if (zug) clearInterval(zug.takt); zug = null }
+function zugZu() {
+  if (!zug || zug.y === null) return;
+  const ziel = document.elementFromPoint(zug.x, zug.y)?.closest(".wisch"); if (!ziel) return;
+  const l = sichtbar(), a = l.findIndex(m => m.id === zug.von), b = l.findIndex(m => m.id === ziel.dataset.id); if (a < 0 || b < 0) return;
+  l.forEach((m, i) => { const soll = i >= Math.min(a, b) && i <= Math.max(a, b) ? zug.an : zug.vorher.has(m.id); if (soll !== gewaehlt.has(m.id)) waehle(m, soll) });
+}
+/* Am Rand rollt die Liste mit */
+function zugRollt() {
+  if (!zug || zug.y === null) return;
+  const oben = Math.max(0, $("liste").getBoundingClientRect().top), d = zug.y > innerHeight - 80 ? 1 : zug.y < oben + 40 ? -1 : 0; if (!d) return;
+  const vor = $("liste").scrollTop; $("liste").scrollTop += d * 9; if ($("liste").scrollTop === vor) document.body.scrollTop += d * 9; zugZu();
+}
+addEventListener("pointermove", p => { if (!zug) return; if (zug.y === null && !zug.takt) zug.takt = setInterval(zugRollt, 30); zug.x = p.clientX; zug.y = p.clientY; zugZu() });
+addEventListener("touchmove", e => { if (zug) e.preventDefault() }, {passive: false});
+addEventListener("pointerup", zugAus); addEventListener("pointercancel", zugAus);
+function waehle(m, an) { an ? gewaehlt.add(m.id) : gewaehlt.delete(m.id); const o = [...$("liste").children].find(x => x.dataset.id === m.id); if (o) { o.querySelector(".haken").checked = an; o.querySelector(".karte").classList.toggle("an", an) } zeigeAuswahl() }
+function zeigeAuswahl() { for (const i of [...gewaehlt]) if (!sichtbar().some(m => m.id === i)) gewaehlt.delete(i); const n = gewaehlt.size; $("liste").classList.toggle("waehlt", !!n); $("auswahl").hidden = !n; $("teile").hidden = !!n; if (!n) return;
+  $("auswahl").querySelector("b").textContent = `${n} ausgewählt`; $("wsenden").hidden = !auswahl().some(m => m.da); $("werledigt").innerHTML = bereich === "erl" ? RUECK : OK; $("werledigt").setAttribute("aria-label", bereich === "erl" ? "Zurück zu Aktuelles" : "Schon erledigt") }
+const auswahlAus = () => { const n = gewaehlt.size; gewaehlt.clear(); if (n) baue(); return !!n };
+function uebertrage(l) { l = l.filter(m => m.da); if (!l.length) return; if (!stand?.pc) return zeige("b_verbinden"); rufe("senden", {ids: l.map(m => m.id)}); auswahlAus(); melde(l.length === 1 ? "Wird übertragen" : `${mehr(l.length)} werden übertragen`) }
+function verschiebe(l, an) { rufe("erledigt", {ids: l.map(m => m.id), an}); for (const m of l) m.erledigt = an; gewaehlt.clear(); baue(); melde(`${l.length === 1 ? "Liegt" : `${mehr(l.length)} liegen`} jetzt unter „${an ? "Schon erledigt" : "Aktuelles"}“`) }
+/* Ohne Rückfrage bleiben sechs Sekunden zum Zurückholen */
+function loesche(l) {
+  if (!l.length) return; const ids = l.map(m => m.id), jetzt = () => { rufe("loeschen", {ids}); for (const i of ids) gewaehlt.delete(i) }, offene = l.filter(m => m.status !== "gesendet").length;
+  if (!stand?.fragen) { for (const i of ids) weg.add(i); gewaehlt.clear(); baue(); if (offen && weg.has(offen.id)) { offen = null; zeige(null) } let zu = false; const ende = tun(() => { if (zu) return; zu = true; try { jetzt() } finally { for (const i of ids) weg.delete(i); ladeListe() } }), w = setTimeout(ende, 6000);
+    melde(l.length === 1 ? "Gelöscht" : `${mehr(l.length)} gelöscht`, false, ["Rückgängig", () => { if (zu) return; zu = true; clearTimeout(w); for (const i of ids) weg.delete(i); baue() }], 6000); return }
+  $("ftext").textContent = l.length === 1 ? `„${name(l[0])}“ löschen?` : `${mehr(l.length)} löschen?`; $("nie").checked = false;
+  $("fzusatz").textContent = !offene ? "Entfernt nur die Einträge und Kopien auf dem Handy. Auf dem Rechner bleibt alles." : l.length === 1 ? `${uhr(l[0].dauer)}, noch nicht auf dem Rechner. Das lässt sich nicht rückgängig machen.` : `${offene === l.length ? "Keine davon ist" : `${offene} davon ${offene === 1 ? "ist" : "sind"} noch nicht`} auf dem Rechner. Das lässt sich nicht rückgängig machen.`;
+  frage = () => { if ($("nie").checked) { stand.fragen = false; rufe("einstellen", {fragen: false}); melde("Es wird nicht mehr gefragt. In den Einstellungen kannst du das wieder einschalten.") } jetzt() }; zeige("b_frage", blatt === "b_aufnahme" ? "b_aufnahme" : null);
+}
+function umbenennen(m) {
+  nenne = m; $("ntitel").value = m.titel; $("nkurs").value = m.kurs; let d = {}; try { d = rufe("pckurse") } catch (e) { /* noch nie verbunden */ }
+  const g = (d.gruppen || []).filter(x => x.kurse.length), da = new Set(g.flatMap(x => x.kurse)), eigene = [...new Set([...rufe("kurse"), ...(d.kurse || [])])].filter(k => k && !da.has(k)).slice(0, 12), k = [];
+  const reihe = (t, l) => { if (l.length) k.push(el("h3", {textContent: t}), el("div", {className: "vorrat"}, ...l.map(x => { const b = el("button", {textContent: x}); b.onclick = () => { $("nkurs").value = $("nkurs").value === x ? "" : x; markiere() }; return b }))) };
+  const markiere = () => { for (const b of $("nvorrat").querySelectorAll("button")) b.classList.toggle("an", b.textContent === $("nkurs").value) };
+  reihe("Zuletzt benutzt", eigene); for (const x of g) reihe(`Notion: ${x.titel}`, x.kurse); if (!g.length) k.push(el("p", {style: "font-size:14px", textContent: stand?.pc ? "Deine Kurse aus Notion erscheinen hier, sobald Notion am Rechner verbunden und der Rechner erreichbar ist." : "Mit verbundenem Rechner erscheinen hier auch deine Kurse aus Notion."}));
+  $("nvorrat").replaceChildren(...k); $("nkurs").oninput = markiere; markiere(); zeige("b_name");
+}
+let nenne = null, wischt = false;
+const ladeListe = tun(() => { if (wischt) { fassung = -1; return } liste = rufe("liste"); kurse = rufe("kurse"); baue();
+  if (offen) { const m = liste.find(m => m.id === offen.id); if (!m) { offen = null; if (blatt === "b_aufnahme") zeige(null) } else { offen = m; fuelle() } }
+});
+function baue() {
+  const k = [], l = sichtbar(); let t, e = liste.filter(m => m.erledigt && !weg.has(m.id)).length;
+  for (const m of l) { const g = tag(new Date(m.start)); if (g !== t) k.push(el("div", {className: "tag", textContent: t = g})); k.push(karte(m)) }
+  if (!l.length) k.push(el("p", {className: "leer", textContent: bereich === "erl" ? "Wische eine Aufnahme unter „Aktuelles“ nach rechts, dann liegt sie hier." : e ? "Nichts offen. Alles liegt unter „Schon erledigt“." : "Hier erscheinen deine Aufnahmen. Du kannst auch Dateien aus anderen Apps über Teilen an ymshNokta schicken."}));
+  const y = $("liste").scrollTop; $("liste").replaceChildren(...k); $("liste").scrollTop = y; $("t_erl").textContent = e ? `Schon erledigt (${e})` : "Schon erledigt"; for (const [i, b] of [["t_neu", "neu"], ["t_erl", "erl"]]) { $(i).classList.toggle("an", bereich === b); $(i).setAttribute("aria-selected", bereich === b) } zeigeAuswahl();
+}
+function oeffne(m) { offen = m; $("akurs").value = m.kurs; $("atitel").value = m.titel; $("pos").value = 0; fuelle(); zeige("b_aufnahme"); welle = []; holeWelle(m.id) }
+let welle = [];
+function holeWelle(id) { if (offen?.id !== id || blatt !== "b_aufnahme") return; try { const w = rufe("welle", {id}); welle = w.werte; maleSpur(); if (!w.fertig) setTimeout(() => holeWelle(id), 400) } catch (e) { /* dann ohne */ } }
+function maleSpur() {
+  const c = $("spur"), q = devicePixelRatio, w = Math.round(c.clientWidth * q), h = Math.round(c.clientHeight * q); if (!w) return; if (c.width !== w || c.height !== h) { c.width = w; c.height = h }
+  const g = c.getContext("2d"), b = 4 * q, n = Math.max(1, Math.floor(w / b)), x0 = $("pos").value / 1000 * w; g.clearRect(0, 0, w, h); g.fillStyle = "#ff8a5c";
+  for (let i = 0; i < n; i++) { let m = 0; const v = Math.floor(i / n * welle.length); for (let j = v; j < Math.max(v + 1, (i + 1) / n * welle.length) && j < welle.length; j++) m = Math.max(m, welle[j]); const d = m > 0 ? Math.max(0, (20 * Math.log10(m / 255) + 55) / 55) : 0, a = Math.max(2 * q, d * h * .94); g.globalAlpha = i * b < x0 ? 1 : .38; fuellen(g, i * b, (h - a) / 2, 2.6 * q, a, 1.3 * q) }
+  g.globalAlpha = 1; g.fillStyle = "#eceae5"; g.fillRect(Math.min(w - 2 * q, x0), 0, 2 * q, h);
+}
+function fuelle() {
+  const m = offen, da = m.da !== false; $("fakten").textContent = [new Date(m.start).toLocaleString("de-DE", {dateStyle: "full", timeStyle: "short"}) + " Uhr", uhr(m.dauer), m.status === "gesendet" ? "liegt auf dem Rechner" : mb(m.groesse), m.name].filter(Boolean).join(" · ");
+  $("hoeren").hidden = $("teilen").hidden = !da; $("nochmal").hidden = m.status !== "gesendet" || !da;
+  $("ereignisse").replaceChildren(...(m.ereignisse || []).map(e => el("div", {textContent: `${uhr(e.t)}  ${e.text}`})));
+}
+function spieler(p) { if (!offen) return; const an = p?.id === offen.id && p.an; const k = an ? "1" : "0"; if ($("play").dataset.an !== k) { $("play").dataset.an = k; $("play").innerHTML = an ? HALT : PLAY; $("play").setAttribute("aria-label", an ? "Anhalten" : "Abspielen") }
+  if (zieht) return; const t = p?.id === offen.id ? p.t : 0; $("pos").value = offen.dauer ? t / offen.dauer * 1000 : 0; $("stelle").textContent = uhr(t); if (blatt === "b_aufnahme") maleSpur() }
+
+/* ---- Updates ---- */
+let gemeldet = null;
+function zeigeUpdate() {
+  const u = stand.update, t = u.lauf === "Sucht" ? "Sucht nach einer neuen Version." : u.lauf ? `Lädt Version ${u.neu}, ${Math.round(u.p * 100)} %` : u.neu ? `Version ${u.neu} ist da. Du hast ${stand.version}. Android fragt vor dem Installieren noch einmal nach, deine Aufnahmen bleiben.` : u.fehler || (u.geprueft ? `Version ${stand.version} ist die neueste.` : `Du hast Version ${stand.version}.`);
+  if ($("utext").textContent !== t) $("utext").textContent = t; $("ulauf").hidden = !u.lauf || u.lauf === "Sucht"; $("ulauf").firstChild.style.transform = `scaleX(${u.p})`; $("ulos").hidden = !u.neu || !!u.lauf; $("usuch").disabled = !!u.lauf;
+}
+$("w_update").onclick = () => { zeige("b_update", "b_wahl"); zeigeUpdate() }; $("usuch").onclick = tun(() => rufe("update_suchen"));
+$("uauf").onclick = tun(() => { zeige("b_update"); rufe("update_suchen"); zeigeUpdate() });
+$("uladen").onclick = tun(() => rufe("github", {was: "apk"})); $("urepo").onclick = tun(() => rufe("github", {was: "repo"}));
+$("ulos").onclick = tun(() => { if (!rufe("update")) melde("Erlaube ymshNokta hier das Installieren und tippe danach noch einmal auf Installieren.") });
+
+/* ---- Bedienung ---- */
+const intern = () => { rufe("start", {titel: $("titel").value, kurs: $("kurs").value}); document.activeElement?.blur() };
+$("rec").onclick = tun(() => { if (stand?.aufnahme) { rufe("stopp"); $("titel").value = "" } else stand?.aufnehmen === "extern" ? rufe("extern") : intern() });
+$("extern").onclick = tun(() => stand.aufnehmen === "extern" ? intern() : rufe("extern"));
+$("pause").onclick = tun(() => rufe("pause", {an: !stand.aufnahme?.pause}));
+for (const k of ["titel", "kurs"]) { $(k).onchange = tun(() => stand?.aufnahme && rufe("aendern", {id: stand.aufnahme.id, [k]: $(k).value})); $("a" + k).onchange = tun(() => offen && rufe("aendern", {id: offen.id, [k]: $("a" + k).value})) }
+for (const i of document.querySelectorAll("input:not([type=range]):not([type=checkbox])")) i.addEventListener("keydown", e => { if (e.key === "Enter") i.id === "kurs" ? $("titel").focus() : i.blur() });
+$("lage").onclick = tun(() => { if (stand?.pc) rufe("nochmal"); gezeigt = null; zuletztGesucht = 0; zeige("b_verbinden") });
+$("scannen").onclick = tun(() => rufe("scannen")); $("vsenden").onclick = tun(() => { rufe("nochmal"); schliesse() });
+$("vtrennen").onclick = tun(() => { rufe("trennen"); melde("Getrennt. Am Rechner kannst du das Handy dort ebenfalls entfernen.") });
+$("play").onclick = tun(() => rufe("spiele", {id: offen.id})); $("pos").oninput = () => { zieht = true; $("stelle").textContent = uhr($("pos").value / 1000 * offen.dauer); maleSpur() }; $("pos").onchange = tun(() => { zieht = false; if (stand?.spieler?.id !== offen.id) rufe("spiele", {id: offen.id}); const t = $("pos").value / 1000 * offen.dauer; setTimeout(tun(() => rufe("springe", {t})), stand?.spieler?.id === offen.id ? 0 : 500) });
+$("teilen").onclick = tun(() => rufe("teilen", {id: offen.id})); $("nochmal").onclick = tun(() => { const m = offen; zeige(null); uebertrage([m]) });
+$("loeschen").onclick = tun(() => loesche([offen]));
+$("wsenden").innerHTML = HIN; $("wweg").innerHTML = WEG; $("wende").innerHTML = KREUZ; $("wsenden").onclick = tun(() => uebertrage(auswahl())); $("wweg").onclick = tun(() => loesche(auswahl())); $("wende").onclick = auswahlAus; $("werledigt").onclick = tun(() => verschiebe(auswahl(), bereich !== "erl"));
+for (const [i, b] of [["t_neu", "neu"], ["t_erl", "erl"]]) $(i).onclick = () => { bereich = b; $("liste").scrollTop = 0; baue() };
+$("nok").onclick = tun(() => { rufe("aendern", {id: nenne.id, titel: $("ntitel").value, kurs: $("nkurs").value}); schliesse() }); $("nab").onclick = schliesse;
+$("w_fragen").onchange = tun(() => rufe("einstellen", {fragen: $("w_fragen").checked}));
+$("fja").onclick = tun(() => { offen = null; zeige(null); frage() }); $("fnein").onclick = schliesse;
+$("auf").onclick = tun(() => { const s = stand; $("w_loeschen").checked = s.loeschen; $("w_fragen").checked = s.fragen; zeige("b_wahl");
+  wahlfeld("w_aufnehmen", [["intern", "Nimmt mit ymshNokta auf"], ["extern", "Öffnet andere App"]], s.aufnehmen);
+  const l = [["", "Automatisch"], ...rufe("mikrofone").map(g => [g.id, g.name])]; if (s.mikrofon && !l.some(g => g[0] === s.mikrofon)) l.push([s.mikrofon, "Gerade nicht da"]); wahlfeld("w_mikrofon", l, s.mikrofon || "") });
+$("w_loeschen").onchange = tun(() => rufe("einstellen", {loeschen: $("w_loeschen").checked}));
+for (const i of [$("kurs"), $("akurs")]) { i.onfocus = i.oninput = () => vorschlag(i); i.onclick = () => { if (!document.querySelector(".menue")) vorschlag(i) }; i.onblur = () => menueZu() }
+$("pcknopf").onclick = tun(() => { if (stand.pc) { rufe("trennen"); melde("Getrennt. Am Rechner kannst du das Handy dort ebenfalls entfernen.") } else zeige("b_verbinden") });
+$("w_app").onclick = tun(() => { const l = rufe("apps"), k = [], zeile = (t, p) => { const b = el("button", {className: "zeile"}, el("span", {textContent: t})); b.onclick = tun(() => { rufe("einstellen", {extern: p}); zeige("b_wahl") }); return b };
+  k.push(zeile("Jedes Mal auswählen", ""), ...l.filter(a => a.direkt).map(a => zeile(a.name, a.paket)), el("div", {className: "tag", textContent: "Danach über Teilen an ymshNokta", style: "padding-left:0"}), ...l.filter(a => !a.direkt).map(a => zeile(a.name, a.paket))); $("apps").replaceChildren(...k); zeige("b_apps", "b_wahl") });
+$("zja").onclick = tun(() => rufe("gleich", {an: true})); $("znein").onclick = tun(() => { rufe("abbrechen"); zeige(null) });
+$("w_name").onchange = tun(() => rufe("einstellen", {eigenname: $("w_name").value})); $("w_name").onkeydown = e => { if (e.key === "Enter") e.target.blur() };
+$("linkok").onclick = tun(() => { rufe("link", {link: $("link").value}); $("link").value = "" });
+$("kja").onclick = tun(() => rufe("koppeln", {an: true})); $("knein").onclick = schliesse;
+$("rechtok").onclick = tun(() => { rufe("einstellen", {hinweis_gelesen: true}); zeige(null); stand.hinweis_gelesen = true });
+let gross = 100; const eng = () => document.body.classList.toggle("eng", innerWidth / gross * 100 < 290); addEventListener("resize", eng);
+function setzeGroesse(g, merken = true) { gross = Math.min(200, Math.max(60, Math.round(g / 10) * 10)); document.documentElement.style.zoom = gross / 100; document.documentElement.style.setProperty("--z", gross / 100); $("gwert").textContent = gross + " %"; eng(); if (merken) rufe("einstellen", {groesse: gross}) }
+$("kleiner").onclick = tun(() => setzeGroesse(gross - 10)); $("groesser").onclick = tun(() => setzeGroesse(gross + 10)); $("gwert").onclick = tun(() => setzeGroesse(100));
+takt();
+</script>
+</html>

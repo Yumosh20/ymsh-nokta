@@ -1,0 +1,19 @@
+numpy
+soxr
+soundfile
+send2trash
+pywebview>=6.2
+psutil
+PyAudioWPatch; sys_platform == "win32"
+pycaw; sys_platform == "win32"
+proc-tap; sys_platform == "win32"
+sounddevice; sys_platform == "darwin"
+catap; sys_platform == "darwin"
+faster-whisper>=1.2.1
+sherpa-onnx>=2.0.4
+certifi
+nvidia-cublas-cu12; sys_platform == "win32"
+nvidia-cudnn-cu12>=9,<10; sys_platform == "win32"
+mlx-whisper>=0.4.3; sys_platform == "darwin"
+segno
+cryptography

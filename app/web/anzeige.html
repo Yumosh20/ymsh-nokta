@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><script>addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.key||"").toLowerCase()==="s")e.preventDefault()},true)</script>
+<title>ymshNokta Anzeige</title>
+<style>
+@font-face{font-family:Figtree;src:url(/figtree.woff2) format("woff2");font-weight:300 900}
+/* --u ist ein Punkt bei 100 %: die Fensterbreite (280) gibt die Größe vor */
+:root{--u:calc(100vw / 280);--a:#ff6a1a;--staerke:45%;
+--s1:color-mix(in srgb,var(--a) calc(var(--staerke) * .16),transparent);--s2:color-mix(in srgb,var(--a) calc(var(--staerke) * .34),transparent)}
+:root.grau{--s1:color-mix(in srgb,#8a8a90 calc(var(--staerke) * .12),transparent);--s2:color-mix(in srgb,#8a8a90 calc(var(--staerke) * .26),transparent)}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;padding:calc(var(--u) * 7) calc(var(--u) * 10) calc(var(--u) * 10);overflow:hidden;user-select:none;-webkit-user-select:none;cursor:move;color:#f1ece9;
+font:calc(var(--u) * 13)/1.25 Figtree,system-ui,sans-serif;
+background:radial-gradient(70% 90% at 90% 0,color-mix(in srgb,var(--a) 34%,transparent),transparent 70%),radial-gradient(60% 80% at 0 100%,color-mix(in srgb,var(--a) 18%,transparent),transparent 70%),#1b1715}
+/* Rahmen in der Akzentfarbe, Ecken wie die vom Fenster */
+#rahmen{position:fixed;left:0;top:0;width:100%;height:100%;border:calc(var(--u) * 1.6) solid var(--a);border-radius:8px;pointer-events:none}
+header{display:flex;align-items:center;gap:calc(var(--u) * 8);height:calc(var(--u) * 32);padding:0 calc(var(--u) * 6);font-size:calc(var(--u) * 14)}
+#punkt{width:calc(var(--u) * 14);height:calc(var(--u) * 14);border-radius:50%;background:#7d716a;flex:none}
+#status{font-weight:700;white-space:nowrap}
+#zeit{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:600}
+button{border:0;background:none;color:#c9c0ba;font:inherit;font-size:calc(var(--u) * 18);line-height:1;width:calc(var(--u) * 22);height:calc(var(--u) * 22);border-radius:calc(var(--u) * 7);padding:0;cursor:pointer}
+button:hover{color:#fff;background:#ffffff1f}
+body.an #punkt{background:#ff3b30;animation:blink 1.1s ease-in-out infinite}
+body.pause #punkt{background:#ffc53d}
+@keyframes blink{0%,45%{opacity:1;box-shadow:0 0 calc(var(--u) * 9) calc(var(--u) * 3) #ff3b30cc}55%,90%{opacity:.12;box-shadow:none}100%{opacity:1}}
+.spur{height:calc(var(--u) * 37);margin-bottom:calc(var(--u) * 3);padding:calc(var(--u) * 4) calc(var(--u) * 8);border-radius:calc(var(--u) * 10)}
+.spur:nth-child(odd){background:var(--s1)}.spur:nth-child(even){background:var(--s2)}
+.spur span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500;height:calc(var(--u) * 17)}
+.pegel{position:relative;height:calc(var(--u) * 7);margin-top:calc(var(--u) * 4);border-radius:calc(var(--u) * 4);background:#ffffff18;overflow:hidden}
+.pegel div{position:absolute;inset:0;background:linear-gradient(90deg,var(--a) 0 78%,#ffc53d 78% 91%,#ff4d42 91%);clip-path:inset(0 100% 0 0)}
+.pegel i{position:absolute;top:0;bottom:0;left:0;width:calc(var(--u) * 2);background:#f1ece9;opacity:0;will-change:transform}
+.warn span{color:#ffc53d}
+.fehlt span{color:#ff6b60}.fehlt .pegel{box-shadow:inset 0 0 0 1px #ff6b60}
+</style></head>
+<body>
+<div id="rahmen"></div>
+<header><i id="punkt"></i><span id="status">Bereit</span><span id="zeit"></span><button id="weg" title="Anzeige ausschalten" aria-label="Anzeige ausschalten">×</button></header>
+<div id="spuren"></div>
+<script>
+const K = new URLSearchParams(location.search).get("k"), $ = i => document.getElementById(i);
+const NAMEN = {mikrofon: "Mikrofon", system: "Systemsound", system2: "Systemsound 2", system3: "Systemsound 3", system4: "Systemsound 4"};
+const uhr = s => `${s / 3600 | 0}:${String(s / 60 % 60 | 0).padStart(2, "0")}:${String(s % 60 | 0).padStart(2, "0")}`;
+const db = x => x > 1e-6 ? 20 * Math.log10(x) : -120;
+let zeilen = {}, bau = "";
+async function api(p, d) {
+  const r = await fetch("/api/" + p, d === undefined ? {headers: {"X-Mitschrift": K}} : {method: "POST", headers: {"Content-Type": "application/json", "X-Mitschrift": K}, body: JSON.stringify(d)});
+  if (!r.ok) throw Error(r.status); return r.json();
+}
+function zeige(s) {
+  const w = document.documentElement;
+  if (s.anzeige_px) { $("rahmen").style.width = s.anzeige_px[0] / devicePixelRatio + "px"; $("rahmen").style.height = s.anzeige_px[1] / devicePixelRatio + "px" }
+  w.style.setProperty("--a", s.akzent || "#ff6a1a"); w.style.setProperty("--staerke", (s.streifen ?? 45) + "%"); w.classList.toggle("grau", s.streifenfarbe === "grau");
+  const rollen = Object.keys(NAMEN).filter(r => s.spuren[r]);
+  if (bau !== "" + rollen) {
+    bau = "" + rollen; zeilen = {};
+    $("spuren").replaceChildren(...rollen.map(r => {
+      const d = document.createElement("div"); d.className = "spur"; d.innerHTML = '<span></span><div class="pegel"><div></div><i></i></div>';
+      d.firstChild.textContent = NAMEN[r]; zeilen[r] = {d, balken: d.querySelector(".pegel div"), spitze: d.querySelector("i"), ton: performance.now(), ziel: 0, y: 0, sp: 0, spT: 0}; return d;
+    }));
+  }
+  const a = s.aufnahme, t = performance.now();
+  document.body.className = a ? (a.pause ? "pause" : "an") : "";
+  $("status").textContent = a ? (a.pause ? "Pause" : "Aufnahme") : "Bereit";
+  $("zeit").textContent = a ? uhr(a.zeit) : "";
+  for (const r in zeilen) {
+    const z = zeilen[r], q = s.quellen[r], d = db(q?.pegel ?? 0);
+    if (d > -60 || !a || a.pause) z.ton = t;
+    const fehlt = !!q && q.zustand !== "läuft" && q.zustand !== "startet";
+    // ein stummes Mikrofon während der Aufnahme ist ein Fehler, stiller Systemton nicht
+    z.d.className = "spur" + (fehlt ? " fehlt" : r === "mikrofon" && t - z.ton > 2500 ? " warn" : "");
+    z.d.title = fehlt ? q.text || "Getrennt" : q?.name || "";
+    z.d.firstChild.textContent = s.spurnamen?.[r] || NAMEN[r];
+    z.ziel = Math.max(0, Math.min(1, (d + 55) / 55));
+  }
+}
+/* Bewegung wie im Pegel-Overlay von ymshReplay: schneller Anstieg, gleichmäßiger Rücklauf,
+   Spitze bleibt 450 ms stehen und fällt dann. Läuft mit der Bildrate des Bildschirms. */
+let vorher = 0;
+function bild(t) {
+  requestAnimationFrame(bild);
+  const dt = vorher ? Math.min(.1, Math.max(.001, (t - vorher) / 1000)) : .016; vorher = t;
+  for (const z of Object.values(zeilen)) {
+    if (z.ziel >= z.y) z.y += (z.ziel - z.y) * (1 - Math.exp(-dt * 42));
+    else z.y = Math.max(z.y + (z.ziel - z.y) * (1 - Math.exp(-dt * 7.5)), z.y - dt * .42, z.ziel);
+    if (z.y < .002 && !z.ziel) z.y = 0;
+    if (z.y >= z.sp) { z.sp = z.y; z.spT = t } else if (t - z.spT > 450) z.sp = Math.max(z.y, z.sp - dt * .55);
+    z.balken.style.clipPath = `inset(0 ${(1 - z.y) * 100}% 0 0)`;
+    z.spitze.style.opacity = z.sp > .02 && z.sp > z.y + .015 ? 1 : 0;
+    z.spitze.style.transform = `translateX(${z.sp * (z.spitze.parentElement.clientWidth - 2)}px)`;
+    z.spitze.style.background = z.sp > .91 ? "#ff4d42" : z.sp > .78 ? "#ffc53d" : "#f1ece9";
+  }
+}
+requestAnimationFrame(bild);
+async function takt() {
+  let warten = 1000;
+  try {
+    // ohne pegel=1: die Anzeige öffnet nie selbst das Mikrofon
+    const s = await api("stand"); zeige(s); warten = s.anzeige_sichtbar !== false && Object.keys(s.quellen).length ? 30 : 300;
+  } catch { $("status").textContent = "Keine Verbindung"; document.body.className = "" }
+  setTimeout(takt, warten);
+}
+$("weg").onmousedown = e => e.stopPropagation();      // sonst zieht der Klick das Fenster
+$("weg").onclick = () => api("einstellen", {anzeige: false}).catch(() => {});
+takt();
+</script>
+</body></html>
