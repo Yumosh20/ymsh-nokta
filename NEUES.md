@@ -1,3 +1,1 @@
-- ymshNokta aktualisiert sich still selbst, ohne GitHub-Schlüssel; abschaltbar unter Einstellungen → Updates
-- Startet eine neue Fassung nicht, kommt die vorige von allein zurück; „Zurück auf …“ geht auch von Hand
-- Die Handy-App sucht ebenfalls ohne Schlüssel
+- Strg + Mausrad ändert die Größe der Oberfläche nicht mehr (sie bleibt über Strg + / Strg − und die Knöpfe)

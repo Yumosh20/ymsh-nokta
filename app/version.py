@@ -1,1 +1,1 @@
-VERSION = "2.26.0"      # neue Fassung: hier erhöhen und hochladen, danach baut GitHub die Veröffentlichung
+VERSION = "2.26.1"      # neue Fassung: hier erhöhen und hochladen, danach baut GitHub die Veröffentlichung

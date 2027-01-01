@@ -1330,7 +1330,7 @@ function setzeGroesse(g, merken = true) {
 function waehleGroesse(g) { const alt = groesseWert; setzeGroesse(g); const neu = groesseWert; if (neu !== alt) merke(() => setzeGroesse(alt), () => setzeGroesse(neu)) }
 $("kleiner").onclick = () => waehleGroesse(groesseWert - 10); $("groesser").onclick = () => waehleGroesse(groesseWert + 10); $("gwert").onclick = () => waehleGroesse(100);
 addEventListener("keydown", e => { if (!(e.ctrlKey || e.metaKey)) return; const d = {"+": 10, "=": 10, "-": -10, "0": 0}[e.key]; if (d !== undefined) { e.preventDefault(); waehleGroesse(d ? groesseWert + d : 100) } });
-addEventListener("wheel", e => { if (e.ctrlKey) { e.preventDefault(); waehleGroesse(groesseWert - Math.sign(e.deltaY) * 10) } }, {passive: false});
+addEventListener("wheel", e => { if (e.ctrlKey) e.preventDefault() }, {passive: false});   // Strg + Mausrad zoomt nie; die Größe gibt es über Strg +/− und die Knöpfe
 
 /* ---- Einstellungen als Wassertropfen: die ganze Box, samt Rand und Schatten, wächst aus ihrem Knopf ----
    Ein Zustand (auf oder zu) und eine Bewegung, die sich jederzeit umdrehen lässt: auch schnelles Hin und Her bleibt heil. */

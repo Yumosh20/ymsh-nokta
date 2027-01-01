@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.26.1 · 01.01.2027
+
+- Strg + Mausrad ändert die Größe der Oberfläche nicht mehr (sie bleibt über Strg + / Strg − und die Knöpfe)
+
 ## 2.26.0 · 31.12.2026
 
 - ymshNokta aktualisiert sich still selbst, wenn nichts aufgenommen wird; abschaltbar unter Einstellungen → Updates
